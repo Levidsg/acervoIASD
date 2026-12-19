@@ -1,4 +1,4 @@
-# Linha do Tempo da Igreja
+# Linha do Tempo — Igreja Adventista do Sétimo Dia de Erechim
 
 Site público com a história da igreja em uma linha do tempo vertical, no estilo
 “arquivo de sacristia” (papel envelhecido, carimbos de ano, fotos sépia), e um
@@ -7,7 +7,7 @@ documentos e áudios sem mexer em código.
 
 - **Next.js 15** (App Router) + TypeScript + Tailwind CSS v4 (só tokens próprios)
 - **Supabase**: Postgres com RLS em todas as tabelas, Storage, Auth
-- Vídeos por upload retomável (TUS, até 500 MB) ou link do YouTube/Vimeo
+- Vídeos pelo YouTube (link colado no painel, player sem cookies); clipes curtos até 50 MB por upload
 - Leitor de PDF embutido com botão “Baixar documento”
 - Busca em português (sem acento), filtros, modo leitura, acessível por teclado
 
@@ -53,9 +53,9 @@ Requisitos: **Node.js 20.9 ou mais novo** (para `npm run gerar:seed`, Node 22.18
 | Onde | O quê | Por quê |
 |---|---|---|
 | **Authentication → Sign In / Providers** | Desligue **“Allow new users to sign up”** | Só a secretaria entra; ninguém se cadastra sozinho. |
-| **Authentication → URL Configuration** | *Site URL* = endereço do site (ex.: `https://historia.suaigreja.org.br`). Em *Redirect URLs* adicione `https://historia.suaigreja.org.br/admin/auth/callback` e `http://localhost:3000/admin/auth/callback` | Links mágicos, convites e recuperação de senha voltam para cá. |
+| **Authentication → URL Configuration** | *Site URL* = endereço do site (ex.: o domínio da Vercel ou um domínio próprio). Em *Redirect URLs* adicione `https://SEU-DOMINIO/admin/auth/callback` e `http://localhost:3000/admin/auth/callback` | Links mágicos, convites e recuperação de senha voltam para cá. |
 | **Authentication → Emails → SMTP** | Configure um SMTP próprio (Gmail da igreja, Brevo, Resend…) | O envio padrão do Supabase manda poucos e-mails por hora — convites podem não chegar. |
-| **Storage → Settings** | *Global file size limit* = **500 MB** | Necessário para vídeos grandes. **No plano Free o máximo é 50 MB**: nesse caso, publique vídeos maiores no YouTube e cole o link no painel. |
+| **Storage → Settings** | *Global file size limit* = **50 MB** (o padrão do plano Free) | Tudo foi pensado para o plano gratuito: vídeos ficam no YouTube e só clipes curtos são enviados direto. |
 | **Database → Extensions** (opcional) | Ative `pg_cron` e rode o trecho comentado no fim da migração | Esvazia a lixeira automaticamente após 30 dias. Sem isso, o administrador esvazia pelo painel. |
 
 Os modelos de e-mail padrão funcionam: o site entende tanto `?code=` quanto
@@ -155,8 +155,10 @@ aparecem em http://127.0.0.1:54324.
   salvos sozinhos a cada 10 segundos. **Pré-visualizar** mostra a página como o
   público verá. **Publicar** só é permitido quando todas as fotos têm descrição.
 - **Fotos e arquivos**: arraste arquivos para enviar. Limites: fotos 25 MB (HEIC do
-  iPhone é convertido para JPG), vídeos 500 MB (com pausar/retomar), documentos 50 MB,
-  áudios 100 MB. Depois do envio, preencha a ficha — a **descrição da foto é obrigatória**
+  iPhone é convertido para JPG), clipes de vídeo 50 MB (com pausar/retomar), documentos 50 MB,
+  áudios 50 MB. **Vídeos de cultos e eventos: publique no YouTube** (pode ser
+  “não listado”) e cole o link em “Ou cole o link de um vídeo do YouTube ou Vimeo” — título e miniatura
+  vêm sozinhos. Depois do envio, preencha a ficha — a **descrição da foto é obrigatória**
   (é lida por quem usa leitor de tela). Vídeos aceitam legenda `.vtt`.
   Miniaturas (400 e 1200 px), quadro do vídeo e capa do PDF são gerados sozinhos.
 - **Lixeira**: mídias excluídas ficam 30 dias na lixeira e somem do site na hora.

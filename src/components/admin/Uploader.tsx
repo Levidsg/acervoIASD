@@ -257,8 +257,8 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
           Clique para escolher arquivos
         </button>
         <p className="ajuda mx-auto mt-4 max-w-2xl">
-          Fotos JPG, PNG, WebP ou HEIC até 25 MB · Vídeos MP4, MOV ou WebM até 500 MB · Documentos PDF, DOCX, XLSX ou ODT até 50 MB ·
-          Áudios MP3, M4A ou WAV até 100 MB. Pode enviar vários de uma vez.
+          Fotos JPG, PNG, WebP ou HEIC até 25 MB · Clipes de vídeo MP4, MOV ou WebM até 50 MB · Documentos PDF, DOCX, XLSX ou ODT até 50 MB ·
+          Áudios MP3, M4A ou WAV até 50 MB. Pode enviar vários de uma vez. Vídeos maiores: publique no YouTube e cole o link abaixo.
         </p>
       </div>
 

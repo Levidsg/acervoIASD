@@ -440,10 +440,10 @@ create policy "registro: membros leem" on public.registro_alteracoes
 -- ---------------------------------------------------------------------
 -- Storage: buckets e políticas
 -- ---------------------------------------------------------------------
--- Obs.: no plano gratuito o limite global de upload do Supabase é 50 MB.
--- Para vídeos de até 500 MB, aumente em Project Settings → Storage.
+-- Limite de 50 MB por arquivo (o máximo do plano gratuito do Supabase).
+-- Vídeos longos entram como link do YouTube/Vimeo.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
-  ('midias-publicas', 'midias-publicas', true, 524288000, array[
+  ('midias-publicas', 'midias-publicas', true, 52428800, array[
     'image/jpeg','image/png','image/webp',
     'video/mp4','video/quicktime','video/webm',
     'audio/mpeg','audio/mp4','audio/x-m4a','audio/m4a','audio/wav','audio/x-wav','audio/wave',

@@ -33,10 +33,12 @@ export const REGRAS: RegraTipo[] = [
   {
     tipo: "video",
     nome: "vídeos",
-    limite: 500 * MB,
+    // Vídeos longos vão para o YouTube (link colado no painel); aqui só clipes curtos,
+    // dentro do limite de 50 MB do plano gratuito do Supabase.
+    limite: 50 * MB,
     bucket: BUCKET_PUBLICO,
     pasta: "videos",
-    dica: "comprima o vídeo ou envie pelo YouTube e cole o link",
+    dica: "publique o vídeo no YouTube (pode ser como “não listado”) e cole o link no campo “Ou cole o link de um vídeo do YouTube ou Vimeo”",
     mimes: { mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" },
   },
   {
@@ -56,7 +58,7 @@ export const REGRAS: RegraTipo[] = [
   {
     tipo: "audio",
     nome: "áudios",
-    limite: 100 * MB,
+    limite: 50 * MB,
     bucket: BUCKET_PUBLICO,
     pasta: "audios",
     dica: "converta para MP3",
