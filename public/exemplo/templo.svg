@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="vinheta" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="#3a2a1c" stop-opacity="0"/><stop offset="100%" stop-color="#3a2a1c" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d7b6"/><stop offset="1" stop-color="#d8c3a0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ceu)"/>
+  <rect y="700" width="1200" height="200" fill="#a8865c"/><g transform="translate(600 700)">
+  <rect x="-220" y="-300" width="440" height="300" fill="#e8d7b6" stroke="#5a3f26" stroke-width="6"/>
+  <path d="M-250 -300 L0 -440 L250 -300z" fill="#a8865c" stroke="#5a3f26" stroke-width="6"/>
+  <rect x="-50" y="-620" width="100" height="200" fill="#e8d7b6" stroke="#5a3f26" stroke-width="6"/>
+  <path d="M-60 -620 L0 -700 L60 -620z" fill="#a8865c" stroke="#5a3f26" stroke-width="6"/>
+  <rect x="-6" y="-760" width="12" height="70" fill="#5a3f26"/><rect x="-26" y="-742" width="52" height="12" fill="#5a3f26"/>
+  <path d="M-45 0 v-130 a45 45 0 0 1 90 0 v130z" fill="#5a3f26"/>
+  <path d="M-170 -110 v-90 a30 30 0 0 1 60 0 v90z M110 -110 v-90 a30 30 0 0 1 60 0 v90z" fill="#5a3f26" opacity=".8"/>
+  <rect x="-80" y="0" width="160" height="14" fill="#5a3f26"/><rect x="-100" y="14" width="200" height="14" fill="#5a3f26" opacity=".8"/></g><g transform="translate(140 710) scale(1)"><rect x="-12" y="-120" width="24" height="120" fill="#5a3f26"/><circle cx="0" cy="-180" r="90" fill="#5a3f26" opacity=".85"/><circle cx="-60" cy="-140" r="60" fill="#5a3f26" opacity=".8"/><circle cx="60" cy="-140" r="60" fill="#5a3f26" opacity=".8"/></g><g transform="translate(1060 710) scale(1.1)"><rect x="-12" y="-120" width="24" height="120" fill="#5a3f26"/><circle cx="0" cy="-180" r="90" fill="#5a3f26" opacity=".85"/><circle cx="-60" cy="-140" r="60" fill="#5a3f26" opacity=".8"/><circle cx="60" cy="-140" r="60" fill="#5a3f26" opacity=".8"/></g>
+  <rect width="1200" height="900" fill="#000" filter="url(#grao)" opacity=".9"/>
+  <rect width="1200" height="900" fill="url(#vinheta)"/>
+  <text x="600" y="860" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#e8d7b6" opacity=".85">O templo concluído, 1963 · foto de exemplo</text>
+</svg>
