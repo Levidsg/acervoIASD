@@ -1,3 +1,4 @@
+import { formatarData } from "@/lib/datas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -55,18 +56,21 @@ export default async function PaginaAno({ params }: Params) {
 
   return (
     <>
-      <section aria-labelledby="titulo-ano" className="relative isolate flex min-h-[88svh] items-end overflow-hidden">
+      <section aria-labelledby="titulo-ano" className="relative isolate flex min-h-[100svh] items-end overflow-hidden">
         <FundoImagens imagens={imagens} intervalo={6500} prioridade legenda />
-        <div aria-hidden="true" className="so-tema vinheta absolute inset-0 -z-10" />
-        <div aria-hidden="true" className="so-tema esvai-baixo absolute inset-x-0 bottom-0 -z-10 h-2/3" />
-        <div className="mx-auto w-full max-w-6xl px-5 pt-28 pb-14 sm:pb-20">
+        <div
+          aria-hidden="true"
+          className="so-tema absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_75%_at_10%_100%,rgba(16,10,6,0.9),rgba(16,10,6,0.4)_55%,transparent_82%)]"
+        />
+        <div aria-hidden="true" className="so-tema moldura-queimada" />
+        <div className="relative mx-auto w-full max-w-[96rem] px-6 pt-28 pb-[max(5.5rem,13svh)] sm:px-12 md:px-[clamp(3rem,10vw,11rem)]">
           <Link
             href={`/#ano-${ano}`}
             className="sombra-texto inline-flex min-h-[44px] items-center gap-2 text-lg text-tinta-desbotada hover:text-brasa"
           >
             <ArrowLeft aria-hidden="true" size={20} /> Linha do tempo
           </Link>
-          <h1 id="titulo-ano" className="tinta sombra-texto font-titulo text-[clamp(5.5rem,21vw,15rem)] leading-[0.85]">
+          <h1 id="titulo-ano" className="tinta sombra-texto font-titulo text-[clamp(6rem,24vw,17rem)] leading-[0.85] text-[var(--tinta-destaque)]">
             {ano}
           </h1>
           <p className="sombra-texto mt-4 text-xl">{plural(eventos.length, "acontecimento", "acontecimentos")}</p>
@@ -74,15 +78,16 @@ export default async function PaginaAno({ params }: Params) {
             <ContagemMidias contagem={contarMidias(midias)} />
           </div>
           {eventos.length > 1 && (
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Acontecimentos deste ano">
+            <ol className="mt-8 grid max-w-5xl gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Acontecimentos deste ano">
               {eventos.map((e) => (
-                <li key={e.id}>
-                  <a href={`#evento-${e.slug}`} className="botao botao-contorno !min-h-[40px] font-titulo text-lg">
-                    {e.titulo}
+                <li key={e.id} className="border-l-2 border-brasa/60 pl-4">
+                  <a href={`#evento-${e.slug}`} className="sombra-texto group block min-h-[44px]">
+                    <span className="block text-[0.98rem] text-[var(--tinta-dourada)]">{formatarData(e.data_inicio, e.precisao_data)}</span>
+                    <span className="block font-titulo text-[1.35rem] leading-tight group-hover:text-brasa">{e.titulo}</span>
                   </a>
                 </li>
               ))}
-            </ul>
+            </ol>
           )}
         </div>
       </section>
@@ -92,10 +97,9 @@ export default async function PaginaAno({ params }: Params) {
         return (
           <div key={e.id} id={`evento-${e.slug}`} className="scroll-mt-16">
             {faixa && (
-              <div aria-hidden="true" className="so-tema relative isolate mt-16 h-[60svh] overflow-hidden">
+              <div aria-hidden="true" className="so-tema relative isolate mt-16 h-[70svh] overflow-hidden">
                 <Imagem src={faixa.src} alt="" fill sizes="100vw" className="foto-fundo -z-10 object-cover" />
-                <div className="esvai-cima absolute inset-x-0 top-0 h-1/2" />
-                <div className="esvai-baixo absolute inset-x-0 bottom-0 h-1/2" />
+                <div className="moldura-queimada" />
               </div>
             )}
             <EventoView evento={e} embutido />

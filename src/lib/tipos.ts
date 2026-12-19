@@ -87,7 +87,7 @@ export interface ImagemFundo {
 /** Um ano da linha do tempo, com a prévia do que há nele (enviado ao navegador). */
 export interface AnoResumo {
   ano: number;
-  eventos: { titulo: string; slug: string }[];
+  eventos: { titulo: string; slug: string; data: string; resumo: string | null }[];
   previas: { id: string; src: string; alt: string; tipo: TipoMidia; titulo: string }[];
   fundo: ImagemFundo | null;
   contagem: ContagemMidias;

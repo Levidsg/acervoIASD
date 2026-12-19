@@ -1,6 +1,8 @@
 /** Dados da igreja — troque pelas variáveis no .env.local */
 export const igreja = {
   nome: process.env.NEXT_PUBLIC_IGREJA_NOME || "Igreja Adventista do Sétimo Dia de Erechim",
+  /** Nome curto, para o topo das páginas */
+  nomeCurto: process.env.NEXT_PUBLIC_IGREJA_NOME_CURTO || "IASD Erechim",
   cidade: process.env.NEXT_PUBLIC_IGREJA_CIDADE || "Erechim — RS",
   anoFundacao: Number(process.env.NEXT_PUBLIC_IGREJA_ANO_FUNDACAO || 1952),
   frase: process.env.NEXT_PUBLIC_IGREJA_FRASE || "Uma história escrita por muitas mãos",

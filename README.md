@@ -9,9 +9,13 @@ documentos e áudios sem mexer em código.
 - **Supabase**: Postgres com RLS em todas as tabelas, Storage, Auth
 - Vídeos pelo YouTube (link colado no painel, player sem cookies); clipes curtos até 50 MB por upload
 - Leitor de PDF embutido com botão “Baixar documento”
-- Página inicial: abertura em tela cheia e linha do tempo só com os anos; cada ano
-  surge ao rolar, mostra uma prévia dos arquivos e abre a página daquele ano
-- Menu: Início · Fotos · Vídeos · Documentos (essas três separadas por ano)
+- Página inicial: abertura em tela cheia (foto com as bordas queimadas) e linha do
+  tempo só com os anos. O ano fica parado na tela e os algarismos giram como um
+  datador enquanto se rola (GSAP ScrollTrigger); os acontecimentos sobem e
+  esmaecem, uma régua mostra onde se está entre o primeiro e o último ano, e
+  tocar no ano abre a página dele. Com “reduzir movimento” vira uma lista simples.
+- Menu com Início, Fotos, Vídeos e Documentos; as três últimas separadas por ano,
+  com o ano preso à esquerda e um índice de anos no topo
 - Modo leitura (fundo claro, sem texturas), acessível por teclado
 
 O plano de rotas, pastas e tokens está em [`PLANO.md`](PLANO.md).
@@ -80,7 +84,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → `anon` / publishable | Pública, protegida pelas regras RLS. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → `service_role` / secret | **Secreta.** Usada só no servidor, para convidar usuários. Nunca coloque em variável `NEXT_PUBLIC_`. |
 | `NEXT_PUBLIC_SITE_URL` | O endereço do site | Usado no Open Graph, sitemap e convites. |
-| `NEXT_PUBLIC_IGREJA_NOME`, `_CIDADE`, `_ANO_FUNDACAO`, `_FRASE` | — | Textos do cabeçalho, rodapé e página inicial. |
+| `NEXT_PUBLIC_IGREJA_NOME`, `_NOME_CURTO`, `_CIDADE`, `_ANO_FUNDACAO`, `_FRASE` | — | Textos do cabeçalho (nome curto), rodapé e página inicial. |
 
 ---
 
@@ -149,6 +153,8 @@ aparecem em http://127.0.0.1:54324.
 | `npm run gerar:placeholders` | Recria as imagens, PDFs, áudio e vídeos de exemplo em `public/exemplo/` (precisa de `ffmpeg`) |
 | `npm run gerar:seed` | Recria `supabase/seed.sql` a partir de `src/lib/exemplo.ts` |
 | `python3 scripts/gerar-papel-queimado.py` | Recria a textura de borda queimada (`public/texturas/papel-queimado.webp`; precisa de numpy e Pillow) |
+| `python3 scripts/gerar-foto-queimada.py` | Recria a moldura queimada das fotos em tela cheia (`public/texturas/foto-queimada.webp`) |
+| `python3 scripts/gerar-fuligem.py` | Recria a textura do fundo escuro (`public/texturas/fuligem.webp`) |
 
 ---
 

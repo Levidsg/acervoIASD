@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { FundoImagens } from "./FundoImagens";
 import type { ImagemFundo } from "@/lib/tipos";
 
@@ -6,40 +6,49 @@ interface Props {
   nome: string;
   cidade: string;
   anoFundacao: number;
-  anoAtual: number;
+  /** Primeiro ano da linha do tempo (pode ser diferente da fundação). */
+  primeiroAno: number;
   frase: string;
   imagens: ImagemFundo[];
 }
 
-/** Abertura em tela cheia: fotos antigas se revezando ao fundo e o nome da igreja em destaque. */
-export function Hero({ nome, cidade, anoFundacao, anoAtual, frase, imagens }: Props) {
+/**
+ * Abertura: a tela inteira é uma fotografia antiga com as bordas queimadas.
+ * As fotos se revezam devagar; o nome da igreja fica grande, embaixo, à esquerda.
+ */
+export function Hero({ nome, cidade, anoFundacao, primeiroAno, frase, imagens }: Props) {
   return (
-    <section aria-labelledby="titulo-site" className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden">
+    <section aria-labelledby="titulo-site" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
       <FundoImagens imagens={imagens} intervalo={7000} prioridade legenda />
-      <div aria-hidden="true" className="so-tema vinheta absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="so-tema esvai-baixo absolute inset-x-0 bottom-0 -z-10 h-1/2" />
+      {/* sombra que sobe do canto do título, para a letra ler bem sobre qualquer foto */}
+      <div
+        aria-hidden="true"
+        className="so-tema absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_70%_at_10%_100%,rgba(16,10,6,0.88),rgba(16,10,6,0.35)_55%,transparent_80%)]"
+      />
+      <div aria-hidden="true" className="so-tema moldura-queimada z-0" />
 
-      <div className="mx-auto max-w-6xl px-5 pt-28 pb-32 text-center">
-        <p className="font-mao text-xl text-brasa sm:text-2xl">a nossa história</p>
-        <h1 id="titulo-site" className="tinta sombra-texto mt-5 font-titulo text-[clamp(2.9rem,8.6vw,7.6rem)] leading-[0.98] text-balance">
+      <div className="relative z-10 mx-auto w-full max-w-[96rem] px-6 pt-32 pb-[max(6rem,14svh)] sm:px-12 md:px-[clamp(3rem,10vw,11rem)]">
+        <p className="sombra-texto max-w-md text-lg leading-snug text-[var(--tinta-dourada)] sm:text-xl">
+          Arquivo da igreja em {cidade.replace(" — ", ", ")}, desde {anoFundacao}.
+        </p>
+        <h1
+          id="titulo-site"
+          className="tinta sombra-texto mt-4 max-w-[14ch] font-titulo text-[clamp(3.1rem,9.4vw,9.8rem)] leading-[0.92] tracking-[-0.01em] text-[var(--tinta-destaque)]"
+        >
           {nome}
         </h1>
-        <p className="sombra-texto mt-8 flex items-center justify-center gap-5 font-titulo text-[clamp(1.9rem,4.4vw,3.4rem)] text-[var(--tinta-dourada)]">
-          <span className="sr-only">De </span>
-          <span>{anoFundacao}</span>
-          <span aria-hidden="true" className="h-px w-14 bg-current opacity-70 sm:w-28" />
-          <span className="sr-only"> a </span>
-          <span>{anoAtual}</span>
-        </p>
-        <p className="sombra-texto mx-auto mt-6 max-w-2xl font-titulo text-[clamp(1.3rem,2.5vw,2rem)] italic leading-snug">{frase}</p>
-        <p className="sombra-texto mt-2 text-lg text-tinta-desbotada">{cidade}</p>
-        <a
-          href="#linha"
-          className="sombra-texto mt-14 inline-flex min-h-[44px] flex-col items-center gap-1 rounded px-4 py-2 text-lg text-tinta-ferro transition-colors duration-200 hover:text-brasa"
-        >
-          Percorrer a história
-          <ChevronDown aria-hidden="true" size={30} className="animate-bounce" />
-        </a>
+        <div className="mt-8 flex flex-col gap-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+          <p className="sombra-texto max-w-xl font-titulo text-[clamp(1.35rem,2.4vw,2rem)] leading-snug italic">{frase}</p>
+          <a
+            href="#linha"
+            className="group sombra-texto inline-flex min-h-[48px] items-center gap-3 self-start text-lg text-tinta-ferro transition-colors duration-200 hover:text-brasa sm:self-auto"
+          >
+            Começar em {primeiroAno}
+            <span className="grid h-12 w-12 place-items-center rounded-full border border-current/50 transition-transform duration-300 group-hover:translate-y-1">
+              <ArrowDown aria-hidden="true" size={22} />
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );

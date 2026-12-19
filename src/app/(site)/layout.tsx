@@ -8,19 +8,19 @@ export default function LayoutSite({ children }: { children: React.ReactNode }) 
       <a href="#conteudo" className="pular-conteudo">
         Pular para o conteúdo
       </a>
-      <Cabecalho nome={igreja.nome} />
+      <Cabecalho nomeCurto={igreja.nomeCurto} />
       {!supabaseConfigurado && (
-        <p className="fixed bottom-3 left-3 z-50 max-w-[calc(100vw-1.5rem)] rounded border border-sepia-cafe/40 bg-fuligem/95 px-3 py-1.5 text-[0.95rem] text-tinta-desbotada">
+        <p className="fixed bottom-3 left-3 z-50 max-w-[calc(100vw-1.5rem)] rounded fundo-noite border border-sepia-cafe/40 px-3 py-1.5 text-[0.95rem] text-tinta-desbotada">
           Modo demonstração: dados de exemplo.
         </p>
       )}
       <main id="conteudo" className="flex-1" tabIndex={-1}>
         {children}
       </main>
-      <footer className="mt-20 border-t border-sepia-cafe/30 px-4 py-10 text-tinta-desbotada">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-20 border-t border-sepia-cafe/30 px-6 py-10 text-tinta-desbotada sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+        <div className="mx-auto flex max-w-[96rem] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {igreja.nome} · {igreja.cidade} · desde {igreja.anoFundacao}
+            {igreja.nome}, {igreja.cidade.replace(" — ", ", ")}.
           </p>
           <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/sobre" className="underline underline-offset-4 hover:text-brasa">

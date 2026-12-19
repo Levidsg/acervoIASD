@@ -148,11 +148,12 @@ body {
 }
 .fundo-noite {
   background-color: #19110b;
+  /* papel escurecido pela fumaça (scripts/gerar-fuligem.py) + luz quente vindo de cima */
   background-image:
-    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(120, 70, 30, 0.22), transparent 70%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(90, 40, 15, 0.2), transparent 70%),
-    radial-gradient(ellipse 50% 60% at 0% 60%, rgba(60, 35, 15, 0.35), transparent 70%),
-    var(--ruido-fino);
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(150, 90, 40, 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 55%, rgba(8, 5, 3, 0.45)),
+    url("/texturas/fuligem.webp");
+  background-size: auto, auto, 1024px 1024px;
 }
 /* Degradê para fundir imagens em tela cheia com o fundo */
 .esvai-baixo {
@@ -218,6 +219,50 @@ body {
   .folha {
     --queima: 34px;
   }
+}
+
+/* Fotografia queimada: moldura em 9 fatias (scripts/gerar-foto-queimada.py) posta
+   por cima de uma foto em tela cheia. O miolo é transparente; a queima "come" a
+   borda da tela e por fora fica a cor do fundo do site. */
+.moldura-queimada {
+  --queima-foto: 84px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: var(--queima-foto) solid transparent;
+  border-image: url("/texturas/foto-queimada.webp") 220 / var(--queima-foto) round;
+}
+@media (min-width: 768px) {
+  .moldura-queimada {
+    --queima-foto: 150px;
+  }
+}
+
+/* Datador: o carimbo de data giratório da secretaria. Cada algarismo é uma fita
+   que gira dentro de uma janela; as bordas da janela somem na sombra. */
+.datador {
+  display: inline-flex;
+  font-family: var(--font-titulo);
+  line-height: 1;
+  color: var(--tinta-destaque, var(--tinta-ferro));
+}
+.datador-janela {
+  display: block;
+  width: 0.5em;
+  height: 1.16em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+.datador-fita {
+  display: block;
+  will-change: transform;
+}
+.datador-fita > span {
+  display: block;
+  height: 1.16em;
+  padding-top: 0.06em;
+  text-align: center;
 }
 
 /* Tinta de tipografia móvel (filtro SVG definido no layout) */
@@ -486,6 +531,7 @@ html[data-modo-leitura] .tema-noite {
   --anel: #7a1f1a;
 }
 html[data-modo-leitura] .tema-noite {
+  --color-brasa: #8f3f12;
   --tinta-destaque: #2e2118;
   --tinta-dourada: #5b4633;
 }
@@ -513,6 +559,10 @@ html[data-modo-leitura] .folha {
 }
 html[data-modo-leitura] .so-tema {
   display: none !important;
+}
+html[data-modo-leitura] .datador-janela {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 html[data-modo-leitura] .recorte {
   clip-path: none;

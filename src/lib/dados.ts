@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { supabaseConfigurado } from "./config";
 import { clientePublico } from "./supabase/servidor";
 import { categoriasExemplo, eventosExemplo, midiasExemplo } from "./exemplo";
-import { anoDe } from "./datas";
+import { anoDe, formatarData } from "./datas";
 import { urlMidia, urlMiniatura } from "./midias";
 import type { AnoResumo, Categoria, ContagemMidias, EventoCompleto, ImagemFundo, Midia, TiptapNode } from "./tipos";
 
@@ -139,7 +139,7 @@ export const anosDaLinha = cache(async (): Promise<AnoResumo[]> => {
       const comFoto = doAno.find((e) => e.capa?.tipo === "imagem") ?? doAno.find((e) => e.capa);
       return {
         ano,
-        eventos: doAno.map((e) => ({ titulo: e.titulo, slug: e.slug })),
+        eventos: doAno.map((e) => ({ titulo: e.titulo, slug: e.slug, data: formatarData(e.data_inicio, e.precisao_data), resumo: e.resumo })),
         previas,
         fundo: imagemDeFundo(comFoto?.capa ?? null, comFoto?.titulo),
         contagem: contarMidias(midias),

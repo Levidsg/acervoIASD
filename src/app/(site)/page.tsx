@@ -24,7 +24,7 @@ export default async function Inicio() {
         nome={igreja.nome}
         cidade={igreja.cidade}
         anoFundacao={igreja.anoFundacao}
-        anoAtual={new Date().getFullYear()}
+        primeiroAno={anos[0]?.ano ?? igreja.anoFundacao}
         frase={igreja.frase}
         imagens={escolherImagensHero(anos)}
       />

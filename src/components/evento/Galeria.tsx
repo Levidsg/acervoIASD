@@ -20,7 +20,7 @@ export function Galeria({ fotos }: { fotos: Midia[] }) {
 
   return (
     <>
-      <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+      <ul className={`gap-5 ${fotos.length === 1 ? "max-w-2xl" : fotos.length === 2 ? "columns-1 sm:columns-2" : "columns-1 sm:columns-2 lg:columns-3"}`}>
         {fotos.map((f, i) => {
           const url = urlMiniatura(f, true) ?? urlMidia(f);
           if (!url) return null;
@@ -39,7 +39,7 @@ export function Galeria({ fotos }: { fotos: Midia[] }) {
                   style={{ aspectRatio: proporcao }}
                   aria-label={`Ampliar foto: ${f.titulo}`}
                 >
-                  <Imagem src={url} alt={f.texto_alternativo || ""} fill sizes="(min-width:1024px) 320px, (min-width:640px) 45vw, 92vw" className="foto-antiga object-cover" />
+                  <Imagem src={url} alt={f.texto_alternativo || ""} fill sizes={fotos.length === 1 ? "(min-width:768px) 672px, 92vw" : "(min-width:1024px) 420px, (min-width:640px) 45vw, 92vw"} className="foto-antiga object-cover" />
                 </button>
                 <figcaption className="px-1 pt-2 text-[0.95rem] leading-snug">
                   {f.titulo}
