@@ -1,19 +1,12 @@
 import "server-only";
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabaseConfigurado } from "./config";
 import { clientePublico } from "./supabase/servidor";
 import { categoriasExemplo, eventosExemplo, midiasExemplo } from "./exemplo";
-import { decadaDe, anoDe } from "./datas";
-import { textoDoTiptap } from "./tiptap";
-import type {
-  Categoria,
-  ContagemMidias,
-  EventoCartao,
-  EventoCompleto,
-  FiltrosLinhaDoTempo,
-  Midia,
-  TiptapNode,
-} from "./tipos";
+import { anoDe } from "./datas";
+import { urlMidia, urlMiniatura } from "./midias";
+import type { AnoResumo, Categoria, ContagemMidias, EventoCompleto, ImagemFundo, Midia, TiptapNode } from "./tipos";
 
 export const SELECT_MIDIA =
   "id,tipo,titulo,descricao,texto_alternativo,data_original,creditos,tipo_documento,bucket,caminho_storage,url_externa,miniatura_caminho,miniatura_grande_caminho,legenda_caminho,mime_type,tamanho_bytes,largura,altura,paginas,duracao_segundos,exemplo,excluido_em,criado_em";
@@ -107,95 +100,86 @@ export function contarMidias(midias: Pick<Midia, "tipo">[]): ContagemMidias {
   };
 }
 
-export function paraCartao(e: EventoCompleto): EventoCartao {
-  const c = e.capa;
-  return {
-    id: e.id,
-    titulo: e.titulo,
-    slug: e.slug,
-    data_inicio: e.data_inicio,
-    precisao_data: e.precisao_data,
-    resumo: e.resumo,
-    exemplo: e.exemplo,
-    categorias: e.categorias,
-    capa: c
-      ? {
-          id: c.id,
-          tipo: c.tipo,
-          titulo: c.titulo,
-          texto_alternativo: c.texto_alternativo,
-          bucket: c.bucket,
-          caminho_storage: c.caminho_storage,
-          miniatura_caminho: c.miniatura_caminho,
-          miniatura_grande_caminho: c.miniatura_grande_caminho,
-          url_externa: c.url_externa,
-          largura: c.largura,
-          altura: c.altura,
-        }
-      : null,
-    contagem: contarMidias(e.midias),
-  };
+/* ------------------------------------------------------------------
+   Linha do tempo por anos
+------------------------------------------------------------------- */
+
+/** Ano de uma mídia: a data do próprio arquivo ou, na falta dela, a do acontecimento. */
+function anoDaMidia(m: Midia, e: Pick<EventoCompleto, "data_inicio">) {
+  return anoDe(m.data_original ?? e.data_inicio);
 }
 
-function semAcento(t: string) {
-  return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/** Imagem grande para fundos em tela cheia: o original das fotos, a miniatura grande dos demais. */
+export function imagemDeFundo(m: Midia | null, legenda?: string): ImagemFundo | null {
+  if (!m) return null;
+  const src = m.tipo === "imagem" ? urlMidia(m) : urlMiniatura(m, true);
+  if (!src) return null;
+  return { src, alt: m.texto_alternativo || "", legenda };
 }
 
-async function idsDaBusca(q: string, eventos: EventoCompleto[]): Promise<Set<string>> {
-  if (supabaseConfigurado) {
-    const { data } = await clientePublico().rpc("buscar_eventos", { termo: q }).select("id");
-    return new Set(((data as { id: string }[]) ?? []).map((r) => r.id));
-  }
-  const termo = semAcento(q);
-  const conteudos = new Map(eventosExemplo.map((e) => [e.id, textoDoTiptap(e.conteudo)]));
-  return new Set(
-    eventos
-      .filter((e) =>
-        semAcento(
-          [e.titulo, e.resumo, conteudos.get(e.id), ...e.midias.map((m) => `${m.titulo} ${m.descricao ?? ""} ${m.creditos ?? ""}`)].join(" "),
-        ).includes(termo),
-      )
-      .map((e) => e.id),
-  );
-}
+const ORDEM_PREVIA: Record<string, number> = { imagem: 0, video: 1, video_externo: 1, documento: 2, audio: 3 };
 
-export async function eventosFiltrados(filtros: FiltrosLinhaDoTempo) {
-  let eventos = await todosPublicados();
-  if (filtros.categoria) eventos = eventos.filter((e) => e.categorias.some((c) => c.slug === filtros.categoria));
-  if (filtros.tipo) {
-    const chave = filtros.tipo;
-    eventos = eventos.filter((e) => contarMidias(e.midias)[chave] > 0);
-  }
-  const q = filtros.q?.trim();
-  if (q) {
-    const ids = await idsDaBusca(q, eventos);
-    eventos = eventos.filter((e) => ids.has(e.id));
-  }
-  return eventos;
-}
-
-export interface Decada {
-  decada: number;
-  total: number;
-  anos: number[];
-}
-
-export function agruparDecadas(eventos: Pick<EventoCompleto, "data_inicio">[]): Decada[] {
-  const mapa = new Map<number, Decada>();
+export const anosDaLinha = cache(async (): Promise<AnoResumo[]> => {
+  const eventos = await todosPublicados();
+  const mapa = new Map<number, EventoCompleto[]>();
   for (const e of eventos) {
-    const d = decadaDe(e.data_inicio);
-    const item = mapa.get(d) ?? { decada: d, total: 0, anos: [] };
-    item.total++;
     const ano = anoDe(e.data_inicio);
-    if (!item.anos.includes(ano)) item.anos.push(ano);
-    mapa.set(d, item);
+    mapa.set(ano, [...(mapa.get(ano) ?? []), e]);
   }
-  return [...mapa.values()].sort((a, b) => a.decada - b.decada);
+  return [...mapa.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([ano, doAno]) => {
+      const midias = [...new Map(doAno.flatMap((e) => e.midias).map((m) => [m.id, m])).values()];
+      const previas = midias
+        .map((m) => ({ m, src: urlMiniatura(m) }))
+        .filter((x): x is { m: Midia; src: string } => !!x.src)
+        .sort((a, b) => ORDEM_PREVIA[a.m.tipo] - ORDEM_PREVIA[b.m.tipo])
+        .slice(0, 4)
+        .map(({ m, src }) => ({ id: m.id, src, alt: m.texto_alternativo || "", tipo: m.tipo, titulo: m.titulo }));
+      const comFoto = doAno.find((e) => e.capa?.tipo === "imagem") ?? doAno.find((e) => e.capa);
+      return {
+        ano,
+        eventos: doAno.map((e) => ({ titulo: e.titulo, slug: e.slug })),
+        previas,
+        fundo: imagemDeFundo(comFoto?.capa ?? null, comFoto?.titulo),
+        contagem: contarMidias(midias),
+      };
+    });
+});
+
+/** Acontecimentos de um ano, já com o texto completo. */
+export async function eventosDoAno(ano: number): Promise<EventoCompleto[]> {
+  const doAno = (await todosPublicados()).filter((e) => anoDe(e.data_inicio) === ano);
+  return Promise.all(doAno.map(async (e) => ({ ...e, conteudo: await conteudoDoEvento(e.id) })));
 }
 
-export async function eventosDaDecada(decada: number, filtros: FiltrosLinhaDoTempo) {
-  const eventos = await eventosFiltrados(filtros);
-  return eventos.filter((e) => decadaDe(e.data_inicio) === decada).map(paraCartao);
+export type TipoPagina = "fotos" | "videos" | "documentos";
+
+const DO_TIPO: Record<TipoPagina, (m: Midia) => boolean> = {
+  fotos: (m) => m.tipo === "imagem",
+  videos: (m) => m.tipo === "video" || m.tipo === "video_externo",
+  documentos: (m) => m.tipo === "documento",
+};
+
+export interface GrupoAno {
+  ano: number;
+  midias: Midia[];
+}
+
+/** Mídias de um tipo, separadas por ano (só as de acontecimentos publicados). */
+export async function midiasPorAno(tipo: TipoPagina): Promise<GrupoAno[]> {
+  const eventos = await todosPublicados();
+  const vistos = new Set<string>();
+  const mapa = new Map<number, Midia[]>();
+  for (const e of eventos) {
+    for (const m of e.midias) {
+      if (vistos.has(m.id) || !DO_TIPO[tipo](m)) continue;
+      vistos.add(m.id);
+      const ano = anoDaMidia(m, e);
+      mapa.set(ano, [...(mapa.get(ano) ?? []), m]);
+    }
+  }
+  return [...mapa.entries()].sort((a, b) => a[0] - b[0]).map(([ano, midias]) => ({ ano, midias }));
 }
 
 const conteudoDoEvento = unstable_cache(
@@ -220,47 +204,5 @@ export async function obterEventoPublicado(slug: string) {
       i < todos.length - 1
         ? { titulo: todos[i + 1].titulo, slug: todos[i + 1].slug, data_inicio: todos[i + 1].data_inicio }
         : null,
-  };
-}
-
-export interface ItemAcervo {
-  midia: Midia;
-  evento: { titulo: string; slug: string; data_inicio: string };
-  decada: number;
-}
-
-export async function listarAcervo(filtros: { tipo?: string; decada?: number; categoria?: string }) {
-  const eventos = await todosPublicados();
-  const vistos = new Set<string>();
-  const itens: ItemAcervo[] = [];
-  for (const e of eventos) {
-    if (filtros.categoria && !e.categorias.some((c) => c.slug === filtros.categoria)) continue;
-    for (const m of e.midias) {
-      if (vistos.has(m.id)) continue;
-      const decada = decadaDe(m.data_original ?? e.data_inicio);
-      if (filtros.decada && decada !== filtros.decada) continue;
-      if (filtros.tipo) {
-        const t = filtros.tipo;
-        const ok =
-          (t === "fotos" && m.tipo === "imagem") ||
-          (t === "videos" && (m.tipo === "video" || m.tipo === "video_externo")) ||
-          (t === "documentos" && m.tipo === "documento") ||
-          (t === "audios" && m.tipo === "audio");
-        if (!ok) continue;
-      }
-      vistos.add(m.id);
-      itens.push({ midia: m, evento: { titulo: e.titulo, slug: e.slug, data_inicio: e.data_inicio }, decada });
-    }
-  }
-  return itens;
-}
-
-export function lerFiltros(sp: Record<string, string | string[] | undefined>): FiltrosLinhaDoTempo {
-  const um = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || undefined;
-  const tipo = um(sp.tipo);
-  return {
-    categoria: um(sp.categoria),
-    tipo: tipo && ["fotos", "videos", "documentos", "audios"].includes(tipo) ? (tipo as FiltrosLinhaDoTempo["tipo"]) : undefined,
-    q: um(sp.q)?.slice(0, 120),
   };
 }

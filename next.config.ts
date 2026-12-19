@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.vimeocdn.com" },
     ],
   },
+  async redirects() {
+    // O antigo "Acervo" virou as páginas Fotos, Vídeos e Documentos.
+    return [{ source: "/acervo", destination: "/fotos", permanent: false }];
+  },
   async headers() {
     return [
       {

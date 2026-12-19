@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Sobre", description: `Sobre o arquiv
 export default function Sobre() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
-      <Folha semente="sobre" classeInterna="px-6 py-10 sm:px-12">
+      <Folha classeInterna="px-6 py-10 sm:px-12">
         <ManchaCafe semente="sobre-1" />
         <h1 className="tinta relative font-titulo text-5xl">Sobre este arquivo</h1>
         <div className="prosa relative mt-6 text-lg">

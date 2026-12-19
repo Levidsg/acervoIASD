@@ -1,19 +1,22 @@
 import type { MetadataRoute } from "next";
-import { todosPublicados } from "@/lib/dados";
+import { anosDaLinha, todosPublicados } from "@/lib/dados";
 import { siteUrl } from "@/lib/config";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const eventos = await todosPublicados();
+  const [eventos, anos] = await Promise.all([todosPublicados(), anosDaLinha()]);
   return [
     { url: `${siteUrl}/`, changeFrequency: "weekly", priority: 1 },
-    { url: `${siteUrl}/acervo`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/fotos`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/videos`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${siteUrl}/documentos`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/sobre`, priority: 0.5 },
     { url: `${siteUrl}/contato`, priority: 0.5 },
+    ...anos.map((a) => ({ url: `${siteUrl}/ano/${a.ano}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...eventos.map((e) => ({
       url: `${siteUrl}/evento/${e.slug}`,
       lastModified: e.atualizado_em,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.6,
     })),
   ];
 }

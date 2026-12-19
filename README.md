@@ -1,7 +1,7 @@
 # Linha do Tempo — Igreja Adventista do Sétimo Dia de Erechim
 
-Site público com a história da igreja em uma linha do tempo vertical, no estilo
-“arquivo de sacristia” (papel envelhecido, carimbos de ano, fotos sépia), e um
+Site público com a história da igreja ano a ano — fundo escuro, fotos antigas em
+tela cheia que se fundem devagar e folhas de papel com bordas queimadas —, e um
 painel administrativo para a secretaria cadastrar eventos, fotos, vídeos,
 documentos e áudios sem mexer em código.
 
@@ -9,7 +9,10 @@ documentos e áudios sem mexer em código.
 - **Supabase**: Postgres com RLS em todas as tabelas, Storage, Auth
 - Vídeos pelo YouTube (link colado no painel, player sem cookies); clipes curtos até 50 MB por upload
 - Leitor de PDF embutido com botão “Baixar documento”
-- Busca em português (sem acento), filtros, modo leitura, acessível por teclado
+- Página inicial: abertura em tela cheia e linha do tempo só com os anos; cada ano
+  surge ao rolar, mostra uma prévia dos arquivos e abre a página daquele ano
+- Menu: Início · Fotos · Vídeos · Documentos (essas três separadas por ano)
+- Modo leitura (fundo claro, sem texturas), acessível por teclado
 
 O plano de rotas, pastas e tokens está em [`PLANO.md`](PLANO.md).
 
@@ -145,6 +148,7 @@ aparecem em http://127.0.0.1:54324.
 | `npm run lint` / `npm run typecheck` | ESLint e TypeScript |
 | `npm run gerar:placeholders` | Recria as imagens, PDFs, áudio e vídeos de exemplo em `public/exemplo/` (precisa de `ffmpeg`) |
 | `npm run gerar:seed` | Recria `supabase/seed.sql` a partir de `src/lib/exemplo.ts` |
+| `python3 scripts/gerar-papel-queimado.py` | Recria a textura de borda queimada (`public/texturas/papel-queimado.webp`; precisa de numpy e Pillow) |
 
 ---
 
@@ -190,13 +194,14 @@ aparecem em http://127.0.0.1:54324.
 ```
 src/
   app/
-    (site)/            páginas públicas: /, /evento/[slug], /acervo, /sobre, /contato
+    (site)/            páginas públicas: /, /ano/[ano], /evento/[slug], /fotos, /videos,
+                       /documentos, /sobre, /contato
     admin/             /admin/entrar, auth, prévia e o painel em (painel)/
     admin/acoes/       server actions (eventos, mídias, categorias, contribuições, usuários)
-    api/linha-do-tempo carregamento das décadas sob demanda
   components/
-    papel/             texturas, carimbo, manchas de café, cantoneiras, filtros SVG
-    linha-do-tempo/    linha, cartões, tiras de década, navegação por anos, filtros
+    papel/             folha queimada, carimbo, cantoneiras, filtros SVG
+    inicio/            abertura em tela cheia, fundo de imagens, linha dos anos
+    site/              menu, páginas por ano (fotos/vídeos/documentos), contagens
     evento/            galeria + lightbox, vídeo (projetor), PDF, áudio, compartilhar
     admin/             editor, uploader TUS, ficha da mídia, seletor, formulários
   lib/                 dados, datas, mídias, processamento no navegador, Supabase

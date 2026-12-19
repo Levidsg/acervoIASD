@@ -18,6 +18,10 @@
   --color-lacre-escuro: #5e1612;
   --color-verde-oxidado: #4f5d47;
   --color-madeira: #3a2a1c;
+  --color-carvao: #150e09;
+  --color-fuligem: #241811;
+  --color-papel-queimado: #c4aa7a;
+  --color-brasa: #d9822b;
 
   --font-*: initial;
   --font-titulo: var(--fonte-fell), "IM Fell English", Georgia, serif;
@@ -28,6 +32,17 @@
   --shadow-papel: 0 1px 2px rgba(60, 35, 15, 0.12), 0 10px 28px rgba(60, 35, 15, 0.18);
   --shadow-leve: 0 2px 10px rgba(60, 35, 15, 0.14);
   --shadow-funda: 0 20px 60px rgba(60, 35, 15, 0.35);
+
+  --animate-zoom-lento: zoom-lento 16s ease-out both;
+
+  @keyframes zoom-lento {
+    from {
+      transform: scale(1.14);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
 
   --animate-desenrolar: desenrolar 900ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
 
@@ -91,7 +106,7 @@ body {
 
 /* Foco visível: anel de 3px em lacre */
 :focus-visible {
-  outline: 3px solid var(--lacre);
+  outline: 3px solid var(--anel, var(--lacre));
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -99,6 +114,64 @@ body {
 }
 
 @layer components {
+/* ------------------------------------------------------------------
+   Tema noturno do site público: fundo de fuligem, tinta clara.
+   Dentro de qualquer papel a tinta volta a ser escura.
+------------------------------------------------------------------- */
+.tema-noite {
+  color-scheme: dark;
+  --color-tinta-ferro: #efe3c8;
+  --tinta-ferro: #efe3c8;
+  --color-tinta-desbotada: #c2ad88;
+  --tinta-desbotada: #c2ad88;
+  --color-sepia-cafe: #c9935a;
+  --sepia-cafe: #c9935a;
+  --color-lacre: #b8392e;
+  --lacre: #b8392e;
+  --anel: #e8806e;
+  --tinta-destaque: #f6e8c7;
+  --tinta-dourada: #e6cfa0;
+  color: var(--tinta-ferro);
+}
+.tema-noite :is(.folha, .papel, .ficha, .recorte, .tira, .bg-papel-velho, .bg-papel-claro, dialog) {
+  color-scheme: light;
+  --color-tinta-ferro: #2a1d13;
+  --tinta-ferro: #2a1d13;
+  --color-tinta-desbotada: #4a3726;
+  --tinta-desbotada: #4a3726;
+  --color-sepia-cafe: #5a3714;
+  --sepia-cafe: #5a3714;
+  --color-lacre: #7a1f1a;
+  --lacre: #7a1f1a;
+  --anel: #7a1f1a;
+  color: var(--tinta-ferro);
+}
+.fundo-noite {
+  background-color: #19110b;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(120, 70, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 60% at 100% 100%, rgba(90, 40, 15, 0.2), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 0% 60%, rgba(60, 35, 15, 0.35), transparent 70%),
+    var(--ruido-fino);
+}
+/* Degradê para fundir imagens em tela cheia com o fundo */
+.esvai-baixo {
+  background: linear-gradient(to bottom, transparent 0%, rgba(25, 17, 11, 0.55) 55%, #19110b 100%);
+}
+.esvai-cima {
+  background: linear-gradient(to top, transparent 0%, rgba(25, 17, 11, 0.55) 55%, #19110b 100%);
+}
+.vinheta {
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(25, 17, 11, 0.15), rgba(15, 9, 5, 0.78));
+}
+.sombra-texto {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+/* Imagem de fundo envelhecida (sépia e escurecida) */
+.foto-fundo {
+  filter: sepia(0.55) saturate(0.8) brightness(0.62) contrast(1.05);
+}
+
 .pular-conteudo {
   position: absolute;
   left: 1rem;
@@ -126,25 +199,25 @@ body {
 
 /* Folha de papel: sombra marrom difusa no invólucro + borda irregular na folha */
 .folha-sombra {
-  filter: drop-shadow(0 1px 1px rgba(60, 35, 15, 0.14)) drop-shadow(0 10px 18px rgba(60, 35, 15, 0.18));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
 }
+/* Papel com bordas queimadas: moldura em 9 fatias (scripts/gerar-papel-queimado.py)
+   e o miolo pintado só dentro da moldura, para o fogo "comer" a borda de verdade. */
 .folha {
+  --queima: 26px;
   position: relative;
-  background-color: var(--papel-velho);
+  border: var(--queima) solid transparent;
+  border-image: url("/texturas/papel-queimado.webp") 128 / var(--queima) round;
+  background-color: var(--color-papel-queimado);
   background-image: var(--ruido-fino),
-    radial-gradient(ellipse at 50% 40%, rgba(255, 252, 240, 0.6), transparent 70%);
-  box-shadow:
-    inset 0 0 36px rgba(138, 90, 43, 0.32),
-    inset 0 0 5px rgba(90, 50, 20, 0.35);
+    radial-gradient(ellipse at 50% 35%, rgba(255, 238, 200, 0.3), transparent 70%),
+    radial-gradient(ellipse at 50% 115%, rgba(90, 50, 15, 0.22), transparent 60%);
+  background-clip: padding-box;
 }
-.borda-1 {
-  clip-path: polygon(0.4% 1.2%, 12% 0.2%, 28% 0.9%, 47% 0.1%, 66% 0.8%, 83% 0%, 99.6% 0.9%, 100% 18%, 99.3% 41%, 99.9% 63%, 99.2% 86%, 99.8% 99.4%, 81% 100%, 58% 99.2%, 37% 99.9%, 18% 99.1%, 0.5% 99.8%, 0% 78%, 0.7% 52%, 0.1% 29%);
-}
-.borda-2 {
-  clip-path: polygon(0% 0.6%, 19% 1.1%, 38% 0.2%, 59% 1%, 78% 0.3%, 99.5% 0.8%, 99.9% 24%, 99.2% 49%, 100% 71%, 99.4% 99.1%, 76% 99.9%, 55% 99.1%, 33% 100%, 14% 99.3%, 0.3% 99.9%, 0.8% 74%, 0% 47%, 0.6% 22%);
-}
-.borda-3 {
-  clip-path: polygon(0.8% 0%, 22% 0.8%, 44% 0.1%, 61% 0.9%, 85% 0.2%, 100% 1%, 99.3% 27%, 100% 55%, 99.4% 80%, 100% 99.5%, 86% 99.1%, 64% 100%, 41% 99.3%, 20% 99.9%, 0% 99.2%, 0.6% 70%, 0% 44%, 0.7% 19%);
+@media (min-width: 640px) {
+  .folha {
+    --queima: 34px;
+  }
 }
 
 /* Tinta de tipografia móvel (filtro SVG definido no layout) */
@@ -281,6 +354,20 @@ body {
   background: var(--papel-velho);
   border-color: var(--tinta-ferro);
 }
+.tema-noite .botao-contorno {
+  background: rgba(21, 14, 9, 0.45);
+}
+.tema-noite .botao-contorno:hover:not(:disabled) {
+  background: rgba(201, 147, 90, 0.18);
+  border-color: var(--brasa-borda, #d9822b);
+}
+.tema-noite :is(.folha, .papel, .ficha, dialog, .bg-papel-velho) .botao-contorno {
+  background: rgba(243, 234, 211, 0.6);
+}
+.tema-noite :is(.folha, .papel, .ficha, dialog, .bg-papel-velho) .botao-contorno:hover:not(:disabled) {
+  background: var(--papel-velho);
+  border-color: var(--tinta-ferro);
+}
 .botao-discreto {
   color: var(--tinta-ferro);
 }
@@ -375,6 +462,7 @@ html[data-modo-leitura] body {
   font-size: 20px;
 }
 html[data-modo-leitura] .fundo-papiro,
+html[data-modo-leitura] .fundo-noite,
 html[data-modo-leitura] .folha,
 html[data-modo-leitura] .tira,
 html[data-modo-leitura] .ficha,
@@ -384,10 +472,47 @@ html[data-modo-leitura] .recorte {
 html[data-modo-leitura] .fundo-papiro {
   background-color: var(--papel-velho);
 }
+/* No modo leitura o site inteiro vira papel claro com tinta escura */
+html[data-modo-leitura] .tema-noite {
+  color-scheme: light;
+  --color-tinta-ferro: #2e2118;
+  --tinta-ferro: #2e2118;
+  --color-tinta-desbotada: #5b4633;
+  --tinta-desbotada: #5b4633;
+  --color-sepia-cafe: #6e4520;
+  --sepia-cafe: #6e4520;
+  --color-lacre: #7a1f1a;
+  --lacre: #7a1f1a;
+  --anel: #7a1f1a;
+}
+html[data-modo-leitura] .tema-noite {
+  --tinta-destaque: #2e2118;
+  --tinta-dourada: #5b4633;
+}
+html[data-modo-leitura] .fundo-noite {
+  background: #f6efdd;
+}
+html[data-modo-leitura] .cabecalho {
+  background: #efe6d0 !important;
+  box-shadow: 0 1px 0 rgba(107, 84, 64, 0.35) !important;
+  backdrop-filter: none !important;
+}
+html[data-modo-leitura] .tema-noite .botao-contorno {
+  background: rgba(243, 234, 211, 0.6);
+}
+html[data-modo-leitura] .sombra-texto {
+  text-shadow: none;
+}
 html[data-modo-leitura] .folha {
+  --queima: 0px;
+  border-width: 0;
+  border-image-source: none;
+  border-image-width: 0;
   background-color: #fbf7ec;
   box-shadow: 0 0 0 1.5px rgba(107, 84, 64, 0.45);
-  clip-path: none;
+}
+html[data-modo-leitura] .so-tema {
+  display: none !important;
 }
 html[data-modo-leitura] .recorte {
   clip-path: none;

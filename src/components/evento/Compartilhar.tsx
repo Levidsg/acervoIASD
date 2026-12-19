@@ -2,10 +2,11 @@
 import { useState } from "react";
 import { Check, Share2 } from "lucide-react";
 
-export function Compartilhar({ titulo, texto }: { titulo: string; texto?: string }) {
+/** Compartilha a página atual ou, se `caminho` for dado, esse endereço do site. */
+export function Compartilhar({ titulo, texto, caminho }: { titulo: string; texto?: string; caminho?: string }) {
   const [copiado, setCopiado] = useState(false);
   async function compartilhar() {
-    const url = window.location.href.split("#")[0];
+    const url = caminho ? new URL(caminho, window.location.origin).href : window.location.href.split("#")[0];
     if (navigator.share) {
       try {
         await navigator.share({ title: titulo, text: texto, url });

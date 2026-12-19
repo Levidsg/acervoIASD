@@ -77,24 +77,20 @@ export interface ContagemMidias {
   audios: number;
 }
 
-/** Versão leve, usada nos cartões da linha do tempo (enviada ao navegador). */
-export interface EventoCartao {
-  id: string;
-  titulo: string;
-  slug: string;
-  data_inicio: string;
-  precisao_data: PrecisaoData;
-  resumo: string | null;
-  exemplo: boolean;
-  categorias: Categoria[];
-  capa: Pick<Midia, "id" | "tipo" | "titulo" | "texto_alternativo" | "bucket" | "caminho_storage" | "miniatura_caminho" | "miniatura_grande_caminho" | "url_externa" | "largura" | "altura"> | null;
-  contagem: ContagemMidias;
+/** Imagem usada como fundo em tela cheia (hero, linha do tempo, página do ano). */
+export interface ImagemFundo {
+  src: string;
+  alt: string;
+  legenda?: string;
 }
 
-export interface FiltrosLinhaDoTempo {
-  categoria?: string;
-  tipo?: "fotos" | "videos" | "documentos" | "audios";
-  q?: string;
+/** Um ano da linha do tempo, com a prévia do que há nele (enviado ao navegador). */
+export interface AnoResumo {
+  ano: number;
+  eventos: { titulo: string; slug: string }[];
+  previas: { id: string; src: string; alt: string; tipo: TipoMidia; titulo: string }[];
+  fundo: ImagemFundo | null;
+  contagem: ContagemMidias;
 }
 
 export interface Perfil {

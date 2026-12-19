@@ -72,3 +72,16 @@ public/exemplo/                 placeholders (imagens SVG, PDF, áudio, vídeo)
 - Foco: anel 3px `--lacre`.
 - Movimento: desenrolar da folha de abertura (900ms) + linha desenhada a pena no scroll; transições 150–250ms; tudo desligado com `prefers-reduced-motion`.
 - Modo leitura: remove texturas e manchas (`html[data-modo-leitura]`).
+
+---
+
+## Revisão de design (pedido da igreja)
+
+O desenho acima foi substituído por:
+
+- Tema escuro (fuligem) com folhas de papel de **bordas queimadas** (moldura em 9 fatias gerada por `scripts/gerar-papel-queimado.py`).
+- `/`: abertura em **tela cheia** com fotos que se fundem devagar; **linha do tempo só com os anos** — cada ano surge por baixo e esmaece ao subir, com prévia dos arquivos; a foto do ano em foco ocupa o fundo.
+- `/ano/[ano]`: tudo o que aconteceu no ano, com imagens em tela cheia entre os acontecimentos.
+- Menu: **Início · Fotos · Vídeos · Documentos**; essas páginas são separadas por ano (sem linha do tempo). `/acervo` redireciona para `/fotos`.
+- Saíram a busca, os filtros por categoria e o carregamento por década da página inicial.
+
