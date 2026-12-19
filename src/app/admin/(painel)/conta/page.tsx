@@ -1,4 +1,5 @@
 import { exigirMembro } from "@/lib/admin";
+import { BotaoEnviar } from "@/components/admin/BotaoEnviar";
 import { FormularioAcao } from "@/components/admin/FormularioAcao";
 import { atualizarConta } from "../../acoes/conta";
 
@@ -16,8 +17,6 @@ export default async function Conta({ searchParams }: { searchParams: Promise<{ 
         </p>
       )}
       <FormularioAcao acao={atualizarConta} className="mt-6 space-y-4 rounded border border-sepia-cafe/30 bg-papel-claro p-5">
-        {(pendente) => (
-          <>
             <p className="text-tinta-desbotada">E-mail: {user.email}</p>
             <div>
               <label htmlFor="nome" className="rotulo">Seu nome</label>
@@ -32,9 +31,7 @@ export default async function Conta({ searchParams }: { searchParams: Promise<{ 
               <label htmlFor="confirmacao" className="rotulo">Repita a nova senha</label>
               <input id="confirmacao" name="confirmacao" type="password" autoComplete="new-password" className="campo" />
             </div>
-            <button className="botao botao-lacre" disabled={pendente}>{pendente ? "Salvando…" : "Salvar"}</button>
-          </>
-        )}
+            <BotaoEnviar className="botao botao-lacre" pendente="Salvando…">Salvar</BotaoEnviar>
       </FormularioAcao>
     </div>
   );

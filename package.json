@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "gerar:placeholders": "node scripts/gerar-placeholders.mjs",
+    "gerar:seed": "node scripts/gerar-seed.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { exigirMembro } from "@/lib/admin";
+import { BotaoEnviar } from "@/components/admin/BotaoEnviar";
 import { FormularioAcao } from "@/components/admin/FormularioAcao";
 import { aprovarContribuicao, recusarContribuicao } from "../../acoes/contribuicoes";
 import { formatarDataHora } from "@/lib/datas";
@@ -14,9 +15,19 @@ const ABAS = [
   { valor: "recusada", rotulo: "Recusadas" },
 ];
 
-export default async function Contribuicoes({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+export default async function Contribuicoes({ searchParams }: { searchParams: Promise<{ status?: string; aviso?: string; copiados?: string; falhas?: string }> }) {
   const { supabase } = await exigirMembro();
-  const pedido = (await searchParams).status;
+  const params = await searchParams;
+  const pedido = params.status;
+  const copiados = Number(params.copiados) || 0;
+  const falhas = Number(params.falhas) || 0;
+  const aviso =
+    params.aviso === "aprovada"
+      ? `Contribuição aprovada: ${copiados} arquivo(s) enviados para a biblioteca. Abra “Fotos e arquivos” → “Sem evento vinculado” para completar as fichas.` +
+        (falhas ? ` ${falhas} arquivo(s) não puderam ser copiados — eles continuam na aba “Aprovadas”; baixe e envie pelo painel.` : "")
+      : params.aviso === "recusada"
+        ? "Contribuição recusada. Ela continua guardada na aba “Recusadas”."
+        : null;
   const status = ABAS.some((a) => a.valor === pedido) ? pedido! : "pendente";
   const { data } = await supabase.from("contribuicoes").select("*").eq("status", status).order("criado_em", { ascending: false }).limit(200);
   const lista = (data as Contribuicao[]) ?? [];
@@ -28,6 +39,11 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
     <div className="max-w-4xl">
       <h1 className="font-titulo text-4xl">Contribuições do público</h1>
       <p className="mt-2">Fotos, documentos e relatos enviados pelo formulário “Envie sua memória”. Nada é publicado sem passar por aqui.</p>
+      {aviso && (
+        <p role="status" className={`mt-4 rounded border p-3 ${falhas ? "border-lacre/50 text-lacre" : "border-verde-oxidado/50 text-verde-oxidado"}`}>
+          {aviso}
+        </p>
+      )}
       <nav aria-label="Situação" className="mt-5 flex gap-1">
         {ABAS.map((a) => (
           <Link key={a.valor} href={`/admin/contribuicoes?status=${a.valor}`} aria-current={a.valor === status ? "page" : undefined} className={`botao ${a.valor === status ? "botao-lacre" : "botao-contorno"}`}>
@@ -65,12 +81,8 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
               {status === "pendente" && (
                 <div className="mt-4 flex flex-wrap gap-3">
                   <FormularioAcao acao={aprovarContribuicao}>
-                    {(p) => (
-                      <>
                         <input type="hidden" name="id" value={c.id} />
-                        <button className="botao botao-lacre" disabled={p}>{p ? "Copiando arquivos…" : "Aprovar e enviar para a biblioteca"}</button>
-                      </>
-                    )}
+                        <BotaoEnviar className="botao botao-lacre" pendente="Copiando arquivos…">Aprovar e enviar para a biblioteca</BotaoEnviar>
                   </FormularioAcao>
                   <FormularioAcao acao={recusarContribuicao} confirmar="Recusar esta contribuição?">
                     <input type="hidden" name="id" value={c.id} />

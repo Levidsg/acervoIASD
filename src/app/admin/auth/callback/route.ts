@@ -13,10 +13,14 @@ export async function GET(req: NextRequest) {
   const tokenHash = url.searchParams.get("token_hash");
   const tipo = url.searchParams.get("type") as EmailOtpType | null;
 
+  // Sem código na query: a sessão veio no fragmento (#access_token=…), que só o navegador vê.
+  // O navegador mantém o fragmento ao seguir este redirecionamento.
+  if (!code && !tokenHash) return NextResponse.redirect(new URL("/admin/auth/confirmar", url.origin));
+
   let erro = null;
   if (code) erro = (await supabase.auth.exchangeCodeForSession(code)).error;
   else if (tokenHash && tipo) erro = (await supabase.auth.verifyOtp({ token_hash: tokenHash, type: tipo })).error;
-  else erro = new Error("sem código");
+  else erro = new Error("link incompleto");
 
   if (erro) return NextResponse.redirect(new URL("/admin/entrar?erro=link-invalido", url.origin));
   const final = tipo === "invite" || tipo === "recovery" ? "/admin/conta?definir-senha=1" : destino;

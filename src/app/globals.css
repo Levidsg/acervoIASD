@@ -62,6 +62,7 @@
 }
 
 html {
+  overflow-x: clip;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 5rem;
@@ -74,6 +75,8 @@ html {
 }
 
 body {
+  /* manchas e bordas decorativas podem passar da margem; "clip" não quebra o position: sticky */
+  overflow-x: clip;
   background-color: var(--papiro);
   color: var(--tinta-ferro);
   font-family: var(--font-texto);
@@ -423,5 +426,11 @@ html[data-modo-leitura] .folha-sombra {
     float: left;
     height: 0;
     pointer-events: none;
+  }
+}
+
+@layer base {
+  code {
+    overflow-wrap: anywhere;
   }
 }

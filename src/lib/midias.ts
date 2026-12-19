@@ -59,7 +59,7 @@ export function formatarTamanho(bytes: number | null | undefined) {
   if (!bytes && bytes !== 0) return "";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 ** 2) return `${(bytes / 1024).toFixed(0)} KB`;
-  if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(1).replace(".", ",")} MB`;
+  if (bytes < 1024 ** 3) return `${(bytes / 1024 ** 2).toFixed(bytes % 1024 ** 2 === 0 ? 0 : 1).replace(".", ",")} MB`;
   return `${(bytes / 1024 ** 3).toFixed(2).replace(".", ",")} GB`;
 }
 

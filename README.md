@@ -1,36 +1,206 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Linha do Tempo da Igreja
 
-## Getting Started
+Site público com a história da igreja em uma linha do tempo vertical, no estilo
+“arquivo de sacristia” (papel envelhecido, carimbos de ano, fotos sépia), e um
+painel administrativo para a secretaria cadastrar eventos, fotos, vídeos,
+documentos e áudios sem mexer em código.
 
-First, run the development server:
+- **Next.js 15** (App Router) + TypeScript + Tailwind CSS v4 (só tokens próprios)
+- **Supabase**: Postgres com RLS em todas as tabelas, Storage, Auth
+- Vídeos por upload retomável (TUS, até 500 MB) ou link do YouTube/Vimeo
+- Leitor de PDF embutido com botão “Baixar documento”
+- Busca em português (sem acento), filtros, modo leitura, acessível por teclado
+
+O plano de rotas, pastas e tokens está em [`PLANO.md`](PLANO.md).
+
+---
+
+## 1. Ver funcionando em 1 minuto (modo demonstração)
+
+Sem nenhuma configuração, o site abre com os **8 eventos de exemplo** guardados no
+próprio código. O painel `/admin` mostra as instruções de configuração.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requisitos: **Node.js 20.9 ou mais novo** (para `npm run gerar:seed`, Node 22.18+).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 2. Criar o banco no Supabase
 
-To learn more about Next.js, take a look at the following resources:
+1. Crie um projeto em https://supabase.com (região São Paulo, se possível).
+2. Em **SQL Editor**, cole e rode o conteúdo de
+   [`supabase/migrations/0001_inicial.sql`](supabase/migrations/0001_inicial.sql).
+   Ele cria tabelas, índices, busca em português, funções, gatilhos de histórico,
+   políticas RLS e os três buckets do Storage. Pode ser rodado de novo sem estragar nada.
+3. (Opcional) Rode também [`supabase/seed.sql`](supabase/seed.sql) para carregar os
+   8 eventos fictícios de exemplo. Eles aparecem marcados como **exemplo** no painel,
+   e a Visão geral tem um botão **“Apagar dados de exemplo”** para removê-los de uma vez.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Prefere a linha de comando? `npx supabase link --project-ref SEU-REF` e depois
+> `npx supabase db push` aplica a migração.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Ajustes no painel do Supabase
 
-## Deploy on Vercel
+| Onde | O quê | Por quê |
+|---|---|---|
+| **Authentication → Sign In / Providers** | Desligue **“Allow new users to sign up”** | Só a secretaria entra; ninguém se cadastra sozinho. |
+| **Authentication → URL Configuration** | *Site URL* = endereço do site (ex.: `https://historia.suaigreja.org.br`). Em *Redirect URLs* adicione `https://historia.suaigreja.org.br/admin/auth/callback` e `http://localhost:3000/admin/auth/callback` | Links mágicos, convites e recuperação de senha voltam para cá. |
+| **Authentication → Emails → SMTP** | Configure um SMTP próprio (Gmail da igreja, Brevo, Resend…) | O envio padrão do Supabase manda poucos e-mails por hora — convites podem não chegar. |
+| **Storage → Settings** | *Global file size limit* = **500 MB** | Necessário para vídeos grandes. **No plano Free o máximo é 50 MB**: nesse caso, publique vídeos maiores no YouTube e cole o link no painel. |
+| **Database → Extensions** (opcional) | Ative `pg_cron` e rode o trecho comentado no fim da migração | Esvazia a lixeira automaticamente após 30 dias. Sem isso, o administrador esvazia pelo painel. |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Os modelos de e-mail padrão funcionam: o site entende tanto `?code=` quanto
+`#access_token=` no retorno.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 3. Variáveis de ambiente
+
+Copie o modelo e preencha:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variável | Onde encontrar | Observação |
+|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API → Project URL | |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → `anon` / publishable | Pública, protegida pelas regras RLS. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → `service_role` / secret | **Secreta.** Usada só no servidor, para convidar usuários. Nunca coloque em variável `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_SITE_URL` | O endereço do site | Usado no Open Graph, sitemap e convites. |
+| `NEXT_PUBLIC_IGREJA_NOME`, `_CIDADE`, `_ANO_FUNDACAO`, `_FRASE` | — | Textos do cabeçalho, rodapé e página inicial. |
+
+---
+
+## 4. Criar o primeiro administrador
+
+O primeiro usuário precisa ser criado à mão (depois, ele convida os outros pelo painel).
+
+1. No Supabase, vá em **Authentication → Users → Add user → Create new user**.
+2. Informe o e-mail e uma senha forte, e marque **Auto Confirm User**.
+3. Abra o **SQL Editor** e rode, trocando nome e e-mail:
+
+   ```sql
+   insert into public.perfis (id, nome, email, papel)
+   select id, 'Nome da Pessoa', email, 'administrador'
+   from auth.users
+   where email = 'secretaria@suaigreja.org.br';
+   ```
+
+4. Acesse `/admin/entrar`, entre com o e-mail e a senha, e pronto.
+
+A partir daí, em **Painel → Usuários**, o administrador convida pessoas como
+**Editor** (cadastra e edita, não exclui definitivamente nem gerencia usuários) ou
+**Administrador**. O convidado recebe um e-mail, clica no link e define a própria senha.
+Para tirar o acesso de alguém, mude **Acesso** para **Desativado** e salve — a pessoa
+perde o acesso ao painel na hora, e o histórico de alterações dela é mantido.
+
+---
+
+## 5. Publicar na Vercel
+
+1. Envie este projeto para um repositório no GitHub.
+2. Em https://vercel.com, **Add New → Project** e importe o repositório
+   (o framework Next.js é detectado sozinho).
+3. Em **Environment Variables**, cadastre as mesmas variáveis do `.env.local`
+   (com `NEXT_PUBLIC_SITE_URL` apontando para o domínio final).
+4. Faça o deploy e adicione o endereço final às *Redirect URLs* do Supabase (passo 2).
+
+As páginas públicas ficam em cache e são atualizadas automaticamente quando a
+secretaria salva algo no painel (e, no máximo, a cada 5 minutos).
+
+---
+
+## 6. Desenvolvimento com Supabase local (opcional)
+
+Com Docker instalado:
+
+```bash
+npx supabase start
+```
+
+```bash
+npx supabase db reset
+```
+
+O `db reset` aplica a migração e o `seed.sql`. Use a URL e as chaves que o
+`supabase start` imprime no `.env.local`. E-mails de teste (convites, links mágicos)
+aparecem em http://127.0.0.1:54324.
+
+### Scripts
+
+| Comando | Faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` / `npm start` | Build e servidor de produção |
+| `npm run lint` / `npm run typecheck` | ESLint e TypeScript |
+| `npm run gerar:placeholders` | Recria as imagens, PDFs, áudio e vídeos de exemplo em `public/exemplo/` (precisa de `ffmpeg`) |
+| `npm run gerar:seed` | Recria `supabase/seed.sql` a partir de `src/lib/exemplo.ts` |
+
+---
+
+## 7. Como funciona o painel (resumo para a secretaria)
+
+- **Eventos**: crie um rascunho, escreva o texto, escolha a data (dia exato, só mês e
+  ano, só o ano ou “por volta de”), marque categorias e anexe mídias. Rascunhos são
+  salvos sozinhos a cada 10 segundos. **Pré-visualizar** mostra a página como o
+  público verá. **Publicar** só é permitido quando todas as fotos têm descrição.
+- **Fotos e arquivos**: arraste arquivos para enviar. Limites: fotos 25 MB (HEIC do
+  iPhone é convertido para JPG), vídeos 500 MB (com pausar/retomar), documentos 50 MB,
+  áudios 100 MB. Depois do envio, preencha a ficha — a **descrição da foto é obrigatória**
+  (é lida por quem usa leitor de tela). Vídeos aceitam legenda `.vtt`.
+  Miniaturas (400 e 1200 px), quadro do vídeo e capa do PDF são gerados sozinhos.
+- **Lixeira**: mídias excluídas ficam 30 dias na lixeira e somem do site na hora.
+  Só o administrador exclui definitivamente.
+- **Contribuições**: o que o público envia por “Envie sua memória” fica numa fila.
+  Ao aprovar, os arquivos vão para a biblioteca, prontos para ganhar ficha e evento.
+- **Visão geral**: contadores, espaço usado e últimas alterações (quem fez o quê).
+
+---
+
+## 8. Segurança e decisões
+
+- **RLS em todas as tabelas.** Visitantes só leem eventos publicados e mídias fora da
+  lixeira. Editores e administradores são definidos pela tabela `perfis`; um usuário do
+  Auth sem perfil (ou desativado) não acessa nada do painel. Um editor não consegue
+  promover a si mesmo (há um gatilho que impede).
+- **Buckets**: `midias-publicas` e `documentos` são públicos para leitura (o site precisa
+  exibir e baixar os arquivos; os nomes levam um identificador aleatório). Só membros do
+  painel enviam; só administradores apagam. `contribuicoes` é **privado**: o público
+  pode apenas enviar, e o painel lê por links temporários.
+- O formulário de contribuição tem campo-isca contra robôs e limites de tamanho/tipo.
+- A chave `service_role` só é usada em ações do servidor que exigem administrador.
+- Histórico de alterações é gravado por gatilho no banco, não pelo navegador.
+
+---
+
+## 9. Estrutura
+
+```
+src/
+  app/
+    (site)/            páginas públicas: /, /evento/[slug], /acervo, /sobre, /contato
+    admin/             /admin/entrar, auth, prévia e o painel em (painel)/
+    admin/acoes/       server actions (eventos, mídias, categorias, contribuições, usuários)
+    api/linha-do-tempo carregamento das décadas sob demanda
+  components/
+    papel/             texturas, carimbo, manchas de café, cantoneiras, filtros SVG
+    linha-do-tempo/    linha, cartões, tiras de década, navegação por anos, filtros
+    evento/            galeria + lightbox, vídeo (projetor), PDF, áudio, compartilhar
+    admin/             editor, uploader TUS, ficha da mídia, seletor, formulários
+  lib/                 dados, datas, mídias, processamento no navegador, Supabase
+supabase/
+  migrations/0001_inicial.sql   tabelas, RLS, buckets, índices, busca
+  seed.sql                       8 eventos de exemplo
+public/exemplo/                  arquivos dos eventos de exemplo
+scripts/                         geradores de placeholders e do seed
+```

@@ -50,7 +50,7 @@ export function EditorTexto({ valor, aoMudar, idRotulo }: { valor: TiptapNode | 
 
   return (
     <div className="overflow-hidden rounded border-[1.5px] border-sepia-cafe/55 bg-papel-claro focus-within:outline focus-within:outline-[3px] focus-within:outline-lacre">
-      <div role="toolbar" aria-label="Formatação" className="flex flex-wrap gap-1 border-b border-sepia-cafe/30 bg-papiro/60 p-1">
+      <div role="toolbar" aria-label="Formatação" onMouseDown={(e) => e.preventDefault()} className="flex flex-wrap gap-1 border-b border-sepia-cafe/30 bg-papiro/60 p-1">
         {botoes.map(({ rotulo, Icone, ativo, acao }) => (
           <button
             key={rotulo}

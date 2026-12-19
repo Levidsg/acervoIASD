@@ -12,11 +12,11 @@ export function FormularioAcao({
   confirmar,
 }: {
   acao: Acao;
-  children: ReactNode | ((pendente: boolean) => ReactNode);
+  children: ReactNode;
   className?: string;
   confirmar?: string;
 }) {
-  const [estado, executar, pendente] = useActionState(acao, null);
+  const [estado, executar] = useActionState(acao, null);
   return (
     <form
       action={executar}
@@ -25,7 +25,7 @@ export function FormularioAcao({
         if (confirmar && !window.confirm(confirmar)) e.preventDefault();
       }}
     >
-      {typeof children === "function" ? children(pendente) : children}
+      {children}
       {estado?.mensagem && (
         <p role={estado.ok ? "status" : "alert"} className={`mt-2 text-[0.95rem] ${estado.ok ? "text-verde-oxidado" : "text-lacre"}`}>
           {estado.mensagem}

@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { exigirMembro, type Resultado } from "@/lib/admin";
 import { BUCKET_CONTRIBUICOES, BUCKET_DOCUMENTOS, BUCKET_PUBLICO } from "@/lib/config";
 
@@ -60,17 +61,15 @@ export async function aprovarContribuicao(_: Resultado | null, f: FormData): Pro
   }
   await supabase.from("contribuicoes").update({ status: "aprovada", revisado_por: user.id, revisado_em: new Date().toISOString() }).eq("id", id);
   revalidatePath("/admin", "layout");
-  return {
-    ok: true,
-    mensagem:
-      `${copiados} arquivo(s) enviados para a biblioteca. Abra “Fotos e arquivos” → “Sem evento vinculado” para completar as fichas.` +
-      (ignorados.length ? ` Não foi possível copiar: ${ignorados.join(", ")}.` : ""),
-  };
+  // O cartão sai da aba "Pendentes" ao aprovar; por isso o aviso vai na URL e aparece no topo da página.
+  if (ignorados.length) console.error("Contribuição aprovada com arquivos não copiados:", ignorados);
+  redirect(`/admin/contribuicoes?aviso=aprovada&copiados=${copiados}&falhas=${ignorados.length}`);
 }
 
 export async function recusarContribuicao(_: Resultado | null, f: FormData): Promise<Resultado> {
   const { supabase, user } = await exigirMembro();
   const { error } = await supabase.from("contribuicoes").update({ status: "recusada", revisado_por: user.id, revisado_em: new Date().toISOString() }).eq("id", String(f.get("id")));
   revalidatePath("/admin", "layout");
-  return error ? { ok: false, mensagem: error.message } : { ok: true, mensagem: "Contribuição recusada." };
+  if (error) return { ok: false, mensagem: error.message };
+  redirect("/admin/contribuicoes?aviso=recusada");
 }

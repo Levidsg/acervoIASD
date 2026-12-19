@@ -6,7 +6,8 @@ import "./globals.css";
 
 const fell = IM_Fell_English({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--fonte-fell", display: "swap" });
 const garamond = EB_Garamond({ weight: ["400", "500", "600"], style: ["normal", "italic"], subsets: ["latin"], variable: "--fonte-garamond", display: "swap" });
-const mao = Homemade_Apple({ weight: "400", subsets: ["latin"], variable: "--fonte-mao", display: "swap" });
+// Manuscrita é decorativa (uma por cartão): não precisa bloquear a primeira pintura.
+const mao = Homemade_Apple({ weight: "400", subsets: ["latin"], variable: "--fonte-mao", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

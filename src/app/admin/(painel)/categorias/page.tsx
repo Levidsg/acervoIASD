@@ -1,4 +1,5 @@
 import { exigirMembro } from "@/lib/admin";
+import { BotaoEnviar } from "@/components/admin/BotaoEnviar";
 import { FormularioAcao } from "@/components/admin/FormularioAcao";
 import { Carimbo } from "@/components/papel/Carimbo";
 import { excluirCategoria, salvarCategoria } from "../../acoes/categorias";
@@ -48,12 +49,8 @@ export default async function Categorias() {
       <section className="mt-6 rounded border border-sepia-cafe/30 bg-papel-claro p-4" aria-labelledby="nova-cat">
         <h2 id="nova-cat" className="rotulo !text-lg">Nova categoria</h2>
         <FormularioAcao acao={salvarCategoria} className="flex flex-wrap items-end gap-3">
-          {(p) => (
-            <>
               <Campos prefixo="nova" />
-              <button className="botao botao-lacre" disabled={p}>Criar</button>
-            </>
-          )}
+              <BotaoEnviar className="botao botao-lacre">Criar</BotaoEnviar>
         </FormularioAcao>
       </section>
 
@@ -62,12 +59,8 @@ export default async function Categorias() {
           <li key={c.id} className="flex flex-wrap items-center gap-4 rounded border border-sepia-cafe/30 bg-papel-claro p-4">
             <Carimbo texto="1950" cor={c.cor} tamanho={64} rotacao={-3} />
             <FormularioAcao acao={salvarCategoria} className="flex flex-1 flex-wrap items-end gap-3">
-              {(p) => (
-                <>
                   <Campos c={c} prefixo={c.id} />
-                  <button className="botao botao-contorno" disabled={p}>Salvar</button>
-                </>
-              )}
+                  <BotaoEnviar className="botao botao-contorno">Salvar</BotaoEnviar>
             </FormularioAcao>
             {ehAdmin && (
               <FormularioAcao acao={excluirCategoria} confirmar={`Excluir a categoria “${c.nome}”? Os eventos continuam, só perdem essa categoria.`}>

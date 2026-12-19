@@ -119,14 +119,17 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
       const up = new TusUpload(arquivo, {
         endpoint: `${supabaseUrl}/storage/v1/upload/resumable`,
         retryDelays: [0, 3000, 5000, 10000, 20000],
-        headers: { authorization: `Bearer ${data.session!.access_token}`, apikey: supabaseAnonKey, "x-upsert": "false" },
+        // O token vai só no onBeforeRequest: definir o cabeçalho nos dois lugares
+        // faz o navegador juntar os valores ("Bearer a, Bearer b") e o Storage recusa.
+        headers: { apikey: supabaseAnonKey, "x-upsert": "false" },
         uploadDataDuringCreation: true,
         removeFingerprintOnSuccess: true,
         chunkSize: 6 * 1024 * 1024, // exigido pelo Supabase
         metadata: { bucketName: bucket, objectName: caminho, contentType: mime, cacheControl: "31536000" },
         onBeforeRequest: async (req) => {
+          // Renova o token a cada pedaço: envios longos podem passar da validade.
           const { data: s } = await supabase.auth.getSession();
-          if (s.session) req.setHeader("authorization", `Bearer ${s.session.access_token}`);
+          req.setHeader("authorization", `Bearer ${(s.session ?? data.session)!.access_token}`);
         },
         onProgress: (enviados, total) => atualizar(chave, { progresso: Math.round((enviados / total) * 100) }),
         onError: (erro) => {

@@ -1,4 +1,5 @@
 import { exigirAdmin } from "@/lib/admin";
+import { BotaoEnviar } from "@/components/admin/BotaoEnviar";
 import { FormularioAcao } from "@/components/admin/FormularioAcao";
 import { alterarUsuario, convidarUsuario } from "../../acoes/usuarios";
 import { clienteServico } from "@/lib/supabase/servidor";
@@ -27,8 +28,6 @@ export default async function Usuarios() {
           </p>
         )}
         <FormularioAcao acao={convidarUsuario} className="flex flex-wrap items-end gap-3">
-          {(p) => (
-            <>
               <div className="min-w-56 flex-1">
                 <label htmlFor="c-email" className="rotulo">E-mail</label>
                 <input id="c-email" name="email" type="email" required className="campo" />
@@ -44,9 +43,7 @@ export default async function Usuarios() {
                   <option value="administrador">Administrador</option>
                 </select>
               </div>
-              <button className="botao botao-lacre" disabled={p || !temServico}>{p ? "Enviando…" : "Enviar convite"}</button>
-            </>
-          )}
+              <BotaoEnviar desativado={!temServico} pendente="Enviando…">Enviar convite</BotaoEnviar>
         </FormularioAcao>
         <p className="ajuda mt-2">A pessoa recebe um e-mail com um link para entrar e definir a senha.</p>
       </section>
@@ -55,8 +52,6 @@ export default async function Usuarios() {
         {lista.map((u) => (
           <li key={u.id} className={`rounded border bg-papel-claro p-4 ${u.ativo ? "border-sepia-cafe/30" : "border-dashed border-tinta-desbotada/50 opacity-80"}`}>
             <FormularioAcao acao={alterarUsuario} className="flex flex-wrap items-end gap-4">
-              {(p) => (
-                <>
                   <input type="hidden" name="id" value={u.id} />
                   <div className="min-w-56 flex-1">
                     <p className="font-medium">{u.nome || "—"} {u.id === user.id && <span className="text-tinta-desbotada">(você)</span>}</p>
@@ -76,9 +71,7 @@ export default async function Usuarios() {
                       <option value="nao">Desativado</option>
                     </select>
                   </div>
-                  <button className="botao botao-contorno" disabled={p}>Salvar</button>
-                </>
-              )}
+                  <BotaoEnviar className="botao botao-contorno">Salvar</BotaoEnviar>
             </FormularioAcao>
           </li>
         ))}
