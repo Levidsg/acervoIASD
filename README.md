@@ -87,8 +87,8 @@ cp .env.example .env.local
 | Variável | Onde encontrar | Observação |
 |---|---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | Project Settings → API → Project URL | |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API → `anon` / publishable | Pública, protegida pelas regras RLS. |
-| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API → `service_role` / secret | **Secreta.** Usada só no servidor, para convidar usuários. Nunca coloque em variável `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Project Settings → API Keys → **Publishable key** (`sb_publishable_…`) | Pública, protegida pelas regras RLS. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings → API Keys → **Secret keys** (`sb_secret_…`). Em projetos antigos: *Legacy API keys* → `service_role` | **Secreta.** Usada só no servidor, para convidar usuários. Nunca coloque em variável `NEXT_PUBLIC_`. |
 | `NEXT_PUBLIC_SITE_URL` | O endereço do site | Usado no Open Graph, sitemap e convites. |
 | `NEXT_PUBLIC_IGREJA_NOME`, `_NOME_CURTO`, `_CIDADE`, `_ANO_FUNDACAO`, `_FRASE` | — | Textos do cabeçalho (nome curto), rodapé e página inicial. |
 
@@ -193,7 +193,7 @@ aparecem em http://127.0.0.1:54324.
   painel enviam; só administradores apagam. `contribuicoes` é **privado**: o público
   pode apenas enviar, e o painel lê por links temporários.
 - O formulário de contribuição tem campo-isca contra robôs e limites de tamanho/tipo.
-- A chave `service_role` só é usada em ações do servidor que exigem administrador.
+- A chave secreta (`sb_secret_…` ou a antiga `service_role`) só é usada em ações do servidor que exigem administrador.
 - Histórico de alterações é gravado por gatilho no banco, não pelo navegador.
 
 ---
