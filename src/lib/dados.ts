@@ -104,9 +104,12 @@ export function contarMidias(midias: Pick<Midia, "tipo">[]): ContagemMidias {
    Linha do tempo por anos
 ------------------------------------------------------------------- */
 
-/** Ano de uma mídia: a data do próprio arquivo ou, na falta dela, a do acontecimento. */
-function anoDaMidia(m: Midia, e: Pick<EventoCompleto, "data_inicio">) {
-  return anoDe(m.data_original ?? e.data_inicio);
+/**
+ * Ano em que uma mídia aparece nas páginas Fotos, Vídeos e Documentos: o do
+ * acontecimento, como na linha do tempo. A data do próprio arquivo fica só na legenda.
+ */
+function anoDaMidia(_m: Midia, e: Pick<EventoCompleto, "data_inicio">) {
+  return anoDe(e.data_inicio);
 }
 
 /** Imagem grande para fundos em tela cheia: o original das fotos, a miniatura grande dos demais. */

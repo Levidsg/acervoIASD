@@ -9,7 +9,6 @@ import type { Midia, PrecisaoData, StatusEvento, TiptapNode } from "@/lib/tipos"
 
 export interface DadosEvento {
   titulo: string;
-  slug: string;
   precisao: PrecisaoData;
   ano: number;
   mes?: number;
@@ -48,12 +47,20 @@ export async function criarEvento() {
   redirect(`/admin/eventos/${data.id}?novo=1`);
 }
 
-export async function salvarEvento(id: string, d: DadosEvento): Promise<Resultado & { atualizado_em?: string }> {
+/** `base`, ou `base-2`, `base-3`… se outro evento já usa o endereço. */
+async function enderecoLivre(supabase: Awaited<ReturnType<typeof exigirMembro>>["supabase"], base: string, id: string) {
+  const { data } = await supabase.from("eventos").select("slug").like("slug", `${base}%`).neq("id", id);
+  const usados = new Set((data ?? []).map((r) => r.slug));
+  if (!usados.has(base)) return base;
+  let n = 2;
+  while (usados.has(`${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+
+export async function salvarEvento(id: string, d: DadosEvento): Promise<Resultado & { atualizado_em?: string; slug?: string }> {
   const { supabase } = await exigirMembro();
   const titulo = d.titulo.trim();
   if (!titulo) return { ok: false, mensagem: "O evento precisa de um título." };
-  const slug = slugificar(d.slug || titulo);
-  if (!slug) return { ok: false, mensagem: "O endereço (slug) ficou vazio. Use letras ou números." };
   const ano = Number(d.ano);
   if (!Number.isInteger(ano) || ano < 1000 || ano > 3000) return { ok: false, mensagem: "Informe um ano válido (ex.: 1968)." };
   if (d.precisao === "dia" || d.precisao === "mes") {
@@ -79,7 +86,11 @@ export async function salvarEvento(id: string, d: DadosEvento): Promise<Resultad
     }
   }
 
-  const { data: anterior } = await supabase.from("eventos").select("slug").eq("id", id).maybeSingle();
+  // O endereço é o título formatado (sem acentos, minúsculo, com hífens).
+  // Depois de publicado ele fica fixo, para não quebrar links já compartilhados.
+  const { data: anterior } = await supabase.from("eventos").select("slug,status").eq("id", id).maybeSingle();
+  const base = slugificar(titulo) || "evento";
+  const slug = anterior?.status === "publicado" && anterior.slug ? anterior.slug : await enderecoLivre(supabase, base, id);
   const { data, error } = await supabase
     .from("eventos")
     .update({
@@ -97,7 +108,7 @@ export async function salvarEvento(id: string, d: DadosEvento): Promise<Resultad
     .select("atualizado_em")
     .single();
   if (error) {
-    if (error.code === "23505") return { ok: false, mensagem: `Já existe outro evento com o endereço “${slug}”. Mude o endereço.` };
+    if (error.code === "23505") return { ok: false, mensagem: "Outro evento acabou de usar este endereço. Salve de novo." };
     return { ok: false, mensagem: "Não foi possível salvar: " + error.message };
   }
 
@@ -119,7 +130,7 @@ export async function salvarEvento(id: string, d: DadosEvento): Promise<Resultad
 
   atualizarCaches(slug);
   if (anterior?.slug && anterior.slug !== slug) revalidatePath(`/evento/${anterior.slug}`);
-  return { ok: true, mensagem: "Salvo", atualizado_em: data.atualizado_em };
+  return { ok: true, mensagem: "Salvo", atualizado_em: data.atualizado_em, slug };
 }
 
 export async function excluirEvento(id: string) {

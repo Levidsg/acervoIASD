@@ -19,8 +19,7 @@ const INTERVALO_AUTOSAVE = 10_000;
 export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: EventoCompleto; categorias: Categoria[]; ehAdmin: boolean; novo: boolean }) {
   const p = partesData(evento.data_inicio);
   const [titulo, setTitulo] = useState(novo ? "" : evento.titulo);
-  const [slug, setSlug] = useState(novo ? "" : evento.slug);
-  const [slugManual, setSlugManual] = useState(!novo);
+  const [slug, setSlug] = useState(evento.slug);
   const [precisao, setPrecisao] = useState<PrecisaoData>(evento.precisao_data);
   const [ano, setAno] = useState(String(p.ano));
   const [mes, setMes] = useState(p.mes);
@@ -48,7 +47,6 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
   function montar(statusDesejado = status): DadosEvento {
     return {
       titulo,
-      slug: slug || slugificar(titulo),
       precisao,
       ano: Number(ano),
       mes,
@@ -67,6 +65,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
     const r = await salvarEvento(evento.id, montar(statusDesejado));
     if (r.ok) {
       setStatus(statusDesejado);
+      if (r.slug) setSlug(r.slug);
       setSalvoEm(r.atualizado_em ?? new Date().toISOString());
       if (versao.current === v) setSujo(false);
       if (!silencioso) setMensagem({ ok: true, texto: statusDesejado === "publicado" && status !== "publicado" ? "Evento publicado no site." : "Alterações salvas." });
@@ -184,29 +183,14 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
                 placeholder="Ex.: Inauguração do templo"
                 onChange={(e) => {
                   setTitulo(e.target.value);
-                  if (!slugManual) setSlug(slugificar(e.target.value));
                   marcar();
                 }}
               />
             </div>
-            <div>
-              <label htmlFor="slug" className="rotulo">Endereço da página</label>
-              <div className="flex items-center gap-1">
-                <span className="text-tinta-desbotada">/evento/</span>
-                <input
-                  id="slug"
-                  className="campo"
-                  value={slug}
-                  onChange={(e) => {
-                    setSlug(slugificar(e.target.value));
-                    setSlugManual(true);
-                    marcar();
-                  }}
-                  aria-describedby="ajuda-slug"
-                />
-              </div>
-              <p id="ajuda-slug" className="ajuda">Gerado a partir do título. Evite mudar depois de publicado (links compartilhados deixariam de funcionar).</p>
-            </div>
+            <p className="ajuda !mt-2 break-all">
+              Endereço da página: <span className="text-tinta-ferro">/evento/{status === "publicado" ? slug : slugificar(titulo) || "evento"}</span>
+              {status === "publicado" ? " (fixo depois de publicado, para não quebrar links já compartilhados)" : " (gerado a partir do título)"}
+            </p>
 
             <fieldset>
               <legend className="rotulo">Data</legend>

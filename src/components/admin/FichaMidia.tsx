@@ -109,9 +109,9 @@ export function FichaMidia({
           <textarea id={id("desc")} rows={2} className="campo" value={descricao} onChange={(e) => setDescricao(e.target.value)} placeholder="Quem aparece, onde foi, alguma curiosidade…" />
         </div>
         <div>
-          <label htmlFor={id("data")} className="rotulo">Data do original</label>
+          <label htmlFor={id("data")} className="rotulo">Data em que foi feito (opcional)</label>
           <input id={id("data")} type="date" className="campo" value={data} onChange={(e) => setData(e.target.value)} aria-describedby={id("ajuda-data")} />
-          <p id={id("ajuda-data")} className="ajuda">Se não souber o dia, use 1º de janeiro do ano.</p>
+          <p id={id("ajuda-data")} className="ajuda">Aparece na legenda. O ano no site vem do acontecimento.</p>
         </div>
         <div>
           <label htmlFor={id("creditos")} className="rotulo">Créditos</label>
