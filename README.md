@@ -54,6 +54,9 @@ Requisitos: **Node.js 20.9 ou mais novo** (para `npm run gerar:seed`, Node 22.18
    Depois rode [`supabase/migrations/0002_ajustes_advisors.sql`](supabase/migrations/0002_ajustes_advisors.sql)
    (uma vez só): ele tira da API as funções internas das regras de acesso, adiciona
    índices e simplifica políticas, deixando os *advisors* do Supabase sem alertas.
+   Por fim rode [`supabase/migrations/0003_permissoes_service_role.sql`](supabase/migrations/0003_permissoes_service_role.sql):
+   projetos novos do Supabase não dão acesso às tabelas para a chave secreta, e sem
+   isso o convite de usuários falha com “permission denied for table perfis”.
 3. (Opcional) Rode também [`supabase/seed.sql`](supabase/seed.sql) para carregar os
    8 eventos fictícios de exemplo. Eles aparecem marcados como **exemplo** no painel,
    e a Visão geral tem um botão **“Apagar dados de exemplo”** para removê-los de uma vez.
