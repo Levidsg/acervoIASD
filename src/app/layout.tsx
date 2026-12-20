@@ -1,11 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { igreja, siteUrl } from "@/lib/config";
 import "./globals.css";
 
 // Serifa editorial (títulos e textos) com tamanho óptico; grotesca para menus, botões e datas.
-const serifa = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--fonte-serifa", display: "swap" });
-const grotesca = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--fonte-ui", display: "swap" });
+// Os arquivos ficam no projeto (src/app/fontes): o build não depende do Google Fonts.
+const serifa = localFont({
+  src: [
+    { path: "./fontes/newsreader.woff2", weight: "200 800", style: "normal" },
+    { path: "./fontes/newsreader-italico.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--fonte-serifa",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+const grotesca = localFont({
+  src: "./fontes/hanken-grotesk.woff2",
+  weight: "400 600",
+  variable: "--fonte-ui",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
