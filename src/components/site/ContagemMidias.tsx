@@ -12,10 +12,10 @@ export function ContagemMidias({ contagem }: { contagem: Contagem }) {
   ].filter((i) => i.n > 0);
   if (!itens.length) return null;
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] text-tinta-desbotada">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 font-ui text-[0.85rem] text-tinta-desbotada">
       {itens.map(({ n, Icone, texto }) => (
         <li key={texto} className="inline-flex items-center gap-1.5">
-          <Icone aria-hidden="true" size={18} strokeWidth={1.8} />
+          <Icone aria-hidden="true" size={16} strokeWidth={1.7} />
           <span className="sr-only">{texto}</span>
           <span aria-hidden="true">{n}</span>
         </li>

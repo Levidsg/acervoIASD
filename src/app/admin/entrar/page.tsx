@@ -11,7 +11,7 @@ export default function Entrar() {
     <main className="grid min-h-screen place-items-center px-4 py-10">
       <div className="w-full max-w-md">
         <div className="fundo-papiro rounded-t-md border border-b-0 border-sepia-cafe/30 px-6 py-6 text-center">
-          <p className="font-mao text-sepia-cafe">secretaria</p>
+          <p className="font-ui text-sm text-tinta-desbotada">Painel do acervo</p>
           <h1 className="font-titulo text-3xl">{igreja.nome}</h1>
         </div>
         <div className="rounded-b-md border border-sepia-cafe/30 bg-papel-claro p-6 shadow-papel">

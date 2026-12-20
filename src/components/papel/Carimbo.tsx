@@ -33,7 +33,7 @@ export function Carimbo({ texto, rotulo = "arquivo da igreja", rotacao = -3, tam
       aria-label={rotuloAcessivel}
       aria-hidden={rotuloAcessivel ? undefined : true}
     >
-      <svg viewBox="0 0 100 100" width={tamanho} height={tamanho} style={{ filter: "url(#tinta-falhada)" }}>
+      <svg viewBox="0 0 100 100" width={tamanho} height={tamanho}>
         <defs>
           <path id={id} d="M 50 50 m -36 0 a 36 36 0 1 1 72 0 a 36 36 0 1 1 -72 0" />
         </defs>

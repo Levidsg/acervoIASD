@@ -36,11 +36,11 @@ Documento de referência do que foi implementado: rotas, pastas e tokens de desi
 ```
 src/
   app/
-    (site)/            páginas públicas (layout com cabeçalho, rodapé, texturas)
+    (site)/            páginas públicas (layout com cabeçalho, rodapé, rolagem suave)
     admin/             painel (layout sóbrio)
     api/               rotas JSON
   components/
-    papel/             texturas, carimbo, manchas, cantoneiras, filtros SVG
+    papel/             bloco simples e carimbo do painel
     linha-do-tempo/    hero, timeline, cartão de evento, filtros, navegação de anos
     evento/            galeria, lightbox, vídeo, PDF, áudio, documentos, compartilhar
     admin/             formulários, uploader, editor, tabelas
@@ -85,3 +85,23 @@ O desenho acima foi substituído por:
 - Menu: **Início · Fotos · Vídeos · Documentos**; essas páginas são separadas por ano (sem linha do tempo). `/acervo` redireciona para `/fotos`.
 - Saíram a busca, os filtros por categoria e o carregamento por década da página inicial.
 
+
+## Visual atual (limpo)
+
+O papel queimado e as texturas saíram. O site agora é escuro e sem enfeites; a
+passagem do tempo aparece nos próprios dados.
+
+| Papel | Hex | Uso |
+|---|---|---|
+| Fundo | `#1A1612` | Fundo do site |
+| Superfície | `#231E19` | Fichas de documento, áudio, diálogos |
+| Tinta | `#ECE6DA` | Texto principal |
+| Tinta secundária | `#A59C8C` | Datas, legendas, contagens |
+| Latão | `#C9A66B` | Único destaque: botão principal, marcador da régua, sublinhado do menu |
+| Linha | marfim a 12% | Divisórias |
+
+- Fontes: Newsreader (títulos e texto, com tamanho óptico) e Hanken Grotesk (menu, botões, datas, legendas).
+- Tom da época: fotos recebem sépia conforme o ano (`tomDaEpoca` em `src/lib/datas.ts`: 0,7 nos anos 50, nenhum de 2020 em diante); ao passar o mouse a foto mostra a cor real.
+- Linha do tempo: cerca de meia tela de rolagem por ano, sem encaixe; a régua tem as décadas e uma linha de latão que cresce com o tempo já passado; ao lado do ano, “há N anos”.
+- Movimento: rolagem suave com Lenis presa ao `gsap.ticker`; página sai em 0,3 s e a nova entra em 0,7 s (só o conteúdo, o menu fica); seções aparecem e se apagam presas à rolagem. Tudo desligado com `prefers-reduced-motion`.
+- Modo leitura: fundo claro, letra maior, sem imagens de fundo nem tom de época.

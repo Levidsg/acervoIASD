@@ -6,14 +6,14 @@ import type { Midia } from "@/lib/tipos";
 export function PlayerAudio({ audio }: { audio: Midia }) {
   const src = urlMidia(audio);
   return (
-    <figure id={`midia-${audio.id}`} className="ficha scroll-mt-24 rounded-sm p-4 sm:p-5">
+    <figure id={`midia-${audio.id}`} className="ficha scroll-mt-28 p-4 sm:p-5">
       <figcaption className="mb-3 flex items-start gap-3">
-        <span className="decorativo grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-sepia-cafe text-sepia-cafe" aria-hidden="true">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--linha)] text-lacre" aria-hidden="true">
           <AudioLines size={22} />
         </span>
         <span>
-          <span className="block font-titulo text-xl leading-tight">{audio.titulo}</span>
-          <span className="text-[0.95rem] text-tinta-desbotada">
+          <span className="block font-titulo text-[1.2rem] leading-snug">{audio.titulo}</span>
+          <span className="font-ui text-[0.85rem] text-tinta-desbotada">
             {[formatarDataSimples(audio.data_original), formatarDuracao(audio.duracao_segundos), audio.creditos].filter(Boolean).join(" · ")}
           </span>
         </span>

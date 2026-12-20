@@ -10,7 +10,7 @@ export function PlayerVideo({ video }: { video: Midia }) {
   const poster = urlMiniatura(video) ?? undefined;
   const legenda = urlArquivo(BUCKET_PUBLICO, video.legenda_caminho);
   return (
-    <figure id={`midia-${video.id}`} className="scroll-mt-24">
+    <figure id={`midia-${video.id}`} className="scroll-mt-28">
       <div className="moldura-projetor">
         <div className="tela aspect-video">
           {externo ? (
@@ -25,7 +25,7 @@ export function PlayerVideo({ video }: { video: Midia }) {
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             ) : (
-              <p className="p-6 text-papel-velho">
+              <p className="p-6 text-[#ece6da]">
                 Link de vídeo não reconhecido.{" "}
                 <a className="underline" href={video.url_externa ?? "#"} target="_blank" rel="noopener noreferrer">
                   Abrir em outra aba
@@ -43,8 +43,8 @@ export function PlayerVideo({ video }: { video: Midia }) {
         </div>
       </div>
       <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
-        <span className="font-titulo text-xl">{video.titulo}</span>
-        {video.duracao_segundos ? <span className="text-tinta-desbotada">Duração: {formatarDuracao(video.duracao_segundos)}</span> : null}
+        <span className="font-titulo text-[1.25rem] leading-snug">{video.titulo}</span>
+        {video.duracao_segundos ? <span className="font-ui text-[0.85rem] text-tinta-desbotada">Duração: {formatarDuracao(video.duracao_segundos)}</span> : null}
         {video.descricao && <span className="mt-1 block w-full text-tinta-desbotada">{video.descricao}</span>}
       </figcaption>
     </figure>

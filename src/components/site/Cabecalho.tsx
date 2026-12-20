@@ -6,89 +6,79 @@ import { Menu, X } from "lucide-react";
 import { ModoLeitura } from "./ModoLeitura";
 
 const LINKS = [
-  { href: "/", rotulo: "Início" },
+  { href: "/", rotulo: "Linha do tempo" },
   { href: "/fotos", rotulo: "Fotos" },
   { href: "/videos", rotulo: "Vídeos" },
   { href: "/documentos", rotulo: "Documentos" },
 ];
 
-/** Páginas que começam com uma imagem em tela cheia: o topo fica transparente por cima dela. */
+/** Páginas que começam com uma imagem em tela cheia: o cabeçalho fica por cima dela, sem espaçador. */
 const sobreImagem = (caminho: string) => caminho === "/" || caminho.startsWith("/ano/");
 
-/** Faixa fina no topo: nome curto à esquerda, as quatro seções e, no canto, enviar memória e modo leitura. */
+/** Barra fixa e sempre legível: nome à esquerda, seções ao centro-direita, enviar memória e modo leitura no canto. */
 export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
-  const [rolou, setRolou] = useState(false);
-  const transparente = sobreImagem(caminho) && !rolou && !aberto;
-  const ativo = (href: string) => (href === "/" ? caminho === "/" || caminho.startsWith("/ano/") : caminho.startsWith(href));
-
-  useEffect(() => {
-    const medir = () => setRolou(window.scrollY > 40);
-    medir();
-    window.addEventListener("scroll", medir, { passive: true });
-    return () => window.removeEventListener("scroll", medir);
-  }, []);
+  const ativo = (href: string) => (href === "/" ? caminho === "/" || caminho.startsWith("/ano/") || caminho.startsWith("/evento/") : caminho.startsWith(href));
 
   useEffect(() => setAberto(false), [caminho]);
 
   return (
     <>
-      <header
-        className={`cabecalho fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-          transparente ? "bg-transparent" : "fundo-noite shadow-[0_1px_0_rgba(201,147,90,0.22),0_10px_30px_rgba(0,0,0,0.35)]"
-        }`}
-      >
-        <div className="mx-auto flex h-[68px] max-w-[96rem] items-center gap-6 px-6 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
-          <Link href="/" className="sombra-texto mr-auto font-titulo text-[1.55rem] leading-none whitespace-nowrap text-tinta-ferro hover:text-brasa">
-            {nomeCurto}
+      <header className="cabecalho fixed inset-x-0 top-0 z-40 border-b border-[var(--linha)] bg-[rgba(26,22,18,0.82)] backdrop-blur-md backdrop-saturate-150">
+        <div className="flex h-[72px] items-center gap-8 px-6 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+          <Link href="/" className="mr-auto flex items-baseline gap-2.5 leading-none whitespace-nowrap text-tinta-ferro">
+            <span className="font-titulo text-[1.45rem] font-medium tracking-[-0.01em]">{nomeCurto}</span>
+            <span className="hidden font-ui text-[0.8rem] text-tinta-desbotada lg:inline">Acervo histórico</span>
           </Link>
           <nav aria-label="Principal" className="hidden md:block">
-            <ul className="flex items-center gap-7">
+            <ul className="flex items-center gap-1">
               {LINKS.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
                     aria-current={ativo(l.href) ? "page" : undefined}
-                    className={`sombra-texto inline-flex min-h-[44px] items-center gap-2 text-[1.1rem] transition-colors duration-200 hover:text-brasa ${
-                      ativo(l.href) ? "text-brasa" : "text-tinta-ferro"
+                    className={`relative inline-flex min-h-[44px] items-center px-3 font-ui text-[0.95rem] font-medium transition-colors duration-200 ${
+                      ativo(l.href) ? "text-tinta-ferro" : "text-tinta-ferro/65 hover:text-tinta-ferro"
                     }`}
                   >
-                    {ativo(l.href) && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brasa shadow-[0_0_8px_2px_rgba(233,140,50,0.6)]" />}
                     {l.rotulo}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-3 -bottom-[14px] h-[2px] bg-lacre transition-transform duration-300 origin-left ${ativo(l.href) ? "scale-x-100" : "scale-x-0"}`}
+                    />
                   </Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="hidden items-center gap-3 md:flex">
-            <span aria-hidden="true" className="h-5 w-px bg-tinta-desbotada/40" />
-            <Link href="/contato" className="sombra-texto inline-flex min-h-[44px] items-center text-[1.1rem] text-tinta-desbotada hover:text-brasa">
+          <div className="hidden items-center gap-2 md:flex">
+            <Link href="/contato" className="botao botao-contorno !min-h-[40px] !px-4 !text-[0.9rem]">
               Envie sua memória
             </Link>
             <ModoLeitura compacto />
           </div>
           <button
             type="button"
-            className="sombra-texto -mr-2 inline-flex min-h-[44px] items-center gap-2 px-2 text-lg text-tinta-ferro md:hidden"
+            className="-mr-2 inline-flex min-h-[44px] items-center gap-2 px-2 font-ui text-base font-medium text-tinta-ferro md:hidden"
             aria-expanded={aberto}
             aria-controls="menu-movel"
             onClick={() => setAberto((v) => !v)}
           >
-            {aberto ? <X aria-hidden="true" size={24} /> : <Menu aria-hidden="true" size={24} />}
+            {aberto ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
             Menu
           </button>
         </div>
         {aberto && (
-          <nav id="menu-movel" aria-label="Principal" className="fundo-noite min-h-[calc(100svh-68px)] border-t border-sepia-cafe/30 px-6 pt-6 pb-10 md:hidden">
+          <nav id="menu-movel" aria-label="Principal" data-lenis-prevent className="fundo-noite h-[calc(100svh-72px)] overflow-y-auto border-t border-[var(--linha)] px-6 pt-6 pb-10 md:hidden">
             <ul className="flex flex-col">
               {[...LINKS, { href: "/contato", rotulo: "Envie sua memória" }].map((l) => (
-                <li key={l.href}>
+                <li key={l.href} className="border-b border-[var(--linha)]">
                   <Link
                     href={l.href}
                     onClick={() => setAberto(false)}
                     aria-current={ativo(l.href) ? "page" : undefined}
-                    className={`block py-2.5 font-titulo text-[2.4rem] leading-tight ${ativo(l.href) ? "text-brasa" : "text-tinta-ferro"}`}
+                    className={`block py-4 font-titulo text-[2rem] leading-tight font-light ${ativo(l.href) ? "text-lacre" : "text-tinta-ferro"}`}
                   >
                     {l.rotulo}
                   </Link>
@@ -101,7 +91,7 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
           </nav>
         )}
       </header>
-      {!sobreImagem(caminho) && <div aria-hidden="true" className="h-[68px]" />}
+      {!sobreImagem(caminho) && <div aria-hidden="true" className="h-[72px]" />}
     </>
   );
 }

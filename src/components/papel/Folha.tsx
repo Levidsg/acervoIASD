@@ -7,11 +7,11 @@ interface Props {
   como?: ElementType;
 }
 
-/** Folha de papel envelhecido com bordas queimadas e sombra profunda. */
+/** Bloco de conteúdo simples (antes era a folha de papel; mantido para não mexer nas páginas). */
 export function Folha({ children, className = "", classeInterna = "", como: Como = "div" }: Props) {
   return (
-    <Como className={`folha-sombra relative ${className}`}>
-      <div className={`folha ${classeInterna}`}>{children}</div>
+    <Como className={`relative ${className}`}>
+      <div className={classeInterna}>{children}</div>
     </Como>
   );
 }

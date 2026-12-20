@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Cabecalho } from "@/components/site/Cabecalho";
+import { RolagemSuave } from "@/components/movimento/RolagemSuave";
+import { TransicaoPaginas } from "@/components/movimento/TransicaoPaginas";
 import { igreja, supabaseConfigurado } from "@/lib/config";
 
 export default function LayoutSite({ children }: { children: React.ReactNode }) {
@@ -8,28 +10,30 @@ export default function LayoutSite({ children }: { children: React.ReactNode }) 
       <a href="#conteudo" className="pular-conteudo">
         Pular para o conteúdo
       </a>
+      <RolagemSuave />
+      <TransicaoPaginas />
       <Cabecalho nomeCurto={igreja.nomeCurto} />
       {!supabaseConfigurado && (
-        <p className="fixed bottom-3 left-3 z-50 max-w-[calc(100vw-1.5rem)] rounded fundo-noite border border-sepia-cafe/40 px-3 py-1.5 text-[0.95rem] text-tinta-desbotada">
+        <p className="fixed bottom-3 left-3 z-50 max-w-[calc(100vw-1.5rem)] rounded-[3px] fundo-noite border border-[var(--linha)] px-3 py-1.5 font-ui text-[0.8rem] text-tinta-desbotada">
           Modo demonstração: dados de exemplo.
         </p>
       )}
       <main id="conteudo" className="flex-1" tabIndex={-1}>
         {children}
       </main>
-      <footer className="mt-20 border-t border-sepia-cafe/30 px-6 py-10 text-tinta-desbotada sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
-        <div className="mx-auto flex max-w-[96rem] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="mt-24 border-t border-[var(--linha)] px-6 py-10 font-ui text-[0.9rem] text-tinta-desbotada sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p>
             {igreja.nome}, {igreja.cidade.replace(" — ", ", ")}.
           </p>
           <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 gap-y-1">
-            <Link href="/sobre" className="underline underline-offset-4 hover:text-brasa">
+            <Link href="/sobre" className="underline decoration-tinta-desbotada/40 underline-offset-4 hover:text-tinta-ferro">
               Sobre este arquivo
             </Link>
-            <Link href="/contato" className="underline underline-offset-4 hover:text-brasa">
+            <Link href="/contato" className="underline decoration-tinta-desbotada/40 underline-offset-4 hover:text-tinta-ferro">
               Tem fotos ou documentos antigos? Envie
             </Link>
-            <Link href="/admin" className="underline underline-offset-4 hover:text-brasa">
+            <Link href="/admin" className="underline decoration-tinta-desbotada/40 underline-offset-4 hover:text-tinta-ferro">
               Área da secretaria
             </Link>
           </nav>

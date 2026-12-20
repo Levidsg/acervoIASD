@@ -4,6 +4,8 @@ import { Galeria } from "@/components/evento/Galeria";
 import { PlayerVideo } from "@/components/evento/PlayerVideo";
 import { Documentos } from "@/components/evento/Documentos";
 import { IndiceAnos } from "@/components/site/IndiceAnos";
+import { Esmaecer } from "@/components/movimento/Esmaecer";
+import { tomDaEpoca } from "@/lib/datas";
 import { midiasPorAno, type TipoPagina } from "@/lib/dados";
 
 const NOMES: Record<TipoPagina, { um: string; varios: string; vazio: string }> = {
@@ -15,8 +17,8 @@ const NOMES: Record<TipoPagina, { um: string; varios: string; vazio: string }> =
 const margem = "px-6 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]";
 
 /**
- * Acervo de um tipo de mídia, separado por ano, como uma gaveta de arquivo:
- * o ano fica preso à esquerda enquanto as peças daquele ano passam à direita.
+ * Acervo de um tipo de mídia, separado por ano: o ano fica preso à esquerda
+ * enquanto as peças daquele ano passam à direita, cada uma com o tom da época.
  */
 export async function PaginaPorAno({ tipo, titulo, descricao }: { tipo: TipoPagina; titulo: string; descricao: string }) {
   const grupos = await midiasPorAno(tipo);
@@ -26,12 +28,12 @@ export async function PaginaPorAno({ tipo, titulo, descricao }: { tipo: TipoPagi
 
   return (
     <div className="pb-24">
-      <header className={`mx-auto grid max-w-[96rem] gap-6 pt-12 pb-10 sm:pt-20 lg:grid-cols-[auto_minmax(0,28rem)] lg:items-end lg:justify-between ${margem}`}>
-        <h1 className="tinta font-titulo text-[clamp(4.2rem,14vw,11rem)] leading-[0.85] text-[var(--tinta-destaque)]">{titulo}</h1>
-        <div className="text-lg text-tinta-desbotada lg:pb-3">
+      <header className={`grid gap-6 pt-14 pb-12 sm:pt-20 lg:grid-cols-[auto_minmax(0,26rem)] lg:items-end lg:justify-between ${margem}`}>
+        <h1 className="font-titulo text-[clamp(2.8rem,6vw,5rem)] leading-[0.95] font-light tracking-[-0.015em] text-[var(--tinta-destaque)]">{titulo}</h1>
+        <div className="text-[1.08rem] text-tinta-desbotada lg:pb-2">
           <p>{descricao}</p>
           {total > 0 && (
-            <p className="mt-2 text-tinta-ferro">
+            <p className="mt-2 font-ui text-[0.9rem] text-tinta-ferro">
               {qtd(total)}, de {grupos[0].ano} a {grupos[grupos.length - 1].ano}.
             </p>
           )}
@@ -40,22 +42,25 @@ export async function PaginaPorAno({ tipo, titulo, descricao }: { tipo: TipoPagi
 
       {grupos.length > 1 && <IndiceAnos anos={grupos.map((g) => g.ano)} />}
 
-      {grupos.length === 0 && <p className={`mx-auto max-w-[96rem] py-16 text-lg text-tinta-desbotada ${margem}`}>{nome.vazio}</p>}
+      {grupos.length === 0 && <p className={`py-16 text-lg text-tinta-desbotada ${margem}`}>{nome.vazio}</p>}
 
       {grupos.map((g) => (
-        <section
+        <Esmaecer
           key={g.ano}
+          como="section"
           id={`ano-${g.ano}`}
           aria-labelledby={`titulo-ano-${g.ano}`}
-          className={`mx-auto grid max-w-[96rem] scroll-mt-[124px] gap-x-12 gap-y-6 border-b border-sepia-cafe/20 py-14 last:border-b-0 lg:grid-cols-[minmax(13rem,0.3fr)_1fr] lg:py-20 ${margem}`}
+          className={`scroll-mt-[128px] border-b border-[var(--linha)] py-14 last:border-b-0 lg:py-20 ${margem}`}
+          classeInterna="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(12rem,0.28fr)_1fr]"
+          style={{ "--sepia": tomDaEpoca(g.ano) } as React.CSSProperties}
         >
           <div className="lg:sticky lg:top-[150px] lg:self-start">
-            <h2 id={`titulo-ano-${g.ano}`} className="tinta font-titulo text-[clamp(4.5rem,10vw,8.5rem)] leading-[0.85] text-[var(--tinta-destaque)]">
+            <h2 id={`titulo-ano-${g.ano}`} className="font-titulo text-[clamp(3.2rem,6vw,5.5rem)] leading-[0.9] font-light text-[var(--tinta-destaque)] [font-variant-numeric:lining-nums]">
               {g.ano}
             </h2>
-            <p className="mt-3 text-lg text-tinta-desbotada">{qtd(g.midias.length)}</p>
-            <Link href={`/ano/${g.ano}`} className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-lg text-brasa underline-offset-4 hover:underline">
-              O que aconteceu em {g.ano} <ArrowRight aria-hidden="true" size={18} />
+            <p className="mt-3 font-ui text-[0.9rem] text-tinta-desbotada">{qtd(g.midias.length)}</p>
+            <Link href={`/ano/${g.ano}`} className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 font-ui text-[0.9rem] font-medium text-lacre underline-offset-4 hover:underline">
+              O que aconteceu em {g.ano} <ArrowRight aria-hidden="true" size={15} />
             </Link>
           </div>
           <div className="min-w-0">
@@ -69,7 +74,7 @@ export async function PaginaPorAno({ tipo, titulo, descricao }: { tipo: TipoPagi
             )}
             {tipo === "documentos" && <Documentos documentos={g.midias} />}
           </div>
-        </section>
+        </Esmaecer>
       ))}
     </div>
   );

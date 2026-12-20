@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Folha } from "@/components/papel/Folha";
 import { FormularioContribuicao } from "@/components/contato/FormularioContribuicao";
 import { supabaseConfigurado } from "@/lib/config";
 
@@ -10,17 +9,21 @@ export const metadata: Metadata = {
 
 export default function Contato() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
-      <Folha classeInterna="px-5 py-10 sm:px-12">
-        <h1 className="tinta font-titulo text-[2.5rem] leading-tight sm:text-5xl">Você tem fotos ou documentos antigos da igreja?</h1>
-        <p className="mt-4 text-lg">
-          Envie para nós. Uma foto esquecida num álbum de família pode ser a peça que falta na nossa história. Se preferir,
-          leve o original à secretaria — nós digitalizamos e devolvemos.
-        </p>
-        <div className="mt-8">
+    <div className="px-6 pt-14 pb-10 sm:px-12 sm:pt-20 lg:px-[clamp(3rem,7vw,8rem)]">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-20">
+        <div className="max-w-[34rem]">
+          <h1 className="font-titulo text-[clamp(2.2rem,3.8vw,3.3rem)] leading-[1.08] font-light">
+            Você tem fotos ou documentos antigos da igreja?
+          </h1>
+          <p className="mt-6 text-[1.15rem] text-tinta-desbotada">
+            Envie para nós. Uma foto esquecida num álbum de família pode ser a peça que falta na nossa história. Se preferir,
+            leve o original à secretaria — nós digitalizamos e devolvemos.
+          </p>
+        </div>
+        <div className="max-w-[40rem]">
           <FormularioContribuicao habilitado={supabaseConfigurado} />
         </div>
-      </Folha>
+      </div>
     </div>
   );
 }

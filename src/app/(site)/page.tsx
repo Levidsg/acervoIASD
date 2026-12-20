@@ -13,7 +13,7 @@ function escolherImagensHero(anos: Awaited<ReturnType<typeof anosDaLinha>>): Ima
   return comFundo
     .filter((_, i) => i % passo === 0)
     .slice(0, 8)
-    .map((a) => ({ ...a.fundo!, legenda: `${a.ano}${a.fundo!.legenda ? ` · ${a.fundo!.legenda}` : ""}` }));
+    .map((a) => ({ ...a.fundo!, ano: a.ano }));
 }
 
 export default async function Inicio() {
@@ -22,8 +22,6 @@ export default async function Inicio() {
     <>
       <Hero
         nome={igreja.nome}
-        cidade={igreja.cidade}
-        anoFundacao={igreja.anoFundacao}
         primeiroAno={anos[0]?.ano ?? igreja.anoFundacao}
         frase={igreja.frase}
         imagens={escolherImagensHero(anos)}

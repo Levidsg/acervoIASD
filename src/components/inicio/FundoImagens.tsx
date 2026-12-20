@@ -2,37 +2,39 @@
 import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Imagem } from "@/components/site/Imagem";
+import { tomDaEpoca } from "@/lib/datas";
 import type { ImagemFundo } from "@/lib/tipos";
 
 interface Props {
   imagens: ImagemFundo[];
-  /** Índice controlado de fora (linha do tempo). Sem ele, as imagens se revezam sozinhas. */
-  ativo?: number;
-  /** Milissegundos entre uma imagem e outra no modo automático. */
+  /** Milissegundos entre uma imagem e outra. */
   intervalo?: number;
   prioridade?: boolean;
-  /** Mostra a legenda da imagem atual e o botão de pausar. */
+  /** Mostra o ano e a legenda da imagem atual, com o botão de pausar. */
   legenda?: boolean;
 }
 
 /**
- * Imagens em tela cheia, envelhecidas, que se fundem uma na outra devagar.
+ * Imagens em tela cheia que se fundem uma na outra devagar, cada uma com o tom da sua época.
  * Só ficam montadas a imagem atual e as vizinhas, para não baixar tudo de uma vez.
  */
-export function FundoImagens({ imagens, ativo: ativoExterno, intervalo = 7000, prioridade = false, legenda = false }: Props) {
-  const [interno, setInterno] = useState(0);
+export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, legenda = false }: Props) {
+  const [ativo, setAtivo] = useState(0);
   const [pausado, setPausado] = useState(false);
-  const automatico = ativoExterno === undefined && imagens.length > 1;
+  const [quieto, setQuieto] = useState(false);
+  const automatico = imagens.length > 1;
 
   useEffect(() => {
-    if (!automatico || pausado) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setInterno((i) => (i + 1) % imagens.length), intervalo);
-    return () => window.clearInterval(t);
-  }, [automatico, pausado, intervalo, imagens.length]);
+    setQuieto(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  useEffect(() => {
+    if (!automatico || pausado || quieto) return;
+    const t = window.setTimeout(() => setAtivo((i) => (i + 1) % imagens.length), intervalo);
+    return () => window.clearTimeout(t);
+  }, [automatico, pausado, quieto, intervalo, imagens.length, ativo]);
 
   if (!imagens.length) return null;
-  const ativo = Math.min(ativoExterno ?? interno, imagens.length - 1);
   const n = imagens.length;
   const perto = (i: number) => {
     const d = Math.abs(i - ativo);
@@ -42,37 +44,53 @@ export function FundoImagens({ imagens, ativo: ativoExterno, intervalo = 7000, p
 
   return (
     <>
-      <div className="so-tema absolute inset-0 -z-10 overflow-hidden bg-carvao" aria-hidden="true">
+      <div className="so-tema absolute inset-0 -z-20 overflow-hidden bg-carvao" aria-hidden="true">
         {imagens.map((im, i) => (
           <div
             key={`${im.src}-${i}`}
-            className={`absolute inset-0 transition-opacity duration-[1600ms] ease-in-out ${i === ativo ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${i === ativo ? "opacity-100" : "opacity-0"}`}
+            style={{ "--sepia": tomDaEpoca(im.ano) } as React.CSSProperties}
           >
             {perto(i) && (
-              <div className={`absolute inset-0 ${i === ativo ? "animate-zoom-lento" : ""}`}>
+              <div className={`absolute inset-0 ${i === ativo && !quieto ? "animate-zoom-lento" : ""}`}>
                 <Imagem src={im.src} alt="" fill sizes="100vw" priority={prioridade && i === 0} className="foto-fundo object-cover" />
               </div>
             )}
           </div>
         ))}
       </div>
-      {legenda && (atual.legenda || automatico) && (
-        <div className="so-tema absolute right-4 bottom-4 z-20 flex max-w-[70vw] items-center gap-3 sm:right-6 sm:bottom-6">
-          {atual.legenda && (
-            <p className="sombra-texto truncate text-right text-[0.95rem] text-tinta-desbotada" aria-live="polite">
-              {atual.legenda}
-            </p>
-          )}
-          {automatico && (
-            <button
-              type="button"
-              onClick={() => setPausado((p) => !p)}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-sepia-cafe/60 bg-carvao/60 text-tinta-ferro backdrop-blur-sm hover:bg-carvao/90"
-              aria-label={pausado ? "Retomar a troca de imagens" : "Pausar a troca de imagens"}
-            >
-              {pausado ? <Play aria-hidden="true" size={18} /> : <Pause aria-hidden="true" size={18} />}
-            </button>
-          )}
+      {legenda && (
+        <div className="so-tema absolute right-6 bottom-8 z-20 hidden w-[17rem] sm:right-12 md:block lg:right-[clamp(3rem,7vw,8rem)]">
+          <div className="flex items-end justify-between gap-4">
+            {atual.ano ? (
+              <p className="font-titulo text-[2.6rem] leading-none font-light text-tinta-ferro [font-variant-numeric:lining-nums_tabular-nums]">
+                {atual.ano}
+              </p>
+            ) : (
+              <span />
+            )}
+            {automatico && !quieto && (
+              <button
+                type="button"
+                onClick={() => setPausado((p) => !p)}
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-tinta-ferro/30 text-tinta-ferro transition-colors hover:border-tinta-ferro/70"
+                aria-label={pausado ? "Retomar a troca de imagens" : "Pausar a troca de imagens"}
+              >
+                {pausado ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+              </button>
+            )}
+          </div>
+          {/* o tempo de cada foto, correndo numa linha fina */}
+          <div className="mt-3 h-px w-full bg-tinta-ferro/20">
+            {automatico && !quieto && (
+              <div
+                key={ativo}
+                className="h-px origin-left bg-[var(--tinta-dourada)]"
+                style={{ animation: `correr-tempo ${intervalo}ms linear both`, animationPlayState: pausado ? "paused" : "running" }}
+              />
+            )}
+          </div>
+          {atual.legenda && <p className="mt-2 line-clamp-2 font-ui text-[0.85rem] leading-snug text-tinta-desbotada">{atual.legenda}</p>}
         </div>
       )}
     </>

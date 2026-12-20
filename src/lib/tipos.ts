@@ -82,6 +82,8 @@ export interface ImagemFundo {
   src: string;
   alt: string;
   legenda?: string;
+  /** Ano da foto: dá o tom da época (mais sépia quanto mais antiga). */
+  ano?: number;
 }
 
 /** Um ano da linha do tempo, com a prévia do que há nele (enviado ao navegador). */

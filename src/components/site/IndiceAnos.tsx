@@ -29,19 +29,19 @@ export function IndiceAnos({ anos }: { anos: number[] }) {
   }, [atual]);
 
   return (
-    <nav aria-label="Ir para o ano" className="fundo-noite sticky top-[68px] z-30 border-y border-sepia-cafe/25">
-      <ul ref={lista} className="mx-auto flex max-w-[96rem] gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-10 lg:px-[clamp(2.5rem,7vw,7.5rem)]">
+    <nav aria-label="Ir para o ano" className="sticky top-[72px] z-30 border-y border-[var(--linha)] bg-[rgba(26,22,18,0.82)] backdrop-blur-md">
+      <ul ref={lista} className="flex gap-1 overflow-x-auto px-3 [scrollbar-width:none] sm:px-9 lg:px-[calc(clamp(3rem,7vw,8rem)-0.75rem)]">
         {anos.map((a) => (
           <li key={a}>
             <a
               href={`#ano-${a}`}
               aria-current={a === atual ? "true" : undefined}
-              className={`relative inline-flex min-h-[48px] items-center px-3 font-titulo text-xl transition-colors duration-200 hover:text-brasa ${
-                a === atual ? "text-brasa" : "text-tinta-desbotada"
+              className={`relative inline-flex min-h-[48px] items-center px-3 font-ui text-[0.92rem] font-medium tabular-nums transition-colors duration-200 hover:text-tinta-ferro ${
+                a === atual ? "text-tinta-ferro" : "text-tinta-desbotada"
               }`}
             >
               {a}
-              {a === atual && <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-[3px] bg-brasa shadow-[0_0_10px_rgba(233,140,50,0.7)]" />}
+              <span aria-hidden="true" className={`absolute inset-x-3 bottom-0 h-[2px] origin-left bg-lacre transition-transform duration-300 ${a === atual ? "scale-x-100" : "scale-x-0"}`} />
             </a>
           </li>
         ))}

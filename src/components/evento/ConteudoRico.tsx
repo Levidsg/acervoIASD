@@ -61,7 +61,7 @@ function renderizar(no: TiptapNode, chave: number): ReactNode {
     case "hardBreak":
       return <br key={chave} />;
     case "horizontalRule":
-      return <hr key={chave} className="border-sepia-cafe/40" />;
+      return <hr key={chave} className="border-[var(--linha)]" />;
     default:
       return no.content ? <div key={chave}>{filhos(no)}</div> : null;
   }

@@ -1,7 +1,7 @@
 # Linha do Tempo — Igreja Adventista do Sétimo Dia de Erechim
 
-Site público com a história da igreja ano a ano — fundo escuro, fotos antigas em
-tela cheia que se fundem devagar e folhas de papel com bordas queimadas —, e um
+Site público com a história da igreja ano a ano — visual escuro e limpo, fotos em
+tela cheia que se fundem devagar, cada uma com o tom da sua época —, e um
 painel administrativo para a secretaria cadastrar eventos, fotos, vídeos,
 documentos e áudios sem mexer em código.
 
@@ -9,14 +9,17 @@ documentos e áudios sem mexer em código.
 - **Supabase**: Postgres com RLS em todas as tabelas, Storage, Auth
 - Vídeos pelo YouTube (link colado no painel, player sem cookies); clipes curtos até 50 MB por upload
 - Leitor de PDF embutido com botão “Baixar documento”
-- Página inicial: abertura em tela cheia (foto com as bordas queimadas) e linha do
-  tempo só com os anos. O ano fica parado na tela e os algarismos giram como um
-  datador enquanto se rola (GSAP ScrollTrigger); os acontecimentos sobem e
-  esmaecem, uma régua mostra onde se está entre o primeiro e o último ano, e
-  tocar no ano abre a página dele. Com “reduzir movimento” vira uma lista simples.
-- Menu com Início, Fotos, Vídeos e Documentos; as três últimas separadas por ano,
-  com o ano preso à esquerda e um índice de anos no topo
-- Modo leitura (fundo claro, sem texturas), acessível por teclado
+- Página inicial: abertura em tela cheia e linha do tempo só com os anos. O ano
+  fica parado na tela e os algarismos giram como um datador enquanto se rola
+  (GSAP ScrollTrigger); os acontecimentos esmaecem e dão lugar aos do ano
+  seguinte, a foto do fundo fica mais sépia quanto mais antiga, e a régua mostra
+  quanto tempo já passou. Tocar no ano abre a página dele. Com “reduzir
+  movimento” vira uma lista simples.
+- Rolagem suave (Lenis, ligada ao relógio do GSAP), troca de página com
+  esmaecimento gradual e seções que aparecem e se apagam com a rolagem
+- Menu com Linha do tempo, Fotos, Vídeos e Documentos; as três últimas separadas
+  por ano, com o ano preso à esquerda e um índice de anos no topo
+- Modo leitura (fundo claro, letra maior, sem imagens de fundo), acessível por teclado
 
 O plano de rotas, pastas e tokens está em [`PLANO.md`](PLANO.md).
 
@@ -152,9 +155,6 @@ aparecem em http://127.0.0.1:54324.
 | `npm run lint` / `npm run typecheck` | ESLint e TypeScript |
 | `npm run gerar:placeholders` | Recria as imagens, PDFs, áudio e vídeos de exemplo em `public/exemplo/` (precisa de `ffmpeg`) |
 | `npm run gerar:seed` | Recria `supabase/seed.sql` a partir de `src/lib/exemplo.ts` |
-| `python3 scripts/gerar-papel-queimado.py` | Recria a textura de borda queimada (`public/texturas/papel-queimado.webp`; precisa de numpy e Pillow) |
-| `python3 scripts/gerar-foto-queimada.py` | Recria a moldura queimada das fotos em tela cheia (`public/texturas/foto-queimada.webp`) |
-| `python3 scripts/gerar-fuligem.py` | Recria a textura do fundo escuro (`public/texturas/fuligem.webp`) |
 
 ---
 
@@ -205,10 +205,11 @@ src/
     admin/             /admin/entrar, auth, prévia e o painel em (painel)/
     admin/acoes/       server actions (eventos, mídias, categorias, contribuições, usuários)
   components/
-    papel/             folha queimada, carimbo, cantoneiras, filtros SVG
+    papel/             bloco simples e carimbo (usado nas categorias do painel)
+    movimento/         rolagem suave, transição entre páginas, esmaecer, faixa de foto
     inicio/            abertura em tela cheia, fundo de imagens, linha dos anos
     site/              menu, páginas por ano (fotos/vídeos/documentos), contagens
-    evento/            galeria + lightbox, vídeo (projetor), PDF, áudio, compartilhar
+    evento/            galeria + lightbox, vídeo, PDF, áudio, compartilhar
     admin/             editor, uploader TUS, ficha da mídia, seletor, formulários
   lib/                 dados, datas, mídias, processamento no navegador, Supabase
 supabase/

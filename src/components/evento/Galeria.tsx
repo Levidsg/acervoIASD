@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Imagem } from "@/components/site/Imagem";
-import { Cantoneiras } from "@/components/papel/Cantoneiras";
 import { urlMidia, urlMiniatura } from "@/lib/midias";
 import { formatarDataSimples } from "@/lib/datas";
+import { travarRolagem } from "@/lib/rolagem";
 import type { Midia } from "@/lib/tipos";
 
 export function Galeria({ fotos }: { fotos: Midia[] }) {
@@ -20,28 +20,27 @@ export function Galeria({ fotos }: { fotos: Midia[] }) {
 
   return (
     <>
-      <ul className={`gap-5 ${fotos.length === 1 ? "max-w-2xl" : fotos.length === 2 ? "columns-1 sm:columns-2" : "columns-1 sm:columns-2 lg:columns-3"}`}>
+      <ul className={`gap-4 ${fotos.length === 1 ? "max-w-2xl" : fotos.length === 2 ? "columns-1 sm:columns-2" : "columns-1 sm:columns-2 lg:columns-3"}`}>
         {fotos.map((f, i) => {
           const url = urlMiniatura(f, true) ?? urlMidia(f);
           if (!url) return null;
           const proporcao = f.largura && f.altura ? f.largura / f.altura : 4 / 3;
           return (
-            <li key={f.id} id={`midia-${f.id}`} className="mb-5 break-inside-avoid scroll-mt-24">
-              <figure className="grupo-foto relative bg-papel-velho p-2 shadow-leve" style={{ rotate: `${((i % 3) - 1) * 0.6}deg` }}>
-                <Cantoneiras />
+            <li key={f.id} id={`midia-${f.id}`} className="mb-6 break-inside-avoid scroll-mt-28">
+              <figure className="grupo-foto group/foto">
                 <button
                   type="button"
                   ref={(el) => {
                     gatilhos.current[i] = el;
                   }}
                   onClick={() => setAberta(i)}
-                  className="relative block w-full overflow-hidden"
+                  className="relative block w-full cursor-zoom-in overflow-hidden rounded-[2px] bg-fuligem"
                   style={{ aspectRatio: proporcao }}
                   aria-label={`Ampliar foto: ${f.titulo}`}
                 >
-                  <Imagem src={url} alt={f.texto_alternativo || ""} fill sizes={fotos.length === 1 ? "(min-width:768px) 672px, 92vw" : "(min-width:1024px) 420px, (min-width:640px) 45vw, 92vw"} className="foto-antiga object-cover" />
+                  <Imagem src={url} alt={f.texto_alternativo || ""} fill sizes={fotos.length === 1 ? "(min-width:768px) 672px, 92vw" : "(min-width:1024px) 420px, (min-width:640px) 45vw, 92vw"} className="foto-epoca object-cover transition-[filter,transform] duration-700 ease-out group-hover/foto:scale-[1.015]" />
                 </button>
-                <figcaption className="px-1 pt-2 text-[0.95rem] leading-snug">
+                <figcaption className="pt-2.5 font-ui text-[0.85rem] leading-snug text-tinta-ferro/85">
                   {f.titulo}
                   {f.creditos && <span className="block text-tinta-desbotada">{f.creditos}</span>}
                 </figcaption>
@@ -77,11 +76,8 @@ function Lightbox({
 
   useEffect(() => {
     botaoFechar.current?.focus();
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-    };
+    travarRolagem(true);
+    return () => travarRolagem(false);
   }, []);
 
   useEffect(() => {
@@ -113,7 +109,8 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Foto ${indice + 1} de ${fotos.length}: ${f.titulo}`}
-      className="fixed inset-0 z-50 flex flex-col bg-madeira/95 text-papel-velho"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex flex-col bg-[rgba(12,10,8,0.96)] font-ui text-[#ece6da]"
       onPointerDown={(e) => (toque.current = { x: e.clientX, y: e.clientY })}
       onPointerUp={(e) => {
         if (!toque.current) return;
@@ -124,11 +121,11 @@ function Lightbox({
       }}
     >
       <div className="flex items-center justify-between gap-2 p-3">
-        <p className="px-2" aria-live="polite">
+        <p className="px-2 text-[0.9rem] text-[#a59c8c]" aria-live="polite">
           {indice + 1} de {fotos.length}
         </p>
-        <button ref={botaoFechar} type="button" onClick={aoFechar} className="botao text-papel-velho hover:bg-papel-velho/10">
-          <X aria-hidden="true" size={24} /> Fechar
+        <button ref={botaoFechar} type="button" onClick={aoFechar} className="botao text-[#ece6da] hover:bg-white/10">
+          <X aria-hidden="true" size={20} /> Fechar
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16">
@@ -138,10 +135,10 @@ function Lightbox({
         )}
         {fotos.length > 1 && (
           <>
-            <button type="button" onClick={anterior} aria-label="Foto anterior" className="botao absolute top-1/2 left-1 -translate-y-1/2 bg-madeira/70 text-papel-velho hover:bg-madeira sm:left-3">
+            <button type="button" onClick={anterior} aria-label="Foto anterior" className="botao absolute top-1/2 left-1 -translate-y-1/2 bg-black/40 text-[#ece6da] hover:bg-black/70 sm:left-3">
               <ChevronLeft aria-hidden="true" size={30} />
             </button>
-            <button type="button" onClick={proxima} aria-label="Próxima foto" className="botao absolute top-1/2 right-1 -translate-y-1/2 bg-madeira/70 text-papel-velho hover:bg-madeira sm:right-3">
+            <button type="button" onClick={proxima} aria-label="Próxima foto" className="botao absolute top-1/2 right-1 -translate-y-1/2 bg-black/40 text-[#ece6da] hover:bg-black/70 sm:right-3">
               <ChevronRight aria-hidden="true" size={30} />
             </button>
           </>
@@ -149,9 +146,9 @@ function Lightbox({
       </div>
       <div className="mx-auto w-full max-w-3xl p-4 text-center">
         <p className="font-titulo text-xl">{f.titulo}</p>
-        {f.descricao && <p className="mt-1 text-papel-velho/85">{f.descricao}</p>}
-        <p className="mt-1 text-[0.95rem] text-papel-velho/75">
-          {[formatarDataSimples(f.data_original), f.creditos].filter(Boolean).join(" · ")}
+        {f.descricao && <p className="mt-1 text-[#ece6da]/85">{f.descricao}</p>}
+        <p className="mt-1 text-[0.85rem] text-[#a59c8c]">
+          {[formatarDataSimples(f.data_original), f.creditos].filter(Boolean).join(", ")}
         </p>
       </div>
     </div>

@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Folha } from "@/components/papel/Folha";
-import { ManchaCafe } from "@/components/papel/ManchaCafe";
 import { igreja } from "@/lib/config";
 
 export const metadata: Metadata = { title: "Sobre", description: `Sobre o arquivo histórico da ${igreja.nome}.` };
 
 export default function Sobre() {
   return (
-    <div className="mx-auto max-w-3xl px-4 pt-8 sm:pt-12">
-      <Folha classeInterna="px-6 py-10 sm:px-12">
-        <ManchaCafe semente="sobre-1" />
-        <h1 className="tinta relative font-titulo text-5xl">Sobre este arquivo</h1>
-        <div className="prosa relative mt-6 text-lg">
+    <div className="px-6 pt-14 pb-10 sm:px-12 sm:pt-20 lg:px-[clamp(3rem,7vw,8rem)]">
+      <div className="max-w-[44rem]">
+        <h1 className="font-titulo text-[clamp(2.4rem,4.2vw,3.6rem)] leading-[1.05] font-light">Sobre este arquivo</h1>
+        <div className="prosa mt-8 text-[1.15rem] text-tinta-ferro/90">
           <p>
             A {igreja.nome} nasceu em {igreja.anoFundacao}, em {igreja.cidade}. Desde então, muita gente guardou fotos,
             atas, cartas, boletins e gravações — em gavetas, álbuns de família e caixas na secretaria.
@@ -26,8 +23,7 @@ export default function Sobre() {
             <Link href="/contato">envie para nós</Link>.
           </p>
         </div>
-        <p className="relative mt-8 -rotate-1 font-mao text-sepia-cafe">— a secretaria</p>
-      </Folha>
+      </div>
     </div>
   );
 }

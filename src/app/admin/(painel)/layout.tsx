@@ -14,7 +14,7 @@ export default async function LayoutPainel({ children }: { children: React.React
       <header className="fundo-papiro border-b border-sepia-cafe/35">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link href="/admin" className="leading-tight">
-            <span className="block font-mao text-[0.8rem] text-sepia-cafe">secretaria</span>
+            <span className="block font-ui text-[0.8rem] text-tinta-desbotada">Painel do acervo</span>
             <span className="font-titulo text-2xl">{igreja.nome}</span>
           </Link>
           <div className="flex items-center gap-3">

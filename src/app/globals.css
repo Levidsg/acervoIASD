@@ -1,86 +1,81 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Tokens — "Arquivo de sacristia"
-   As cores padrão do Tailwind são removidas: só existem as do arquivo.
+   Tokens — "Acervo"
+   Os nomes vêm da primeira versão (papel e tinta); os valores agora são
+   de um tema limpo. O claro serve ao painel; o escuro (.tema-noite) ao site.
 ------------------------------------------------------------------- */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-papiro: #e9dcc0;
-  --color-papel-velho: #f3ead3;
-  --color-papel-claro: #f8f2e2;
-  --color-tinta-ferro: #2e2118;
-  --color-tinta-desbotada: #6b5440;
-  --color-sepia-cafe: #8a5a2b;
-  --color-lacre: #7a1f1a;
-  --color-lacre-escuro: #5e1612;
+  --color-papiro: #f4f1eb;
+  --color-papel-velho: #ffffff;
+  --color-papel-claro: #faf8f4;
+  --color-tinta-ferro: #1f1b17;
+  --color-tinta-desbotada: #5c544a;
+  --color-sepia-cafe: #8b7f6e;
+  --color-lacre: #7a5a22;
+  --color-lacre-escuro: #5e4418;
   --color-verde-oxidado: #4f5d47;
-  --color-madeira: #3a2a1c;
-  --color-carvao: #150e09;
-  --color-fuligem: #241811;
-  --color-papel-queimado: #c4aa7a;
-  --color-brasa: #d9822b;
+  --color-madeira: #100e0c;
+  --color-carvao: #1a1612;
+  --color-fuligem: #231e19;
+  --color-papel-queimado: #d8d0c2;
+  --color-brasa: #7a5a22;
 
   --font-*: initial;
-  --font-titulo: var(--fonte-fell), "IM Fell English", Georgia, serif;
-  --font-texto: var(--fonte-garamond), "EB Garamond", Georgia, serif;
-  --font-mao: var(--fonte-mao), "Homemade Apple", cursive;
+  --font-titulo: var(--fonte-serifa), "Newsreader", Georgia, serif;
+  --font-texto: var(--fonte-serifa), "Newsreader", Georgia, serif;
+  --font-ui: var(--fonte-ui), "Hanken Grotesk", system-ui, sans-serif;
+  --font-mao: var(--fonte-serifa), "Newsreader", Georgia, serif;
 
   --shadow-*: initial;
-  --shadow-papel: 0 1px 2px rgba(60, 35, 15, 0.12), 0 10px 28px rgba(60, 35, 15, 0.18);
-  --shadow-leve: 0 2px 10px rgba(60, 35, 15, 0.14);
-  --shadow-funda: 0 20px 60px rgba(60, 35, 15, 0.35);
+  --shadow-papel: 0 1px 2px rgba(20, 16, 12, 0.08), 0 8px 24px rgba(20, 16, 12, 0.1);
+  --shadow-leve: 0 1px 3px rgba(20, 16, 12, 0.1);
+  --shadow-funda: 0 24px 64px rgba(0, 0, 0, 0.45);
 
-  --animate-zoom-lento: zoom-lento 16s ease-out both;
+  --animate-zoom-lento: zoom-lento 18s ease-out both;
 
   @keyframes zoom-lento {
     from {
-      transform: scale(1.14);
+      transform: scale(1.08);
     }
     to {
       transform: scale(1);
     }
   }
+}
 
-  --animate-desenrolar: desenrolar 900ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
-
-  @keyframes desenrolar {
-    from {
-      transform: scaleY(0.02);
-      opacity: 0.4;
-    }
-    to {
-      transform: scaleY(1);
-      opacity: 1;
-    }
+@keyframes correr-tempo {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
 @layer base {
 :root {
-  --papiro: #e9dcc0;
-  --papel-velho: #f3ead3;
-  --tinta-ferro: #2e2118;
-  --tinta-desbotada: #6b5440;
-  --sepia-cafe: #8a5a2b;
-  --lacre: #7a1f1a;
+  --papiro: #f4f1eb;
+  --papel-velho: #ffffff;
+  --tinta-ferro: #1f1b17;
+  --tinta-desbotada: #5c544a;
+  --sepia-cafe: #8b7f6e;
+  --lacre: #7a5a22;
   --verde-oxidado: #4f5d47;
-  --sombra: rgba(60, 35, 15, 0.18);
-
-  /* ruído de papiro (feTurbulence + feColorMatrix) */
-  --ruido-papiro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .54 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
-  /* fibras horizontais */
-  --fibras: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  --ruido-fino: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sobre-acento: #ffffff;
+  --fundo: #f4f1eb;
+  --superficie: #ffffff;
+  --linha: rgba(31, 27, 23, 0.12);
 }
 
 html {
   overflow-x: clip;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -90,87 +85,95 @@ html {
 }
 
 body {
-  /* manchas e bordas decorativas podem passar da margem; "clip" não quebra o position: sticky */
   overflow-x: clip;
-  background-color: var(--papiro);
+  background-color: var(--fundo);
   color: var(--tinta-ferro);
   font-family: var(--font-texto);
   font-size: 18px;
   line-height: 1.65;
-  font-feature-settings: "liga", "onum";
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(122, 31, 26, 0.22);
+  background: rgba(201, 166, 107, 0.35);
 }
 
-/* Foco visível: anel de 3px em lacre */
 :focus-visible {
-  outline: 3px solid var(--anel, var(--lacre));
+  outline: 2px solid var(--anel, var(--lacre));
   outline-offset: 3px;
   border-radius: 2px;
 }
 
+/* Lenis (rolagem suave) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
 }
 
 @layer components {
 /* ------------------------------------------------------------------
-   Tema noturno do site público: fundo de fuligem, tinta clara.
-   Dentro de qualquer papel a tinta volta a ser escura.
+   Tema escuro do site público
 ------------------------------------------------------------------- */
 .tema-noite {
   color-scheme: dark;
-  --color-tinta-ferro: #efe3c8;
-  --tinta-ferro: #efe3c8;
-  --color-tinta-desbotada: #c2ad88;
-  --tinta-desbotada: #c2ad88;
-  --color-sepia-cafe: #c9935a;
-  --sepia-cafe: #c9935a;
-  --color-lacre: #b8392e;
-  --lacre: #b8392e;
-  --anel: #e8806e;
-  --tinta-destaque: #f6e8c7;
-  --tinta-dourada: #e6cfa0;
-  color: var(--tinta-ferro);
-}
-.tema-noite :is(.folha, .papel, .ficha, .recorte, .tira, .bg-papel-velho, .bg-papel-claro, dialog) {
-  color-scheme: light;
-  --color-tinta-ferro: #2a1d13;
-  --tinta-ferro: #2a1d13;
-  --color-tinta-desbotada: #4a3726;
-  --tinta-desbotada: #4a3726;
-  --color-sepia-cafe: #5a3714;
-  --sepia-cafe: #5a3714;
-  --color-lacre: #7a1f1a;
-  --lacre: #7a1f1a;
-  --anel: #7a1f1a;
+  --fundo: #1a1612;
+  --superficie: #231e19;
+  --linha: rgba(236, 230, 218, 0.12);
+  --color-papiro: #1a1612;
+  --color-papel-velho: #f4efe6;
+  --papel-velho: #f4efe6;
+  --color-tinta-ferro: #ece6da;
+  --tinta-ferro: #ece6da;
+  --color-tinta-desbotada: #a59c8c;
+  --tinta-desbotada: #a59c8c;
+  --color-sepia-cafe: #8c8273;
+  --sepia-cafe: #8c8273;
+  --color-lacre: #c9a66b;
+  --lacre: #c9a66b;
+  --color-lacre-escuro: #b08d52;
+  --color-brasa: #d8b67a;
+  --sobre-acento: #1a1612;
+  --anel: #e2c48f;
+  --tinta-destaque: #f4efe6;
+  --tinta-dourada: #c9a66b;
   color: var(--tinta-ferro);
 }
 .fundo-noite {
-  background-color: #19110b;
-  /* papel escurecido pela fumaça (scripts/gerar-fuligem.py) + luz quente vindo de cima */
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(150, 90, 40, 0.16), transparent 70%),
-    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 55%, rgba(8, 5, 3, 0.45)),
-    url("/texturas/fuligem.webp");
-  background-size: auto, auto, 1024px 1024px;
+  background-color: var(--fundo);
 }
-/* Degradê para fundir imagens em tela cheia com o fundo */
-.esvai-baixo {
-  background: linear-gradient(to bottom, transparent 0%, rgba(25, 17, 11, 0.55) 55%, #19110b 100%);
+.fundo-papiro {
+  background-color: var(--fundo);
 }
-.esvai-cima {
-  background: linear-gradient(to top, transparent 0%, rgba(25, 17, 11, 0.55) 55%, #19110b 100%);
-}
-.vinheta {
-  background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(25, 17, 11, 0.15), rgba(15, 9, 5, 0.78));
+.superficie {
+  background-color: var(--superficie);
 }
 .sombra-texto {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.45);
 }
-/* Imagem de fundo envelhecida (sépia e escurecida) */
+
+/* Fotos ganham o tom da época: --sepia vai de ~0,7 (anos 50) a 0 (hoje). */
+.foto-epoca {
+  filter: sepia(var(--sepia, 0)) saturate(calc(1 - var(--sepia, 0) * 0.45));
+}
+/* Ao passar o mouse (ou focar), a foto mostra a cor que tem hoje */
+.grupo-foto:hover .foto-epoca,
+.grupo-foto:focus-within .foto-epoca {
+  filter: none;
+}
+/* Imagem de fundo em tela cheia: escurecida e com o tom da época */
 .foto-fundo {
-  filter: sepia(0.55) saturate(0.8) brightness(0.62) contrast(1.05);
+  filter: sepia(var(--sepia, 0.2)) saturate(calc(1 - var(--sepia, 0.2) * 0.45)) brightness(0.5);
 }
 
 .pular-conteudo {
@@ -179,80 +182,37 @@ body {
   top: -10rem;
   z-index: 100;
   background: var(--lacre);
-  color: var(--papel-velho);
+  color: var(--sobre-acento);
   padding: 0.75rem 1.25rem;
-  border-radius: 4px;
+  border-radius: 3px;
+  font-family: var(--font-ui);
 }
 .pular-conteudo:focus {
   top: 1rem;
 }
 
-/* ------------------------------------------------------------------
-   Texturas
-------------------------------------------------------------------- */
-.fundo-papiro {
-  background-color: var(--papiro);
-  background-image: var(--fibras), var(--ruido-papiro),
-    radial-gradient(ellipse at 20% 0%, rgba(255, 250, 235, 0.45), transparent 60%),
-    radial-gradient(ellipse at 100% 100%, rgba(138, 90, 43, 0.14), transparent 55%);
-  background-attachment: scroll;
-}
-
-/* Folha de papel: sombra marrom difusa no invólucro + borda irregular na folha */
-.folha-sombra {
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
-}
-/* Papel com bordas queimadas: moldura em 9 fatias (scripts/gerar-papel-queimado.py)
-   e o miolo pintado só dentro da moldura, para o fogo "comer" a borda de verdade. */
+/* Bloco de conteúdo (painel) */
 .folha {
-  --queima: 26px;
-  position: relative;
-  border: var(--queima) solid transparent;
-  border-image: url("/texturas/papel-queimado.webp") 128 / var(--queima) round;
-  background-color: var(--color-papel-queimado);
-  background-image: var(--ruido-fino),
-    radial-gradient(ellipse at 50% 35%, rgba(255, 238, 200, 0.3), transparent 70%),
-    radial-gradient(ellipse at 50% 115%, rgba(90, 50, 15, 0.22), transparent 60%);
-  background-clip: padding-box;
-}
-@media (min-width: 640px) {
-  .folha {
-    --queima: 34px;
-  }
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
 }
 
-/* Fotografia queimada: moldura em 9 fatias (scripts/gerar-foto-queimada.py) posta
-   por cima de uma foto em tela cheia. O miolo é transparente; a queima "come" a
-   borda da tela e por fora fica a cor do fundo do site. */
-.moldura-queimada {
-  --queima-foto: 84px;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: var(--queima-foto) solid transparent;
-  border-image: url("/texturas/foto-queimada.webp") 220 / var(--queima-foto) round;
-}
-@media (min-width: 768px) {
-  .moldura-queimada {
-    --queima-foto: 150px;
-  }
-}
-
-/* Datador: o carimbo de data giratório da secretaria. Cada algarismo é uma fita
-   que gira dentro de uma janela; as bordas da janela somem na sombra. */
+/* Datador: o ano gira algarismo por algarismo, como um carimbo de data. */
 .datador {
   display: inline-flex;
   font-family: var(--font-titulo);
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
   color: var(--tinta-destaque, var(--tinta-ferro));
 }
 .datador-janela {
   display: block;
-  width: 0.5em;
-  height: 1.16em;
+  width: 0.6em;
+  height: 1.12em;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
-  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 .datador-fita {
   display: block;
@@ -260,106 +220,51 @@ body {
 }
 .datador-fita > span {
   display: block;
-  height: 1.16em;
-  padding-top: 0.06em;
+  height: 1.12em;
+  padding-top: 0.04em;
   text-align: center;
 }
 
-/* Tinta de tipografia móvel (filtro SVG definido no layout) */
+/* Restos da primeira versão: sem efeito */
 .tinta {
-  filter: url(#filtro-tinta);
 }
-
-/* Fotografia antiga: sépia leve; cor original ao passar o mouse ou focar */
 .foto-antiga {
-  filter: sepia(0.35) contrast(0.95);
-  transition: filter 250ms ease;
-}
-.grupo-foto:hover .foto-antiga,
-.grupo-foto:focus-within .foto-antiga,
-.grupo-foto:active .foto-antiga {
-  filter: none;
 }
 
-/* Cantoneiras de papel nas fotos */
-.cantoneira {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  background: #d6c29c;
-  background-image: var(--ruido-fino);
-  box-shadow: 0 1px 2px rgba(60, 35, 15, 0.3);
-  z-index: 2;
-  pointer-events: none;
-}
-.cantoneira.se { top: -5px; left: -5px; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.cantoneira.sd { top: -5px; right: -5px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-.cantoneira.ie { bottom: -5px; left: -5px; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.cantoneira.id { bottom: -5px; right: -5px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-
-/* Tira de papel colada (separador de década) */
-.tira {
-  background-color: #efe3c6;
-  background-image: var(--ruido-fino);
-  box-shadow: 0 2px 8px rgba(60, 35, 15, 0.2), inset 0 0 18px rgba(138, 90, 43, 0.25);
-}
-.fita {
-  background: rgba(233, 220, 192, 0.55);
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.15) 0 2px, transparent 2px 5px);
-  box-shadow: 0 1px 2px rgba(60, 35, 15, 0.15);
-  backdrop-filter: blur(0.5px);
-}
-
-/* Citação como recorte de jornal */
+/* Citação */
 .recorte {
-  position: relative;
-  background-color: #eee5cf;
-  background-image: var(--ruido-fino);
-  color: var(--tinta-ferro);
-  padding: 1.5rem 1.75rem;
-  margin: 2rem 0;
-  transform: rotate(-0.6deg);
-  box-shadow: 0 3px 12px rgba(60, 35, 15, 0.2);
-  clip-path: polygon(0 2%, 3% 0, 7% 2%, 11% 0, 16% 1.5%, 21% 0, 27% 2%, 33% 0, 39% 1.6%, 45% 0, 51% 2%, 57% 0, 63% 1.5%, 69% 0, 75% 2%, 81% 0, 87% 1.7%, 93% 0, 97% 2%, 100% 0, 100% 98%, 96% 100%, 91% 98.2%, 85% 100%, 79% 98%, 73% 100%, 67% 98.4%, 61% 100%, 55% 98%, 49% 100%, 43% 98.3%, 37% 100%, 31% 98%, 25% 100%, 19% 98.5%, 13% 100%, 7% 98%, 2% 100%, 0 98%);
+  border-left: 2px solid var(--lacre);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  margin: 2.25rem 0;
   font-family: var(--font-titulo);
-  font-size: 1.2rem;
-  line-height: 1.5;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.45;
 }
 .recorte p + p {
-  margin-top: 0.5rem;
-  font-family: var(--font-texto);
-  font-size: 1rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.9rem;
   color: var(--tinta-desbotada);
 }
 
-/* Moldura de projetor / TV antiga */
+/* Vídeo */
 .moldura-projetor {
-  background: linear-gradient(160deg, #6e4520, #3f2814);
-  padding: clamp(10px, 2.2vw, 22px);
-  border-radius: 26px;
-  box-shadow:
-    0 12px 30px rgba(60, 35, 15, 0.35),
-    inset 0 2px 0 rgba(255, 230, 190, 0.18),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+  background: #000;
+  border-radius: 4px;
+  overflow: hidden;
 }
 .moldura-projetor .tela {
-  border-radius: 18px / 24px;
   overflow: hidden;
-  background: #1c140d;
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+  background: #000;
 }
 
-/* Ficha de arquivo (documentos) com pautas */
+/* Ficha (documentos, áudios, painel) */
 .ficha {
-  background-color: #f6efdc;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    rgba(122, 31, 26, 0.12) 31px,
-    rgba(122, 31, 26, 0.12) 32px
-  );
-  box-shadow: 0 2px 6px rgba(60, 35, 15, 0.16), inset 0 0 14px rgba(138, 90, 43, 0.18);
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 4px;
 }
 
 /* Botões */
@@ -369,13 +274,14 @@ body {
   justify-content: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.5rem 1.15rem;
-  border-radius: 4px;
-  font-family: var(--font-texto);
+  padding: 0.5rem 1.2rem;
+  border-radius: 3px;
+  font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
   line-height: 1.2;
-  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
   cursor: pointer;
 }
 .botao:disabled {
@@ -384,40 +290,25 @@ body {
 }
 .botao-lacre {
   background: var(--lacre);
-  color: var(--papel-velho);
-  box-shadow: 0 2px 6px rgba(60, 35, 15, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+  color: var(--sobre-acento);
 }
 .botao-lacre:hover:not(:disabled) {
-  background: #5e1612;
+  background: var(--color-lacre-escuro);
 }
 .botao-contorno {
-  border: 1.5px solid var(--sepia-cafe);
+  border: 1px solid color-mix(in srgb, var(--tinta-ferro) 32%, transparent);
   color: var(--tinta-ferro);
-  background: rgba(243, 234, 211, 0.6);
+  background: transparent;
 }
 .botao-contorno:hover:not(:disabled) {
-  background: var(--papel-velho);
   border-color: var(--tinta-ferro);
-}
-.tema-noite .botao-contorno {
-  background: rgba(21, 14, 9, 0.45);
-}
-.tema-noite .botao-contorno:hover:not(:disabled) {
-  background: rgba(201, 147, 90, 0.18);
-  border-color: var(--brasa-borda, #d9822b);
-}
-.tema-noite :is(.folha, .papel, .ficha, dialog, .bg-papel-velho) .botao-contorno {
-  background: rgba(243, 234, 211, 0.6);
-}
-.tema-noite :is(.folha, .papel, .ficha, dialog, .bg-papel-velho) .botao-contorno:hover:not(:disabled) {
-  background: var(--papel-velho);
-  border-color: var(--tinta-ferro);
+  background: color-mix(in srgb, var(--tinta-ferro) 6%, transparent);
 }
 .botao-discreto {
   color: var(--tinta-ferro);
 }
 .botao-discreto:hover:not(:disabled) {
-  background: rgba(138, 90, 43, 0.12);
+  background: color-mix(in srgb, var(--tinta-ferro) 8%, transparent);
 }
 
 /* Campos de formulário */
@@ -425,33 +316,37 @@ body {
   width: 100%;
   min-height: 44px;
   padding: 0.55rem 0.8rem;
-  background: #fbf6ea;
-  border: 1.5px solid rgba(138, 90, 43, 0.55);
-  border-radius: 4px;
+  background: var(--superficie);
+  border: 1px solid color-mix(in srgb, var(--tinta-ferro) 28%, transparent);
+  border-radius: 3px;
   color: var(--tinta-ferro);
+  font-family: var(--font-ui);
   font-size: 1rem;
 }
 .campo:focus-visible {
-  outline: 3px solid var(--lacre);
+  outline: 2px solid var(--anel, var(--lacre));
   outline-offset: 1px;
   border-color: var(--lacre);
 }
 .campo::placeholder {
-  color: #85705a;
+  color: color-mix(in srgb, var(--tinta-desbotada) 80%, transparent);
 }
 .rotulo {
   display: block;
+  font-family: var(--font-ui);
   font-weight: 500;
-  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
 }
 .ajuda {
-  font-size: 0.92rem;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
   color: var(--tinta-desbotada);
 }
 
 /* Texto corrido (conteúdo rico) */
 .prosa {
-  max-width: 68ch;
+  max-width: 66ch;
 }
 .prosa > * + * {
   margin-top: 1.1em;
@@ -470,6 +365,7 @@ body {
 .prosa a {
   color: var(--lacre);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .prosa ul {
@@ -484,11 +380,6 @@ body {
   font-weight: 600;
 }
 
-/* Linha do tempo desenhada a pena */
-.linha-pena path {
-  transition: stroke-dashoffset 80ms linear;
-}
-
 /* Movimento reduzido: tudo estático */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -501,87 +392,50 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   Modo leitura: sem texturas, manchas e irregularidades
+   Modo leitura: fundo claro, letra maior, sem imagens de fundo
 ------------------------------------------------------------------- */
 html[data-modo-leitura] body {
   font-size: 20px;
 }
-html[data-modo-leitura] .fundo-papiro,
-html[data-modo-leitura] .fundo-noite,
-html[data-modo-leitura] .folha,
-html[data-modo-leitura] .tira,
-html[data-modo-leitura] .ficha,
-html[data-modo-leitura] .recorte {
-  background-image: none !important;
-}
-html[data-modo-leitura] .fundo-papiro {
-  background-color: var(--papel-velho);
-}
-/* No modo leitura o site inteiro vira papel claro com tinta escura */
 html[data-modo-leitura] .tema-noite {
   color-scheme: light;
-  --color-tinta-ferro: #2e2118;
-  --tinta-ferro: #2e2118;
-  --color-tinta-desbotada: #5b4633;
-  --tinta-desbotada: #5b4633;
-  --color-sepia-cafe: #6e4520;
-  --sepia-cafe: #6e4520;
-  --color-lacre: #7a1f1a;
-  --lacre: #7a1f1a;
-  --anel: #7a1f1a;
-}
-html[data-modo-leitura] .tema-noite {
-  --color-brasa: #8f3f12;
-  --tinta-destaque: #2e2118;
-  --tinta-dourada: #5b4633;
-}
-html[data-modo-leitura] .fundo-noite {
-  background: #f6efdd;
+  --fundo: #f7f4ee;
+  --superficie: #ffffff;
+  --linha: rgba(31, 27, 23, 0.16);
+  --color-tinta-ferro: #1f1b17;
+  --tinta-ferro: #1f1b17;
+  --color-tinta-desbotada: #4d463d;
+  --tinta-desbotada: #4d463d;
+  --color-sepia-cafe: #6f6556;
+  --sepia-cafe: #6f6556;
+  --color-lacre: #6b4d1a;
+  --lacre: #6b4d1a;
+  --color-lacre-escuro: #523a12;
+  --color-brasa: #6b4d1a;
+  --sobre-acento: #ffffff;
+  --anel: #6b4d1a;
+  --tinta-destaque: #1f1b17;
+  --tinta-dourada: #6b4d1a;
 }
 html[data-modo-leitura] .cabecalho {
-  background: #efe6d0 !important;
-  box-shadow: 0 1px 0 rgba(107, 84, 64, 0.35) !important;
+  background: #f7f4ee !important;
   backdrop-filter: none !important;
-}
-html[data-modo-leitura] .tema-noite .botao-contorno {
-  background: rgba(243, 234, 211, 0.6);
 }
 html[data-modo-leitura] .sombra-texto {
   text-shadow: none;
 }
-html[data-modo-leitura] .folha {
-  --queima: 0px;
-  border-width: 0;
-  border-image-source: none;
-  border-image-width: 0;
-  background-color: #fbf7ec;
-  box-shadow: 0 0 0 1.5px rgba(107, 84, 64, 0.45);
-}
 html[data-modo-leitura] .so-tema {
   display: none !important;
+}
+/* sem a foto de fundo, a abertura não precisa ocupar a tela inteira */
+html[data-modo-leitura] .abertura {
+  min-height: 0 !important;
 }
 html[data-modo-leitura] .datador-janela {
   -webkit-mask-image: none;
   mask-image: none;
 }
-html[data-modo-leitura] .recorte {
-  clip-path: none;
-  transform: none;
-  border-left: 4px solid var(--sepia-cafe);
-}
-html[data-modo-leitura] .tinta {
-  filter: none;
-}
-html[data-modo-leitura] .decorativo,
-html[data-modo-leitura] .mancha,
-html[data-modo-leitura] .cantoneira,
-html[data-modo-leitura] .fita {
-  display: none !important;
-}
-html[data-modo-leitura] .foto-antiga {
-  filter: none;
-}
-html[data-modo-leitura] .folha-sombra {
+html[data-modo-leitura] .foto-epoca {
   filter: none;
 }
 }
@@ -593,11 +447,11 @@ html[data-modo-leitura] .folha-sombra {
     padding: 0.25rem 0 0.25rem 1rem;
     font-family: var(--font-titulo);
     font-style: italic;
-    background: rgba(138, 90, 43, 0.07);
+    background: rgba(122, 90, 34, 0.06);
   }
   .ProseMirror p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);
-    color: #85705a;
+    color: var(--tinta-desbotada);
     float: left;
     height: 0;
     pointer-events: none;

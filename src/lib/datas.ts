@@ -56,3 +56,13 @@ export function montarData(precisao: PrecisaoData, ano: number, mes?: number, di
   const dd = String(precisao === "dia" ? dia || 1 : 1).padStart(2, "0");
   return `${String(ano).padStart(4, "0")}-${mm}-${dd}`;
 }
+
+/**
+ * Tom da época: quanto de sépia uma foto daquele ano recebe.
+ * Anos 50 ficam bem envelhecidos (0,7); de 2020 em diante, nenhum.
+ */
+export function tomDaEpoca(ano: number | undefined) {
+  if (!ano) return 0.25;
+  const t = Math.min(1, Math.max(0, (ano - 1950) / 70));
+  return Math.round(0.7 * (1 - t) * 100) / 100;
+}

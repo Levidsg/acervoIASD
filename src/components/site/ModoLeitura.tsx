@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen } from "lucide-react";
 
-/** Liga e desliga o modo leitura (sem texturas, letra maior). `compacto` mostra só o ícone. */
+/** Liga e desliga o modo leitura (fundo claro, letra maior). `compacto` mostra só o ícone. */
 export function ModoLeitura({ compacto = false }: { compacto?: boolean }) {
   const [ativo, setAtivo] = useState(false);
   useEffect(() => {
@@ -23,9 +23,9 @@ export function ModoLeitura({ compacto = false }: { compacto?: boolean }) {
         onClick={alternar}
         aria-pressed={ativo}
         aria-label="Modo leitura"
-        title="Modo leitura: sem texturas e com letra maior"
+        title="Modo leitura: fundo claro e letra maior"
         className={`grid h-11 w-11 place-items-center rounded-full transition-colors duration-200 ${
-          ativo ? "bg-lacre text-[#fbf3e2]" : "text-tinta-ferro hover:bg-tinta-ferro/10 hover:text-brasa"
+          ativo ? "bg-lacre text-[var(--sobre-acento)]" : "text-tinta-ferro/75 hover:bg-tinta-ferro/10 hover:text-tinta-ferro"
         }`}
       >
         <BookOpen aria-hidden="true" size={21} />
@@ -38,7 +38,7 @@ export function ModoLeitura({ compacto = false }: { compacto?: boolean }) {
       onClick={alternar}
       aria-pressed={ativo}
       className={`botao ${ativo ? "botao-lacre" : "botao-contorno"} !min-h-[44px] !px-3 text-base`}
-      title="Remove texturas e manchas e aumenta a letra"
+      title="Fundo claro e letra maior"
     >
       <BookOpen aria-hidden="true" size={20} />
       <span>Modo leitura</span>
