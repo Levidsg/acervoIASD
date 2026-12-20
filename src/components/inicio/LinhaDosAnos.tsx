@@ -52,6 +52,29 @@ function posicaoDoAno(st: ScrollTrigger, i: number, n: number) {
  * e a régua mostra quanto tempo já passou. Com "reduzir movimento", vira uma lista.
  */
 export function LinhaDosAnos({ anos }: { anos: AnoResumo[] }) {
+  if (!anos.length) return <LinhaVazia />;
+  return <LinhaAnimada anos={anos} />;
+}
+
+/** Acervo ainda sem nenhum acontecimento publicado. */
+function LinhaVazia() {
+  return (
+    <section id="linha" aria-labelledby="titulo-linha" className="px-6 py-28 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+      <h2 id="titulo-linha" className="font-titulo text-[clamp(2rem,3.4vw,3rem)] leading-none font-light">
+        Linha do tempo
+      </h2>
+      <p className="mt-4 max-w-[52ch] text-tinta-desbotada">
+        Os primeiros acontecimentos estão sendo organizados. Tem fotos, vídeos ou
+        documentos da história da igreja? Envie para a secretaria.
+      </p>
+      <Link href="/contato" className="botao botao-contorno mt-8 inline-flex">
+        Envie sua memória
+      </Link>
+    </section>
+  );
+}
+
+function LinhaAnimada({ anos }: { anos: AnoResumo[] }) {
   const secao = useRef<HTMLElement>(null);
   const [animado, setAnimado] = useState(false);
   const [ativo, setAtivo] = useState(0);
