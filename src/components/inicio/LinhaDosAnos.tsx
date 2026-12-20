@@ -25,6 +25,7 @@ const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um :
  * de 1958 para 1961 a unidade passa por 9, 0 e chega em 1.
  */
 function fitasDoDatador(anos: number[]) {
+  if (!anos.length) anos = [new Date().getFullYear()];
   const casas = anos.map((a) => String(a).padStart(4, "0").split("").map(Number));
   const posicoes = [0, 1, 2, 3].map((c) => {
     const pos = [casas[0][c]];
