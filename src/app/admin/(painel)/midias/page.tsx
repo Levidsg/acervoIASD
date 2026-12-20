@@ -43,7 +43,7 @@ export default async function Midias({ searchParams }: { searchParams: Promise<S
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-titulo text-4xl">Fotos e arquivos</h1>
-        <Link href="/admin/midias/lixeira" className="botao botao-contorno">
+        <Link href="/admin/midias/lixeira" data-tour="up-lixeira" className="botao botao-contorno">
           <Trash2 aria-hidden="true" size={20} /> Lixeira {naLixeira ? `(${naLixeira})` : ""}
         </Link>
       </div>
@@ -53,7 +53,7 @@ export default async function Midias({ searchParams }: { searchParams: Promise<S
         <Uploader eventos={eventos ?? []} eventoId={eventoAlvo?.id} eventoTitulo={eventoAlvo?.titulo} />
       </div>
 
-      <section aria-labelledby="titulo-biblioteca" className="mt-10">
+      <section data-tour="up-biblioteca" aria-labelledby="titulo-biblioteca" className="mt-10">
         <h2 id="titulo-biblioteca" className="font-titulo text-3xl">Biblioteca</h2>
         <form className="mt-3 grid gap-3 rounded border border-sepia-cafe/30 bg-papel-claro p-4 sm:grid-cols-[2fr_1fr_1fr_auto] sm:items-end">
           {sp.evento && <input type="hidden" name="evento" value={sp.evento} />}

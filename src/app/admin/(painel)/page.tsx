@@ -63,14 +63,14 @@ export default async function VisaoGeral({ searchParams }: { searchParams: Promi
       )}
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/admin/eventos/novo" className="botao botao-lacre"><CalendarPlus aria-hidden="true" size={20} /> Novo evento</Link>
-        <Link href="/admin/midias" className="botao botao-contorno"><Upload aria-hidden="true" size={20} /> Enviar arquivos</Link>
+        <Link href="/admin/eventos/novo" data-tour="novo-evento" className="botao botao-lacre"><CalendarPlus aria-hidden="true" size={20} /> Novo evento</Link>
+        <Link href="/admin/midias" data-tour="enviar-arquivos" className="botao botao-contorno"><Upload aria-hidden="true" size={20} /> Enviar arquivos</Link>
         <Link href="/admin/contribuicoes" className="botao botao-contorno">
           <Inbox aria-hidden="true" size={20} /> Ver contribuições pendentes {pendentes > 0 && <span className="rounded-full bg-lacre px-2 text-papel-velho">{pendentes}</span>}
         </Link>
       </div>
 
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+      <ul data-tour="numeros" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
         {cartoes.map((c) => (
           <li key={c.rotulo}>
             <Link href={c.href} className="block rounded border border-sepia-cafe/30 bg-papel-claro p-4 hover:border-lacre">
@@ -81,7 +81,7 @@ export default async function VisaoGeral({ searchParams }: { searchParams: Promi
         ))}
       </ul>
 
-      <section className="mt-10" aria-labelledby="titulo-alteracoes">
+      <section data-tour="alteracoes" className="mt-10" aria-labelledby="titulo-alteracoes">
         <h2 id="titulo-alteracoes" className="font-titulo text-2xl">Últimas alterações</h2>
         {(registro.data ?? []).length === 0 ? (
           <p className="mt-3 text-tinta-desbotada">Nenhuma alteração registrada ainda.</p>

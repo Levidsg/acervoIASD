@@ -117,7 +117,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
             <Link href="/admin/eventos" className="underline underline-offset-4">Eventos</Link> / editar
           </p>
           <h1 className="font-titulo text-4xl">{titulo || "Novo evento"}</h1>
-          <p className="mt-1 flex flex-wrap items-center gap-2">
+          <p data-tour="ed-status" className="mt-1 flex flex-wrap items-center gap-2">
             <span className={`rounded px-2 py-0.5 text-[0.9rem] ${status === "publicado" ? "bg-verde-oxidado text-papel-velho" : "bg-papiro"}`}>
               {status === "publicado" ? "Publicado" : "Rascunho"}
             </span>
@@ -130,6 +130,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            data-tour="ed-previa"
             className="botao botao-contorno"
             disabled={salvando}
             onClick={() =>
@@ -143,15 +144,15 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
           >
             <Eye aria-hidden="true" size={20} /> Pré-visualizar
           </button>
-          <button type="button" className="botao botao-contorno" disabled={salvando} onClick={() => iniciar(async () => void (await salvar()))}>
+          <button type="button" data-tour="ed-salvar" className="botao botao-contorno" disabled={salvando} onClick={() => iniciar(async () => void (await salvar()))}>
             <Save aria-hidden="true" size={20} /> Salvar
           </button>
           {status === "rascunho" ? (
-            <button type="button" className="botao botao-lacre" disabled={salvando} onClick={() => iniciar(async () => void (await salvar("publicado")))}>
+            <button type="button" data-tour="ed-publicar" className="botao botao-lacre" disabled={salvando} onClick={() => iniciar(async () => void (await salvar("publicado")))}>
               Publicar
             </button>
           ) : (
-            <button type="button" className="botao botao-contorno" disabled={salvando} onClick={() => iniciar(async () => void (await salvar("rascunho")))}>
+            <button type="button" data-tour="ed-publicar" className="botao botao-contorno" disabled={salvando} onClick={() => iniciar(async () => void (await salvar("rascunho")))}>
               Voltar para rascunho
             </button>
           )}
@@ -173,7 +174,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_360px]">
         <div className="space-y-6">
           <section className="space-y-4 rounded border border-sepia-cafe/30 bg-papel-claro p-5">
-            <div>
+            <div data-tour="ed-titulo">
               <label htmlFor="titulo" className="rotulo">Título</label>
               <input
                 id="titulo"
@@ -192,7 +193,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
               {status === "publicado" ? " (fixo depois de publicado, para não quebrar links já compartilhados)" : " (gerado a partir do título)"}
             </p>
 
-            <fieldset>
+            <fieldset data-tour="ed-data">
               <legend className="rotulo">Data</legend>
               <div className="flex flex-wrap gap-2" role="radiogroup">
                 {([
@@ -233,20 +234,21 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
               </div>
             </fieldset>
 
-            <div>
+            <div data-tour="ed-resumo">
               <label htmlFor="resumo" className="rotulo">Resumo</label>
               <textarea id="resumo" rows={3} maxLength={400} className="campo" value={resumo} onChange={(e) => { setResumo(e.target.value); marcar(); }} aria-describedby="ajuda-resumo" />
               <p id="ajuda-resumo" className="ajuda">2 ou 3 linhas que aparecem no cartão da linha do tempo. ({resumo.length}/400)</p>
             </div>
           </section>
 
-          <section className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
+          <section data-tour="ed-texto" className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
             <h2 id="rotulo-texto" className="rotulo !text-lg">Texto completo</h2>
             <p className="ajuda mb-3">Conte a história com detalhes: quem estava, o que aconteceu, nomes citados. Use “Citação” para trechos de atas ou jornais.</p>
             <EditorTexto valor={conteudo} aoMudar={(d) => { setConteudo(d); marcar(); }} idRotulo="rotulo-texto" />
           </section>
 
           <section
+            data-tour="ed-midias"
             className={`rounded border bg-papel-claro p-5 transition-colors duration-150 ${arrastando ? "border-lacre bg-lacre/5" : "border-sepia-cafe/30"}`}
             onDragOver={(e) => {
               if (!e.dataTransfer.types.includes("Files")) return;
@@ -266,10 +268,10 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="rotulo !mb-0 !text-lg">Fotos, vídeos e documentos deste evento</h2>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="botao botao-contorno" onClick={() => setSeletor(true)}>
+                <button type="button" data-tour="ed-biblioteca" className="botao botao-contorno" onClick={() => setSeletor(true)}>
                   <Plus aria-hidden="true" size={20} /> Escolher da biblioteca
                 </button>
-                <button type="button" className="botao botao-contorno" onClick={() => envio.current?.abrir()}>
+                <button type="button" data-tour="ed-enviar" className="botao botao-contorno" onClick={() => envio.current?.abrir()}>
                   <Upload aria-hidden="true" size={20} /> Enviar novos arquivos
                 </button>
               </div>
@@ -326,7 +328,7 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
         </div>
 
         <aside className="space-y-6">
-          <section className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
+          <section data-tour="ed-categorias" className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
             <fieldset>
               <legend className="rotulo !text-lg">Categorias</legend>
               {categorias.length === 0 ? (

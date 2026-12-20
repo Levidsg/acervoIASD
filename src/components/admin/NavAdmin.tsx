@@ -22,6 +22,7 @@ export function NavAdmin({ ehAdmin, pendentes }: { ehAdmin: boolean; pendentes: 
           <li key={href} className="shrink-0">
             <Link
               href={href}
+              data-tour={`nav-${href.split("/")[2] ?? "inicio"}`}
               aria-current={ativo(href) ? "page" : undefined}
               className={`flex min-h-[44px] items-center gap-2.5 rounded px-3 text-[1.02rem] transition-colors duration-150 ${
                 ativo(href) ? "bg-lacre text-papel-velho" : "text-tinta-ferro hover:bg-sepia-cafe/12"
@@ -38,7 +39,7 @@ export function NavAdmin({ ehAdmin, pendentes }: { ehAdmin: boolean; pendentes: 
           </li>
         ))}
         <li className="shrink-0 lg:mt-4">
-          <a href="/" target="_blank" className="flex min-h-[44px] items-center gap-2.5 rounded px-3 text-tinta-desbotada hover:bg-sepia-cafe/12">
+          <a href="/" target="_blank" data-tour="nav-site" className="flex min-h-[44px] items-center gap-2.5 rounded px-3 text-tinta-desbotada hover:bg-sepia-cafe/12">
             <ExternalLink aria-hidden="true" size={20} /> <span className="whitespace-nowrap">Ver o site</span>
           </a>
         </li>

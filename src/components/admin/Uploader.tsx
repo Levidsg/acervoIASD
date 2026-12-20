@@ -276,6 +276,7 @@ export function Uploader({
       )}
       {!embutido && (
       <div
+        data-tour="up-area"
         onDragOver={(e) => {
           e.preventDefault();
           setArrastando(true);
@@ -305,7 +306,7 @@ export function Uploader({
       </div>
       )}
 
-      <form onSubmit={adicionarLink} className={embutido ? "" : "rounded border border-sepia-cafe/30 bg-papel-claro p-4"}>
+      <form onSubmit={adicionarLink} data-tour={embutido ? undefined : "up-link"} className={embutido ? "" : "rounded border border-sepia-cafe/30 bg-papel-claro p-4"}>
         <label htmlFor={embutido ? "link-video-evento" : "link-video"} className="rotulo flex items-center gap-2">
           <Link2 aria-hidden="true" size={18} /> {embutido ? "Vídeo do YouTube ou Vimeo: cole o link" : "Ou cole o link de um vídeo do YouTube ou Vimeo"}
         </label>

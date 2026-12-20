@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { exigirMembro } from "@/lib/admin";
 import { NavAdmin } from "@/components/admin/NavAdmin";
+import { BotaoTutorial, Tutorial } from "@/components/admin/Tutorial";
 import { igreja } from "@/lib/config";
 import { sair } from "../acoes/conta";
 
@@ -21,6 +22,7 @@ export default async function LayoutPainel({ children }: { children: React.React
             <span className="hidden text-tinta-desbotada sm:inline">
               {perfil.nome || perfil.email} · {ehAdmin ? "Administrador" : "Editor"}
             </span>
+            <BotaoTutorial />
             <form action={sair}>
               <button type="submit" className="botao botao-contorno">
                 <LogOut aria-hidden="true" size={18} /> Sair
@@ -30,13 +32,14 @@ export default async function LayoutPainel({ children }: { children: React.React
         </div>
       </header>
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[230px_1fr]">
-        <aside className="lg:sticky lg:top-4 lg:self-start">
+        <aside className="min-w-0 lg:sticky lg:top-4 lg:self-start">
           <NavAdmin ehAdmin={ehAdmin} pendentes={count ?? 0} />
         </aside>
         <main id="conteudo-admin" tabIndex={-1} className="min-w-0">
           {children}
         </main>
       </div>
+      <Tutorial />
     </>
   );
 }
