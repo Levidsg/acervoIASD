@@ -51,12 +51,15 @@ Requisitos: **Node.js 20.9 ou mais novo** (para `npm run gerar:seed`, Node 22.18
    [`supabase/migrations/0001_inicial.sql`](supabase/migrations/0001_inicial.sql).
    Ele cria tabelas, índices, busca em português, funções, gatilhos de histórico,
    políticas RLS e os três buckets do Storage. Pode ser rodado de novo sem estragar nada.
+   Depois rode [`supabase/migrations/0002_ajustes_advisors.sql`](supabase/migrations/0002_ajustes_advisors.sql)
+   (uma vez só): ele tira da API as funções internas das regras de acesso, adiciona
+   índices e simplifica políticas, deixando os *advisors* do Supabase sem alertas.
 3. (Opcional) Rode também [`supabase/seed.sql`](supabase/seed.sql) para carregar os
    8 eventos fictícios de exemplo. Eles aparecem marcados como **exemplo** no painel,
    e a Visão geral tem um botão **“Apagar dados de exemplo”** para removê-los de uma vez.
 
 > Prefere a linha de comando? `npx supabase link --project-ref SEU-REF` e depois
-> `npx supabase db push` aplica a migração.
+> `npx supabase db push` aplica as migrações.
 
 ### Ajustes no painel do Supabase
 
