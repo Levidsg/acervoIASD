@@ -7,6 +7,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { AlertTriangle, ArrowDown, ArrowUp, Eye, FileText, Film, GripVertical, Image as IconeImagem, Music, Plus, Save, Trash2, Upload, X } from "lucide-react";
 import { EditorTexto } from "./EditorTexto";
 import { SeletorMidias } from "./SeletorMidias";
+import { Uploader, type ControleUploader } from "./Uploader";
 import { salvarEvento, excluirEvento, type DadosEvento } from "@/app/admin/acoes/eventos";
 import { nomeMes, partesData, formatarDataHora } from "@/lib/datas";
 import { slugificar } from "@/lib/tiptap";
@@ -34,6 +35,8 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
   const [salvoEm, setSalvoEm] = useState<string | null>(evento.atualizado_em);
   const [mensagem, setMensagem] = useState<{ ok: boolean; texto: string } | null>(null);
   const [seletor, setSeletor] = useState(false);
+  const [arrastando, setArrastando] = useState(false);
+  const envio = useRef<ControleUploader>(null);
   const [salvando, iniciar] = useTransition();
   const versao = useRef(0);
 
@@ -259,19 +262,35 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
             <EditorTexto valor={conteudo} aoMudar={(d) => { setConteudo(d); marcar(); }} idRotulo="rotulo-texto" />
           </section>
 
-          <section className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
+          <section
+            className={`rounded border bg-papel-claro p-5 transition-colors duration-150 ${arrastando ? "border-lacre bg-lacre/5" : "border-sepia-cafe/30"}`}
+            onDragOver={(e) => {
+              if (!e.dataTransfer.types.includes("Files")) return;
+              e.preventDefault();
+              setArrastando(true);
+            }}
+            onDragLeave={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setArrastando(false);
+            }}
+            onDrop={(e) => {
+              if (!e.dataTransfer.files.length) return;
+              e.preventDefault();
+              setArrastando(false);
+              envio.current?.adicionar(e.dataTransfer.files);
+            }}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="rotulo !mb-0 !text-lg">Fotos, vídeos e documentos deste evento</h2>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className="botao botao-contorno" onClick={() => setSeletor(true)}>
                   <Plus aria-hidden="true" size={20} /> Escolher da biblioteca
                 </button>
-                <Link href={`/admin/midias?evento=${evento.id}`} className="botao botao-contorno" onClick={(e) => { if (sujo && !confirm("Há alterações não salvas. Sair mesmo assim?")) e.preventDefault(); }}>
+                <button type="button" className="botao botao-contorno" onClick={() => envio.current?.abrir()}>
                   <Upload aria-hidden="true" size={20} /> Enviar novos arquivos
-                </Link>
+                </button>
               </div>
             </div>
-            <p className="ajuda mt-2">Arraste pela alça (ou use as setas) para mudar a ordem. Marque qual será a imagem de capa.</p>
+            <p className="ajuda mt-2">Arraste arquivos do computador para cá para enviar. Arraste pela alça (ou use as setas) para mudar a ordem e marque qual será a imagem de capa.</p>
             {fotosSemAlt.length > 0 && (
               <p className="mt-3 flex items-start gap-2 rounded bg-papiro p-3 text-[0.95rem]">
                 <AlertTriangle aria-hidden="true" className="mt-0.5 shrink-0 text-lacre" size={18} />
@@ -304,6 +323,21 @@ export function EditorEvento({ evento, categorias, ehAdmin, novo }: { evento: Ev
                 </SortableContext>
               </DndContext>
             )}
+            <div className="mt-5 border-t border-sepia-cafe/25 pt-4">
+              <Uploader
+                ref={envio}
+                embutido
+                eventos={[]}
+                eventoId={evento.id}
+                aoEnviar={(m) => {
+                  setMidias((l) => (l.some((x) => x.id === m.id) ? l : [...l, m]));
+                  // a primeira foto enviada vira capa, se ainda não houver uma
+                  if (m.tipo === "imagem") setCapa((c) => c ?? m.id);
+                  marcar();
+                }}
+                aoAtualizar={(id, campos) => setMidias((l) => l.map((x) => (x.id === id ? { ...x, ...campos } : x)))}
+              />
+            </div>
           </section>
         </div>
 

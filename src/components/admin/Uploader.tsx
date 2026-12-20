@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { useRouter } from "next/navigation";
 import { Upload as TusUpload } from "tus-js-client";
 import { AlertTriangle, Check, ChevronDown, Link2, Loader2, Pause, Play, Upload, X } from "lucide-react";
@@ -35,8 +35,39 @@ interface Item {
   fichaAberta?: boolean;
 }
 
-export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoOpcao[]; eventoId?: string; eventoTitulo?: string }) {
+/** O que o editor do evento consegue pedir ao envio embutido. */
+export interface ControleUploader {
+  abrir: () => void;
+  adicionar: (lista: FileList | File[]) => void;
+}
+
+/**
+ * Envio de arquivos e links. Na página Fotos e arquivos aparece completo;
+ * dentro do editor do evento (`embutido`) some a área grande de arrastar,
+ * quem abre a escolha de arquivos é o botão do editor, e cada arquivo pronto
+ * entra direto na lista do evento por `aoEnviar`.
+ */
+export function Uploader({
+  eventos,
+  eventoId,
+  eventoTitulo,
+  embutido = false,
+  aoEnviar,
+  aoAtualizar,
+  ref,
+}: {
+  eventos: EventoOpcao[];
+  eventoId?: string;
+  eventoTitulo?: string;
+  embutido?: boolean;
+  aoEnviar?: (m: Midia) => void;
+  aoAtualizar?: (id: string, campos: Partial<Midia>) => void;
+  ref?: Ref<ControleUploader>;
+}) {
   const router = useRouter();
+  const recarregar = () => {
+    if (!aoEnviar) router.refresh();
+  };
   const [itens, setItens] = useState<Item[]>([]);
   const [rejeitados, setRejeitados] = useState<string[]>([]);
   const [arrastando, setArrastando] = useState(false);
@@ -105,7 +136,8 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
       });
       if (!r.ok) throw new Error(r.mensagem);
       atualizar(chave, { estado: "pronto", midia: r.midia, fichaAberta: true });
-      router.refresh();
+      aoEnviar?.(r.midia);
+      recarregar();
     } catch (e) {
       atualizar(chave, { estado: "erro", erro: (e as Error).message || "Falha no envio." });
     }
@@ -174,6 +206,8 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
     setItens((l) => [...novos, ...l]);
   }
 
+  useImperativeHandle(ref, () => ({ abrir: () => entrada.current?.click(), adicionar }));
+
   function pausar(chave: string) {
     uploads.current.get(chave)?.abort();
     atualizar(chave, { estado: "pausado" });
@@ -210,19 +244,37 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
     }
     setLink("");
     setItens((l) => [{ chave: r.midia.id, nome: r.midia.titulo, tamanho: 0, estado: "pronto", progresso: 100, midia: r.midia, fichaAberta: true }, ...l]);
-    router.refresh();
+    aoEnviar?.(r.midia);
+    recarregar();
   }
 
   const emAndamento = itens.filter((i) => ["preparando", "enviando", "registrando"].includes(i.estado)).length;
 
+  const campoArquivos = (
+    <input
+      ref={entrada}
+      id="arquivos"
+      type="file"
+      multiple
+      className="sr-only"
+      accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.m4v,.mov,.webm,.pdf,.docx,.xlsx,.odt,.mp3,.m4a,.wav"
+      onChange={(e) => {
+        if (e.target.files) adicionar(e.target.files);
+        e.target.value = "";
+      }}
+    />
+  );
+
   return (
-    <div className="space-y-5">
-      {eventoId && (
+    <div className={embutido ? "space-y-4" : "space-y-5"}>
+      {embutido && campoArquivos}
+      {eventoId && !embutido && (
         <p className="rounded border-l-4 border-verde-oxidado bg-papel-claro p-3">
           Os arquivos enviados aqui serão vinculados ao evento <strong>{eventoTitulo}</strong>.{" "}
           <a href={`/admin/eventos/${eventoId}`} className="text-lacre underline">Voltar ao evento</a>
         </p>
       )}
+      {!embutido && (
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -241,18 +293,8 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
         <Upload aria-hidden="true" size={44} className="mx-auto text-sepia-cafe" />
         <p className="mt-3 font-titulo text-2xl">Arraste fotos, vídeos e documentos aqui</p>
         <p className="mt-1 text-tinta-desbotada">ou</p>
-        <input
-          ref={entrada}
-          id="arquivos"
-          type="file"
-          multiple
-          className="sr-only"
-          accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.mp4,.m4v,.mov,.webm,.pdf,.docx,.xlsx,.odt,.mp3,.m4a,.wav"
-          onChange={(e) => {
-            if (e.target.files) adicionar(e.target.files);
-            e.target.value = "";
-          }}
-        />
+        {campoArquivos}
+
         <button type="button" className="botao botao-lacre mt-2" onClick={() => entrada.current?.click()}>
           Clique para escolher arquivos
         </button>
@@ -261,16 +303,17 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
           Áudios MP3, M4A ou WAV até 50 MB. Pode enviar vários de uma vez. Vídeos maiores: publique no YouTube e cole o link abaixo.
         </p>
       </div>
+      )}
 
-      <form onSubmit={adicionarLink} className="rounded border border-sepia-cafe/30 bg-papel-claro p-4">
-        <label htmlFor="link-video" className="rotulo flex items-center gap-2">
-          <Link2 aria-hidden="true" size={18} /> Ou cole o link de um vídeo do YouTube ou Vimeo
+      <form onSubmit={adicionarLink} className={embutido ? "" : "rounded border border-sepia-cafe/30 bg-papel-claro p-4"}>
+        <label htmlFor={embutido ? "link-video-evento" : "link-video"} className="rotulo flex items-center gap-2">
+          <Link2 aria-hidden="true" size={18} /> {embutido ? "Vídeo do YouTube ou Vimeo: cole o link" : "Ou cole o link de um vídeo do YouTube ou Vimeo"}
         </label>
         <div className="flex flex-wrap gap-2">
-          <input id="link-video" type="url" className="campo min-w-60 flex-1" placeholder="https://www.youtube.com/watch?v=…" value={link} onChange={(e) => setLink(e.target.value)} required />
+          <input id={embutido ? "link-video-evento" : "link-video"} type="url" className="campo min-w-60 flex-1" placeholder="https://www.youtube.com/watch?v=…" value={link} onChange={(e) => setLink(e.target.value)} required />
           <button className="botao botao-contorno" disabled={enviandoLink}>{enviandoLink ? "Buscando…" : "Adicionar vídeo"}</button>
         </div>
-        <p className="ajuda mt-1">O título e a miniatura são buscados automaticamente.</p>
+        {!embutido && <p className="ajuda mt-1">O título e a miniatura são buscados automaticamente.</p>}
         {erroLink && <p role="alert" className="mt-2 text-lacre">{erroLink}</p>}
       </form>
 
@@ -286,8 +329,8 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
 
       {itens.length > 0 && (
         <section aria-labelledby="titulo-fila">
-          <h2 id="titulo-fila" className="font-titulo text-2xl">
-            Envios desta sessão {emAndamento > 0 && <span className="text-lg text-tinta-desbotada">({emAndamento} em andamento — não feche a página)</span>}
+          <h2 id="titulo-fila" className={embutido ? "rotulo !mb-0" : "font-titulo text-2xl"}>
+            {embutido ? "Enviados agora" : "Envios desta sessão"} {emAndamento > 0 && <span className="text-lg text-tinta-desbotada">({emAndamento} em andamento — não feche a página)</span>}
           </h2>
           <ul className="mt-3 space-y-3">
             {itens.map((i) => (
@@ -306,7 +349,7 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
                           enviando: `Enviando… ${i.progresso}%`,
                           pausado: `Pausado em ${i.progresso}%`,
                           registrando: "Finalizando…",
-                          pronto: "Enviado. Preencha a ficha abaixo.",
+                          pronto: embutido ? "Já está na lista do evento. Preencha a ficha abaixo." : "Enviado. Preencha a ficha abaixo.",
                           erro: "Erro",
                         }[i.estado]
                       }
@@ -344,7 +387,11 @@ export function Uploader({ eventos, eventoId, eventoTitulo }: { eventos: EventoO
                       midia={i.midia}
                       eventos={eventos}
                       vinculados={eventoId ? [eventoId] : []}
-                      aoSalvar={() => atualizar(i.chave, { fichaAberta: false })}
+                      compacta={embutido}
+                      aoSalvar={(campos) => {
+                        atualizar(i.chave, { fichaAberta: false, midia: { ...i.midia!, ...campos } });
+                        aoAtualizar?.(i.midia!.id, campos);
+                      }}
                     />
                   </div>
                 )}

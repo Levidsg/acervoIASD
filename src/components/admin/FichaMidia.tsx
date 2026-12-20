@@ -25,7 +25,7 @@ export function FichaMidia({
   midia: Midia;
   eventos: EventoOpcao[];
   vinculados: string[];
-  aoSalvar?: () => void;
+  aoSalvar?: (campos: Partial<Midia>) => void;
   compacta?: boolean;
 }) {
   const id = (s: string) => `${s}-${midia.id}`;
@@ -75,7 +75,16 @@ export function FichaMidia({
         eventos: evs,
       });
       setMsg({ ok: r.ok, texto: r.mensagem ?? "" });
-      if (r.ok) aoSalvar?.();
+      if (r.ok)
+        aoSalvar?.({
+          titulo,
+          descricao: descricao || null,
+          data_original: data || null,
+          creditos: creditos || null,
+          tipo_documento: tipoDoc || null,
+          texto_alternativo: alt || null,
+          ...(legenda !== undefined ? { legenda_caminho: legenda } : {}),
+        });
     });
   }
 
@@ -128,6 +137,7 @@ export function FichaMidia({
         )}
       </div>
 
+      {eventos.length > 0 && (
       <fieldset>
         <legend className="rotulo">Eventos em que aparece</legend>
         {eventos.length > 8 && (
@@ -155,6 +165,7 @@ export function FichaMidia({
           {visiveis.length === 0 && <li className="p-2 text-tinta-desbotada">Nenhum evento.</li>}
         </ul>
       </fieldset>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <button className="botao botao-lacre" disabled={pendente}>
