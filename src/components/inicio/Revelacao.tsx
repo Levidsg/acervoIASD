@@ -41,7 +41,7 @@ const MONOGRAMA = "IASD";
  * monograma avança a partir do centro da palavra enquanto o papel em volta esmaece e
  * mostra a página; o título entra por último, como a etiqueta da obra.
  *
- * Toca uma vez por visita, só na primeira página aberta (o script no <head> marca
+ * Toca uma vez por visita (de novo depois de 30 min longe), só na primeira página aberta (o script no <head> marca
  * `html.revelar` antes da pintura). Qualquer toque, tecla ou rolagem acelera até o fim.
  * Sem a marca (visitas seguintes, "reduzir movimento", modo leitura), nada disso existe.
  */
@@ -51,6 +51,10 @@ export function Revelacao({ className, children, ...resto }: Props) {
   useGSAP(
     () => {
       const html = document.documentElement;
+      // a visita continua enquanto a pessoa volta à página inicial antes de 30 min
+      try {
+        localStorage.setItem("revelado", String(Date.now()));
+      } catch {}
       if (!html.classList.contains("revelar")) return;
       if (!CustomEase.get("avanco")) {
         CustomEase.create("avanco", CURVAS.avanco);
@@ -135,13 +139,10 @@ export function Revelacao({ className, children, ...resto }: Props) {
         tl.play();
       };
 
-      try {
-        sessionStorage.setItem("revelado", "1");
-      } catch {}
-
-      // pressa: qualquer gesto leva ao fim depressa
+      // pressa: um gesto de verdade (rolar, clicar, tocar e soltar, tecla) leva ao fim depressa.
+      // Só encostar o dedo não conta: quem segura o celular encosta na tela sem querer.
       const apressar = () => tl.timeScale(6);
-      const eventos = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+      const eventos = ["click", "keydown", "wheel", "touchmove"] as const;
       eventos.forEach((e) => window.addEventListener(e, apressar, { passive: true }));
       function parar() {
         eventos.forEach((e) => window.removeEventListener(e, apressar));

@@ -35,9 +35,11 @@ export const viewport: Viewport = { themeColor: "#1a1612" };
 const scriptModoLeitura = `try{if(localStorage.getItem('modo-leitura')==='1')document.documentElement.setAttribute('data-modo-leitura','')}catch(e){}`;
 
 // Marca a revelação de entrada antes da pintura: só na página inicial, uma vez por
-// visita, sem modo leitura e sem "reduzir movimento". Se o JavaScript do site não
-// chegar, a marca sai sozinha e a página aparece como está.
-const scriptRevelacao = `try{var d=document.documentElement;if(location.pathname==='/'&&!d.hasAttribute('data-modo-leitura')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('revelado')){d.classList.add('revelar');setTimeout(function(){d.classList.remove('revelar')},4000)}}catch(e){}`;
+// visita (de novo quando a pessoa volta depois de 30 min; no celular a aba dura dias,
+// então sessionStorage não serve), sem modo leitura e sem "reduzir movimento". Se o
+// JavaScript do site não chegar (8 s dá conta de um celular lento no 4G), a marca sai
+// sozinha e a página aparece como está.
+const scriptRevelacao = `try{var d=document.documentElement,v=+localStorage.getItem('revelado')||0;if(location.pathname==='/'&&!d.hasAttribute('data-modo-leitura')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&Date.now()-v>18e5){d.classList.add('revelar');setTimeout(function(){d.classList.remove('revelar')},8000)}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

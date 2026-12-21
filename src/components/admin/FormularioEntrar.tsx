@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { LogIn, Mail } from "lucide-react";
 import { clienteNavegador } from "@/lib/supabase/navegador";
+import { entrarComSenha } from "@/app/admin/acoes/entrar";
 
 const ERROS: Record<string, string> = {
   "sem-acesso": "Sua conta não tem acesso ao painel (ou foi desativada). Fale com um administrador.",
@@ -10,7 +11,6 @@ const ERROS: Record<string, string> = {
 };
 
 export function FormularioEntrar() {
-  const router = useRouter();
   const params = useSearchParams();
   const voltar = params.get("voltar")?.startsWith("/admin") ? params.get("voltar")! : "/admin";
   const [modo, setModo] = useState<"senha" | "link">("senha");
@@ -25,17 +25,18 @@ export function FormularioEntrar() {
     setErro("");
     setAviso("");
     setEnviando(true);
-    const supabase = clienteNavegador();
     if (modo === "senha") {
-      const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
-      if (error) {
-        setErro("E-mail ou senha incorretos.");
+      // em caso de sucesso a ação redireciona e esta página dá lugar ao painel
+      const r = await entrarComSenha(email, senha, voltar).catch((e) => {
+        if (e && typeof e === "object" && "digest" in e) throw e;
+        return { erro: "Não foi possível entrar agora. Confira sua conexão e tente de novo." };
+      });
+      if (r?.erro) {
+        setErro(r.erro);
         setEnviando(false);
-        return;
       }
-      router.replace(voltar);
-      router.refresh();
     } else {
+      const supabase = clienteNavegador();
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
