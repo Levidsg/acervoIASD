@@ -8,7 +8,7 @@ export function PlayerAudio({ audio }: { audio: Midia }) {
   return (
     <figure id={`midia-${audio.id}`} className="ficha scroll-mt-28 p-4 sm:p-5">
       <figcaption className="mb-3 flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--linha)] text-lacre" aria-hidden="true">
+        <span className="grid h-10 w-10 shrink-0 place-items-center border border-[var(--linha)] text-lacre" aria-hidden="true">
           <AudioLines size={22} />
         </span>
         <span>

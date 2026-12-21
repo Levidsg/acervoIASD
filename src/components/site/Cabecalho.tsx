@@ -13,9 +13,9 @@ const LINKS = [
 ];
 
 /** Páginas que começam com uma imagem em tela cheia: o cabeçalho fica por cima dela, sem espaçador. */
-const sobreImagem = (caminho: string) => caminho === "/" || caminho.startsWith("/ano/");
+const sobreImagem = (caminho: string) => caminho === "/" || caminho.startsWith("/ano/") || caminho.startsWith("/evento/");
 
-/** Barra fixa e sempre legível: nome à esquerda, seções ao centro-direita, enviar memória e modo leitura no canto. */
+/** Faixa preta fixa, como a tarja de cima da tela de cinema: nome à esquerda, seções, enviar memória e modo leitura. */
 export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
@@ -25,10 +25,10 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
 
   return (
     <>
-      <header className="cabecalho fixed inset-x-0 top-0 z-40 border-b border-[var(--linha)] bg-[rgba(26,22,18,0.82)] backdrop-blur-md backdrop-saturate-150">
+      <header className="cabecalho fixed inset-x-0 top-0 z-40 border-b border-[var(--linha)] bg-[#0e0c0a]">
         <div className="flex h-[72px] items-center gap-8 px-6 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
           <Link href="/" className="mr-auto flex items-baseline gap-2.5 leading-none whitespace-nowrap text-tinta-ferro">
-            <span className="font-titulo text-[1.45rem] font-medium tracking-[-0.01em]">{nomeCurto}</span>
+            <span className="font-titulo text-[1.5rem] font-semibold tracking-[-0.01em]">{nomeCurto}</span>
             <span className="hidden font-ui text-[0.8rem] text-tinta-desbotada lg:inline">Acervo histórico</span>
           </Link>
           <nav aria-label="Principal" className="hidden md:block">
@@ -38,14 +38,14 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
                   <Link
                     href={l.href}
                     aria-current={ativo(l.href) ? "page" : undefined}
-                    className={`relative inline-flex min-h-[44px] items-center px-3 font-ui text-[0.95rem] font-medium transition-colors duration-200 ${
+                    className={`group relative inline-flex min-h-[44px] items-center px-3 font-ui text-[0.95rem] font-medium transition-colors duration-200 ${
                       ativo(l.href) ? "text-tinta-ferro" : "text-tinta-ferro/65 hover:text-tinta-ferro"
                     }`}
                   >
                     {l.rotulo}
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-[14px] h-[2px] bg-lacre transition-transform duration-300 origin-left ${ativo(l.href) ? "scale-x-100" : "scale-x-0"}`}
+                      className={`absolute inset-x-3 -bottom-[14px] h-[2px] bg-lacre transition-transform duration-300 origin-left ${ativo(l.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
                     />
                   </Link>
                 </li>
@@ -78,7 +78,7 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
                     href={l.href}
                     onClick={() => setAberto(false)}
                     aria-current={ativo(l.href) ? "page" : undefined}
-                    className={`block py-4 font-titulo text-[2rem] leading-tight font-light ${ativo(l.href) ? "text-lacre" : "text-tinta-ferro"}`}
+                    className={`flex items-baseline justify-between py-4 font-titulo text-[2.2rem] leading-tight ${ativo(l.href) ? "text-tinta-destaque italic" : "text-tinta-ferro"}`}
                   >
                     {l.rotulo}
                   </Link>

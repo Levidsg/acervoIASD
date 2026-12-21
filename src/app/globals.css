@@ -123,31 +123,146 @@ html.lenis body {
 
 @layer components {
 /* ------------------------------------------------------------------
-   Tema escuro do site público
+   Site público: "Cartelas de cinema"
+   Sala escura, fotos da época como cenas e cartelas de cinema mudo na
+   cor da película de cada década. A luz do projetor (creme) é o único
+   destaque sobre o escuro; a cor fica nas cartelas.
 ------------------------------------------------------------------- */
 .tema-noite {
   color-scheme: dark;
-  --fundo: #1a1612;
-  --superficie: #231e19;
-  --linha: rgba(236, 230, 218, 0.12);
-  --color-papiro: #1a1612;
-  --color-papel-velho: #f4efe6;
-  --papel-velho: #f4efe6;
-  --color-tinta-ferro: #ece6da;
-  --tinta-ferro: #ece6da;
-  --color-tinta-desbotada: #a59c8c;
-  --tinta-desbotada: #a59c8c;
-  --color-sepia-cafe: #8c8273;
-  --sepia-cafe: #8c8273;
-  --color-lacre: #c9a66b;
-  --lacre: #c9a66b;
-  --color-lacre-escuro: #b08d52;
-  --color-brasa: #d8b67a;
-  --sobre-acento: #1a1612;
-  --anel: #e2c48f;
-  --tinta-destaque: #f4efe6;
-  --tinta-dourada: #c9a66b;
+  --font-titulo: var(--fonte-cinema), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-mao: var(--fonte-cinema), "Bodoni Moda", Georgia, serif;
+  --font-texto: var(--fonte-ui), "Hanken Grotesk", system-ui, sans-serif;
+  --fundo: #0e0c0a;
+  --superficie: #1a1714;
+  --linha: rgba(246, 238, 220, 0.14);
+  --color-papiro: #0e0c0a;
+  --color-carvao: #0e0c0a;
+  --color-fuligem: #1a1714;
+  --color-papel-velho: #f6eedc;
+  --papel-velho: #f6eedc;
+  --color-tinta-ferro: #f6eedc;
+  --tinta-ferro: #f6eedc;
+  --color-tinta-desbotada: #b3aa98;
+  --tinta-desbotada: #b3aa98;
+  --color-sepia-cafe: #8f8676;
+  --sepia-cafe: #8f8676;
+  --color-lacre: #f6eedc;
+  --lacre: #f6eedc;
+  --color-lacre-escuro: #ffffff;
+  --color-brasa: #f6eedc;
+  --sobre-acento: #0e0c0a;
+  --anel: #f6eedc;
+  --tinta-destaque: #fbf6ea;
+  --tinta-dourada: #d9cfbb;
+  /* película da década (cada cartela define a sua com tintaDaDecada) */
+  --pelicula: #7c4b14;
+  --luz: #f6eedc;
+  --luz-suave: color-mix(in srgb, var(--luz) 84%, var(--pelicula));
   color: var(--tinta-ferro);
+  font-family: var(--font-texto);
+}
+.tema-noite p {
+  text-wrap: pretty;
+}
+.tema-noite ::selection {
+  background: rgba(246, 238, 220, 0.85);
+  color: #0e0c0a;
+}
+
+/* Cartela: o intertítulo do cinema mudo, na cor chapada da década. */
+.cartela {
+  position: relative;
+  background-color: var(--pelicula);
+  color: var(--luz);
+  transition: background-color 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cartela-filete {
+  position: relative;
+  border: 1.5px solid color-mix(in srgb, var(--luz) 85%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--luz) 45%, transparent);
+  outline-offset: 7px;
+}
+.cartela .secundario {
+  color: var(--luz-suave);
+}
+.cartela a:focus-visible,
+.cartela button:focus-visible {
+  outline-color: var(--luz);
+}
+
+/* Ano grande das cartelas: algarismos de mesma largura, corte seco entre um e outro */
+.algarismos {
+  font-family: var(--font-titulo);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum", "tnum";
+}
+
+/* Barra do rolo: quanto do filme já passou, com um quadro por ano */
+.rolo {
+  --passado: 0;
+  position: relative;
+  height: 2px;
+  background: rgba(246, 238, 220, 0.18);
+}
+.rolo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--luz);
+  transform-origin: left center;
+  transform: scaleX(var(--passado));
+}
+
+/* Íris de abertura: a primeira cena se abre num círculo, como no começo de um filme */
+@keyframes iris-abrir {
+  from {
+    clip-path: circle(0% at 50% 55%);
+  }
+  to {
+    clip-path: circle(150% at 50% 55%);
+  }
+}
+@keyframes titulo-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iris {
+    animation: iris-abrir 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .titulo-entra {
+    animation: titulo-entrar 800ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both;
+  }
+}
+
+/* Foto que responde ao ponteiro: um leve avanço da câmera dentro da moldura */
+.cena-link .cena-foto {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1), filter 400ms ease;
+}
+.cena-link:hover .cena-foto,
+.cena-link:focus-visible .cena-foto {
+  transform: scale(1.03);
+}
+
+/* Link de texto com sublinhado que se desenha */
+.link-luz {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  padding-bottom: 2px;
+}
+.link-luz:hover,
+.link-luz:focus-visible {
+  background-size: 100% 1px;
 }
 .fundo-noite {
   background-color: var(--fundo);
@@ -169,6 +284,13 @@ html.lenis body {
 /* Ao passar o mouse (ou focar), a foto mostra a cor que tem hoje */
 .grupo-foto:hover .foto-epoca,
 .grupo-foto:focus-within .foto-epoca {
+  filter: none;
+}
+/* Cena da linha do tempo: a foto inteira, pouco escurecida, com o tom da época */
+.foto-cena {
+  filter: sepia(var(--sepia, 0.2)) saturate(calc(1 - var(--sepia, 0.2) * 0.45)) brightness(0.86);
+}
+html[data-modo-leitura] .foto-cena {
   filter: none;
 }
 /* Imagem de fundo em tela cheia: escurecida e com o tom da época */
@@ -196,33 +318,6 @@ html.lenis body {
   background-color: var(--superficie);
   border: 1px solid var(--linha);
   border-radius: 6px;
-}
-
-/* Datador: o ano gira algarismo por algarismo, como um carimbo de data. */
-.datador {
-  display: inline-flex;
-  font-family: var(--font-titulo);
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1;
-  color: var(--tinta-destaque, var(--tinta-ferro));
-}
-.datador-janela {
-  display: block;
-  width: 0.6em;
-  height: 1.12em;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
-}
-.datador-fita {
-  display: block;
-  will-change: transform;
-}
-.datador-fita > span {
-  display: block;
-  height: 1.12em;
-  padding-top: 0.04em;
-  text-align: center;
 }
 
 /* Restos da primeira versão: sem efeito */
@@ -291,6 +386,19 @@ html.lenis body {
 .botao-lacre {
   background: var(--lacre);
   color: var(--sobre-acento);
+}
+.tema-noite .botao {
+  border-radius: 0;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 120ms ease;
+}
+.tema-noite .botao:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.tema-noite .botao-lacre:hover:not(:disabled) {
+  background: #ffffff;
+}
+.tema-noite .campo {
+  border-radius: 0;
 }
 .botao-lacre:hover:not(:disabled) {
   background: var(--color-lacre-escuro);
@@ -431,12 +539,24 @@ html[data-modo-leitura] .so-tema {
 html[data-modo-leitura] .abertura {
   min-height: 0 !important;
 }
-html[data-modo-leitura] .datador-janela {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 html[data-modo-leitura] .foto-epoca {
   filter: none;
+}
+/* No modo leitura a cartela perde a cor da película e vira texto escuro sobre o claro */
+html[data-modo-leitura] .cartela {
+  --luz: #1f1b17;
+  --luz-suave: #4d463d;
+  background-color: transparent !important;
+}
+html[data-modo-leitura] .tema-noite {
+  --color-carvao: #f7f4ee;
+  --color-fuligem: #ece6da;
+}
+html[data-modo-leitura] .rolo::after {
+  background: #1f1b17;
+}
+html[data-modo-leitura] .rolo {
+  background: rgba(31, 27, 23, 0.16);
 }
 }
 
@@ -461,5 +581,13 @@ html[data-modo-leitura] .foto-epoca {
 @layer base {
   code {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Site público: cantos retos também nas fichas e na moldura do vídeo */
+@layer components {
+  .tema-noite .ficha,
+  .tema-noite .moldura-projetor {
+    border-radius: 0;
   }
 }

@@ -77,7 +77,7 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
 
   if (estado === "ok") {
     return (
-      <div role="status" className="rounded-[4px] border border-[var(--linha)] bg-[var(--superficie)] p-6">
+      <div role="status" className="border border-[var(--linha)] bg-[var(--superficie)] p-6">
         <p className="flex items-center gap-2 font-titulo text-2xl text-tinta-ferro">
           <Check aria-hidden="true" /> Recebemos, muito obrigado!
         </p>
@@ -89,7 +89,7 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
   return (
     <form onSubmit={enviar} className="space-y-5" noValidate={false}>
       {!habilitado && (
-        <p className="rounded-[4px] border border-lacre/50 bg-[var(--superficie)] p-3 text-[0.98rem]">
+        <p className="border border-lacre/50 bg-[var(--superficie)] p-3 text-[0.98rem]">
           Modo demonstração: o envio fica ativo depois que o Supabase for configurado.
         </p>
       )}
@@ -138,7 +138,7 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
         {arquivos.length > 0 && (
           <ul className="mt-3 space-y-2">
             {arquivos.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-2 rounded bg-[var(--superficie)] px-3 py-1">
+              <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-2 bg-[var(--superficie)] px-3 py-1">
                 <span className="truncate">
                   {f.name} <span className="text-tinta-desbotada">({formatarTamanho(f.size)})</span>
                 </span>
@@ -151,7 +151,7 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
         )}
       </div>
       {erro && (
-        <p role="alert" className="rounded border-l-4 border-lacre bg-[var(--superficie)] p-3 text-lacre">
+        <p role="alert" className="border border-lacre bg-[var(--superficie)] p-3 text-lacre">
           {erro}
         </p>
       )}

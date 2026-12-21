@@ -58,6 +58,30 @@ export function montarData(precisao: PrecisaoData, ano: number, mes?: number, di
 }
 
 /**
+ * Película da década: a cor chapada das cartelas, como os filmes mudos tingidos
+ * por cena. Todas aguentam texto creme (#F6EEDC) com contraste AA.
+ */
+const PELICULAS: Record<number, { cor: string; nome: string }> = {
+  1940: { cor: "#6e4a1c", nome: "sépia" },
+  1950: { cor: "#7c4b14", nome: "âmbar" },
+  1960: { cor: "#2f5e45", nome: "verde" },
+  1970: { cor: "#8c3a4e", nome: "rosa" },
+  1980: { cor: "#26478a", nome: "azul" },
+  1990: { cor: "#9a3324", nome: "vermelho" },
+  2000: { cor: "#136456", nome: "petróleo" },
+  2010: { cor: "#55601f", nome: "oliva" },
+  2020: { cor: "#2b3f6e", nome: "anil" },
+};
+
+export function peliculaDaDecada(ano: number | undefined) {
+  if (!ano) return PELICULAS[1950].cor;
+  const d = Math.floor(ano / 10) * 10;
+  const chaves = Object.keys(PELICULAS).map(Number);
+  const perto = chaves.reduce((a, b) => (Math.abs(b - d) < Math.abs(a - d) ? b : a));
+  return PELICULAS[perto].cor;
+}
+
+/**
  * Tom da época: quanto de sépia uma foto daquele ano recebe.
  * Anos 50 ficam bem envelhecidos (0,7); de 2020 em diante, nenhum.
  */

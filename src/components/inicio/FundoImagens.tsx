@@ -12,13 +12,17 @@ interface Props {
   prioridade?: boolean;
   /** Mostra o ano e a legenda da imagem atual, com o botão de pausar. */
   legenda?: boolean;
+  /** Primeira cena do filme: abre em íris. */
+  abertura?: boolean;
+  /** Só o botão de pausar, sem ano nem legenda (quando a cartela ao lado já diz o ano). */
+  soPausa?: boolean;
 }
 
 /**
  * Imagens em tela cheia que se fundem uma na outra devagar, cada uma com o tom da sua época.
  * Só ficam montadas a imagem atual e as vizinhas, para não baixar tudo de uma vez.
  */
-export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, legenda = false }: Props) {
+export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, legenda = false, abertura = false, soPausa = false }: Props) {
   const [ativo, setAtivo] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [quieto, setQuieto] = useState(false);
@@ -44,7 +48,7 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
 
   return (
     <>
-      <div className="so-tema absolute inset-0 -z-20 overflow-hidden bg-carvao" aria-hidden="true">
+      <div className={`so-tema absolute inset-0 -z-20 overflow-hidden bg-carvao ${abertura ? "iris" : ""}`} aria-hidden="true">
         {imagens.map((im, i) => (
           <div
             key={`${im.src}-${i}`}
@@ -59,11 +63,21 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
           </div>
         ))}
       </div>
+      {soPausa && automatico && !quieto && (
+        <button
+          type="button"
+          onClick={() => setPausado((p) => !p)}
+          className="so-tema absolute bottom-5 left-5 z-20 grid h-11 w-11 place-items-center border border-tinta-ferro/40 bg-carvao/60 text-tinta-ferro transition-colors hover:border-tinta-ferro hover:bg-carvao/80"
+          aria-label={pausado ? "Retomar a troca de imagens" : "Pausar a troca de imagens"}
+        >
+          {pausado ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+        </button>
+      )}
       {legenda && (
         <div className="so-tema absolute right-6 bottom-8 z-20 hidden w-[17rem] sm:right-12 md:block lg:right-[clamp(3rem,7vw,8rem)]">
           <div className="flex items-end justify-between gap-4">
             {atual.ano ? (
-              <p className="font-titulo text-[2.6rem] leading-none font-light text-tinta-ferro [font-variant-numeric:lining-nums_tabular-nums]">
+              <p className="algarismos text-[3rem] leading-none font-medium text-tinta-ferro">
                 {atual.ano}
               </p>
             ) : (
@@ -73,7 +87,7 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
               <button
                 type="button"
                 onClick={() => setPausado((p) => !p)}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-tinta-ferro/30 text-tinta-ferro transition-colors hover:border-tinta-ferro/70"
+                className="grid h-11 w-11 shrink-0 place-items-center border border-tinta-ferro/35 text-tinta-ferro transition-colors hover:border-tinta-ferro hover:bg-tinta-ferro/10"
                 aria-label={pausado ? "Retomar a troca de imagens" : "Pausar a troca de imagens"}
               >
                 {pausado ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
@@ -85,7 +99,7 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
             {automatico && !quieto && (
               <div
                 key={ativo}
-                className="h-px origin-left bg-[var(--tinta-dourada)]"
+                className="h-px origin-left bg-tinta-ferro"
                 style={{ animation: `correr-tempo ${intervalo}ms linear both`, animationPlayState: pausado ? "paused" : "running" }}
               />
             )}
