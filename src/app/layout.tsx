@@ -34,11 +34,17 @@ export const viewport: Viewport = { themeColor: "#1a1612" };
 // Aplica o modo leitura antes da pintura, sem piscar
 const scriptModoLeitura = `try{if(localStorage.getItem('modo-leitura')==='1')document.documentElement.setAttribute('data-modo-leitura','')}catch(e){}`;
 
+// Marca a revelação de entrada antes da pintura: só na página inicial, uma vez por
+// visita, sem modo leitura e sem "reduzir movimento". Se o JavaScript do site não
+// chegar, a marca sai sozinha e a página aparece como está.
+const scriptRevelacao = `try{var d=document.documentElement;if(location.pathname==='/'&&!d.hasAttribute('data-modo-leitura')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('revelado')){d.classList.add('revelar');setTimeout(function(){d.classList.remove('revelar')},4000)}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${serifa.variable} ${grotesca.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptModoLeitura }} />
+        <script dangerouslySetInnerHTML={{ __html: scriptRevelacao }} />
       </head>
       <body>
         {children}

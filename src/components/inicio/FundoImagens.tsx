@@ -12,7 +12,7 @@ interface Props {
   prioridade?: boolean;
   /** Mostra o ano e a legenda da imagem atual, com o botão de pausar. */
   legenda?: boolean;
-  /** Primeira cena do filme: abre em íris. */
+  /** Primeira cena da página inicial: é o alvo da revelação de entrada. */
   abertura?: boolean;
   /** Só o botão de pausar, sem ano nem legenda (quando a cartela ao lado já diz o ano). */
   soPausa?: boolean;
@@ -48,7 +48,7 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
 
   return (
     <>
-      <div className={`so-tema absolute inset-0 -z-20 overflow-hidden bg-carvao ${abertura ? "iris" : ""}`} aria-hidden="true">
+      <div className="so-tema absolute inset-0 -z-20 overflow-hidden bg-carvao" data-revela={abertura ? "foto" : undefined} aria-hidden="true">
         {imagens.map((im, i) => (
           <div
             key={`${im.src}-${i}`}
@@ -74,7 +74,7 @@ export function FundoImagens({ imagens, intervalo = 6500, prioridade = false, le
         </button>
       )}
       {legenda && (
-        <div className="so-tema absolute right-6 bottom-8 z-20 hidden w-[17rem] sm:right-12 md:block lg:right-[clamp(3rem,7vw,8rem)]">
+        <div data-revela={abertura ? "depois" : undefined} className="so-tema absolute right-6 bottom-8 z-20 hidden w-[17rem] sm:right-12 md:block lg:right-[clamp(3rem,7vw,8rem)]">
           <div className="flex items-end justify-between gap-4">
             {atual.ano ? (
               <p className="algarismos text-[3rem] leading-none font-medium text-tinta-ferro">

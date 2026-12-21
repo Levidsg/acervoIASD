@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { FundoImagens } from "./FundoImagens";
+import { Revelacao } from "./Revelacao";
 import type { ImagemFundo } from "@/lib/tipos";
 
 interface Props {
@@ -12,13 +13,14 @@ interface Props {
 }
 
 /**
- * Abertura do filme: a primeira cena se abre em íris e as fotos de vários anos se
- * dissolvem uma na outra, cada uma com o tom da sua época. O título entra depois
- * da íris, embaixo à esquerda; à direita, o ano da cena que está na tela.
+ * Abertura do acervo: na primeira visita, o monograma IASD recortado numa folha de papel
+ * antigo revela a primeira foto e cresce até mostrar a página (ver Revelacao). Depois, as fotos de vários
+ * anos se dissolvem uma na outra, cada uma com o tom da sua época. O título fica embaixo
+ * à esquerda; à direita, o ano da cena que está na tela.
  */
 export function Hero({ nome, primeiroAno, frase, imagens }: Props) {
   return (
-    <section aria-labelledby="titulo-site" className="abertura relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
+    <Revelacao aria-labelledby="titulo-site" className="abertura relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
       <FundoImagens imagens={imagens} intervalo={7000} prioridade legenda abertura />
       {/* leitura do texto embaixo à esquerda e passagem para a sala escura */}
       <div
@@ -34,15 +36,16 @@ export function Hero({ nome, primeiroAno, frase, imagens }: Props) {
         <div className="titulo-entra max-w-[52rem]">
           <h1
             id="titulo-site"
+            data-revela="titulo"
             className="font-titulo text-[clamp(2.5rem,5.2vw,4.9rem)] leading-[0.98] font-medium tracking-[-0.025em] text-balance text-[var(--tinta-destaque)]"
           >
             {nome}
           </h1>
-          <p className="mt-6 max-w-[34rem] text-[clamp(1.08rem,1.3vw,1.25rem)] leading-relaxed text-tinta-ferro/90">
+          <p data-revela="depois" className="mt-6 max-w-[34rem] text-[clamp(1.08rem,1.3vw,1.25rem)] leading-relaxed text-tinta-ferro/90">
             <span className="font-titulo text-[1.15em] italic">{frase}.</span> Fotos, vídeos e documentos de {primeiroAno} até
             hoje, ano a ano.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div data-revela="depois" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a href="#linha" className="botao botao-lacre group">
               Começar em {primeiroAno}
               <ArrowDown aria-hidden="true" size={18} className="transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -53,6 +56,6 @@ export function Hero({ nome, primeiroAno, frase, imagens }: Props) {
           </div>
         </div>
       </div>
-    </section>
+    </Revelacao>
   );
 }

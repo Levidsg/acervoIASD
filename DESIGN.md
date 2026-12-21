@@ -154,7 +154,7 @@ O site é o filme da igreja, projetado numa sala escura. As fotos reais de cada 
 
 A cor existe só nas cartelas. Todo o resto é sala escura (quase preto) e luz de projetor (creme). Não há dourado, não há sombra difusa e não há risco falso de película. A recusa central é o "museu escuro com serifa e dourado" que qualquer acervo usa. Aqui, quem dá o caráter é a película tingida e o filete duplo da cartela.
 
-O movimento existe porque é cinema: íris na abertura, dissolução entre cenas, câmera avançando devagar sobre a foto, corte seco nas cartelas, troca de tinta na virada da década. Quem pede menos movimento, ou liga o modo leitura, vê o mesmo filme desenrolado numa lista estática.
+O movimento existe porque é cinema e acervo: na primeira visita, o monograma IASD aparece recortado numa folha de papel envelhecido, a foto de abertura é revelada dentro das letras (sombras primeiro, depois meios-tons, em sépia) e o monograma avança a partir do centro da palavra enquanto o papel em volta esmaece e mostra a página; dissolução entre cenas, câmera avançando devagar sobre a foto, corte seco nas cartelas, troca de tinta na virada da década. Quem pede menos movimento, ou liga o modo leitura, vê o mesmo filme desenrolado numa lista estática.
 
 **Key Characteristics:**
 - Sala escura (#0e0c0a) com luz creme (#f6eedc) como único destaque fora das cartelas.
@@ -175,7 +175,7 @@ Os valores exatos estão em `.impeccable/design.json` (`extensions.motion`).
 - **Troca de tinta:** quando a década muda, a película do painel troca no mesmo corte.
 - **Rolo:** a luz do rolo avança até a posição real do próximo ano em 0,6 do passo.
 - **Câmera ao passar o mouse:** a foto avança para 1.03 em 700ms, cubic-bezier(0.16, 1, 0.3, 1).
-- **Reduzir movimento e modo leitura:** sem palco preso. A linha vira a sequência estática de cena e cartela (`LinhaSimples`), a íris e o título não animam, as fotos não trocam sozinhas e todas as transições caem para 0.001ms.
+- **Reduzir movimento e modo leitura:** sem palco preso. A linha vira a sequência estática de cena e cartela (`LinhaSimples`), a revelação de entrada não acontece e o título não anima, as fotos não trocam sozinhas e todas as transições caem para 0.001ms.
 
 ## Colors
 

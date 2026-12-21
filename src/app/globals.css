@@ -214,15 +214,7 @@ html.lenis body {
   transform: scaleX(var(--passado));
 }
 
-/* Íris de abertura: a primeira cena se abre num círculo, como no começo de um filme */
-@keyframes iris-abrir {
-  from {
-    clip-path: circle(0% at 50% 55%);
-  }
-  to {
-    clip-path: circle(150% at 50% 55%);
-  }
-}
+/* Entrada do título nas visitas seguintes (sem a revelação) */
 @keyframes titulo-entrar {
   from {
     opacity: 0;
@@ -234,12 +226,53 @@ html.lenis body {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .iris {
-    animation: iris-abrir 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
   .titulo-entra {
     animation: titulo-entrar 800ms cubic-bezier(0.16, 1, 0.3, 1) 350ms both;
   }
+}
+
+/*
+ * Entrada da primeira visita (ver Revelacao.tsx): uma folha de papel envelhecido com o
+ * monograma IASD recortado; pelas letras se vê a primeira foto sendo revelada.
+ * `html.revelar` só existe entre a primeira pintura e o início da sequência.
+ */
+.cortina-logo {
+  display: none;
+}
+.cortina-logo .monograma {
+  font-family: var(--fonte-cinema), "Bodoni Moda", Didot, Georgia, serif;
+  font-size: min(31vw, 46vh, 24rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.legenda-logo {
+  top: calc(50% + min(31vw, 46vh, 24rem) * 0.48);
+  color: #4a3a26;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+}
+html.revelar .cortina-logo {
+  display: block;
+}
+html.revelar .legenda-logo {
+  opacity: 0;
+}
+html.revelar [data-revela="foto"] {
+  filter: brightness(7) sepia(0.9) contrast(0.82);
+  background-color: #f1e9d6;
+}
+html.revelar [data-revela="titulo"] {
+  clip-path: inset(0% 0% 100% 0%);
+  transform: translateY(0.35em);
+}
+html.revelar [data-revela="depois"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+html.revelar .cabecalho {
+  opacity: 0;
+}
+html.revelar .titulo-entra {
+  animation: none;
 }
 
 /* Foto que responde ao ponteiro: um leve avanço da câmera dentro da moldura */

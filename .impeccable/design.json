@@ -371,14 +371,14 @@
     ],
     "motion": [
       {
-        "name": "iris-abrir",
+        "name": "revelacao",
         "value": "clip-path circle(0% at 50% 55%) -> circle(150% at 50% 55%), 1400ms cubic-bezier(0.65, 0, 0.35, 1)",
-        "purpose": "Abertura do filme: a primeira cena da abertura se abre em íris (.iris)."
+        "purpose": "Entrada da primeira visita (Revelacao.tsx, GSAP): o monograma IASD recortado em papel envelhecido mostra a foto de abertura sendo revelada dentro das letras; o monograma avança a partir do centro da palavra enquanto o papel esmaece e mostra a página; depois o título é descoberto de cima para baixo. Qualquer gesto acelera até o fim."
       },
       {
         "name": "titulo-entrar",
         "value": "opacity 0 -> 1, translateY(14px) -> 0, 800ms cubic-bezier(0.16, 1, 0.3, 1), atraso 350ms",
-        "purpose": "O título da abertura entra depois da íris (.titulo-entra)."
+        "purpose": "O título da abertura entra nas visitas seguintes, quando não há revelação (.titulo-entra)."
       },
       {
         "name": "dissolucao-abertura",
@@ -542,7 +542,7 @@
   ],
   "narrative": {
     "northStar": "Cartelas de cinema",
-    "overview": "O site é o filme da igreja, projetado numa sala escura. As fotos reais de cada ano são as cenas, em tela cheia ou ocupando a metade esquerda da tela, com o tom da época aplicado por filtro. Ao lado delas ficam as cartelas: os intertítulos do cinema mudo, chapados na cor da película da década, com o ano em Bodoni grande e o que aconteceu naquele ano. Rolar a página é girar a manivela. As cenas se dissolvem uma na outra, a cartela troca num corte seco e a película muda de cor quando a década vira.\n\nA cor existe só nas cartelas. Todo o resto é sala escura (quase preto) e luz de projetor (creme). Não há dourado, não há sombra difusa e não há risco falso de película. A recusa central é o \"museu escuro com serifa e dourado\" que qualquer acervo usa. Aqui, quem dá o caráter é a película tingida e o filete duplo da cartela.\n\nO movimento existe porque é cinema: íris na abertura, dissolução entre cenas, câmera avançando devagar sobre a foto, corte seco nas cartelas, troca de tinta na virada da década. Quem pede menos movimento, ou liga o modo leitura, vê o mesmo filme desenrolado numa lista estática.",
+    "overview": "O site é o filme da igreja, projetado numa sala escura. As fotos reais de cada ano são as cenas, em tela cheia ou ocupando a metade esquerda da tela, com o tom da época aplicado por filtro. Ao lado delas ficam as cartelas: os intertítulos do cinema mudo, chapados na cor da película da década, com o ano em Bodoni grande e o que aconteceu naquele ano. Rolar a página é girar a manivela. As cenas se dissolvem uma na outra, a cartela troca num corte seco e a película muda de cor quando a década vira.\n\nA cor existe só nas cartelas. Todo o resto é sala escura (quase preto) e luz de projetor (creme). Não há dourado, não há sombra difusa e não há risco falso de película. A recusa central é o \"museu escuro com serifa e dourado\" que qualquer acervo usa. Aqui, quem dá o caráter é a película tingida e o filete duplo da cartela.\n\nO movimento existe porque é cinema e acervo: na primeira visita, o monograma IASD aparece recortado numa folha de papel envelhecido, a foto de abertura é revelada dentro das letras (sombras primeiro, depois meios-tons, em sépia) e o monograma avança a partir do centro da palavra enquanto o papel em volta esmaece e mostra a página; dissolução entre cenas, câmera avançando devagar sobre a foto, corte seco nas cartelas, troca de tinta na virada da década. Quem pede menos movimento, ou liga o modo leitura, vê o mesmo filme desenrolado numa lista estática.",
     "keyCharacteristics": [
       "Sala escura (#0e0c0a) com luz creme (#f6eedc) como único destaque fora das cartelas.",
       "Uma cor chapada de película por década, sempre com texto creme.",
