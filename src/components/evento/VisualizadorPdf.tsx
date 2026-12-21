@@ -53,7 +53,7 @@ export default function VisualizadorPdf({ url, titulo }: { url: string; titulo: 
             </p>
           }
         >
-          <Page pageNumber={pagina} width={largura * zoom - 8} className="mx-auto w-fit shadow-funda" aria-label={`${titulo}, página ${pagina}`} />
+          <Page pageNumber={pagina} width={largura * zoom - 8} className="mx-auto w-fit" aria-label={`${titulo}, página ${pagina}`} />
         </Document>
       </div>
     </div>

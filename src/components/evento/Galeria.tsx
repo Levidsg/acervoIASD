@@ -34,7 +34,7 @@ export function Galeria({ fotos }: { fotos: Midia[] }) {
                     gatilhos.current[i] = el;
                   }}
                   onClick={() => setAberta(i)}
-                  className="relative block w-full cursor-zoom-in overflow-hidden rounded-[2px] bg-fuligem"
+                  className="relative block w-full cursor-zoom-in overflow-hidden bg-fuligem"
                   style={{ aspectRatio: proporcao }}
                   aria-label={`Ampliar foto: ${f.titulo}`}
                 >
@@ -131,7 +131,7 @@ function Lightbox({
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-16">
         {url && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={url} alt={f.texto_alternativo || ""} className="max-h-full max-w-full object-contain shadow-funda" draggable={false} />
+          <img src={url} alt={f.texto_alternativo || ""} className="max-h-full max-w-full object-contain" draggable={false} />
         )}
         {fotos.length > 1 && (
           <>

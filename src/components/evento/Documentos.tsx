@@ -83,7 +83,7 @@ function JanelaPdf({ documento, aoFechar }: { documento: Midia; aoFechar: () => 
       onClose={aoFechar}
       aria-label={documento.titulo}
       data-lenis-prevent
-      className="m-auto h-[92vh] w-[min(960px,96vw)] max-w-none overflow-hidden rounded-[4px] border border-[var(--linha)] bg-[var(--superficie)] p-0 text-tinta-ferro shadow-funda backdrop:bg-black/70"
+      className="m-auto h-[92vh] w-[min(960px,96vw)] max-w-none overflow-hidden border border-[var(--linha)] bg-[var(--superficie)] p-0 text-tinta-ferro backdrop:bg-black/70"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--linha)] px-4 py-2">

@@ -29,7 +29,7 @@ export function IndiceAnos({ anos }: { anos: number[] }) {
   }, [atual]);
 
   return (
-    <nav aria-label="Ir para o ano" className="sticky top-[72px] z-30 border-y border-[var(--linha)] bg-[rgba(26,22,18,0.82)] backdrop-blur-md">
+    <nav aria-label="Ir para o ano" className="sticky top-[72px] z-30 border-b border-[var(--linha)] bg-[#0e0c0a]">
       <ul ref={lista} className="flex gap-1 overflow-x-auto px-3 [scrollbar-width:none] sm:px-9 lg:px-[calc(clamp(3rem,7vw,8rem)-0.75rem)]">
         {anos.map((a) => (
           <li key={a}>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { exigirMembro } from "@/lib/admin";
 import { carregarEventoAdmin } from "@/lib/admin-dados";
 import { EventoView } from "@/components/evento/EventoView";
+import { fonteCinema } from "@/lib/fonte-cinema";
 
 export const metadata = { title: "Pré-visualização" };
 
@@ -19,7 +20,7 @@ export default async function Previa({ params }: { params: Promise<{ id: string 
         </span>
         <Link href={`/admin/eventos/${id}`} className="botao text-papel-velho underline">Voltar ao editor</Link>
       </div>
-      <div className="fundo-papiro pb-16">
+      <div className={`${fonteCinema.variable} tema-noite fundo-noite pb-16`}>
         <EventoView evento={evento} previa />
       </div>
     </div>

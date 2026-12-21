@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T15:15:21+00:00",
+  "title": "Design System: Acervo IASD Erechim",
+  "extensions": {
+    "colorMeta": {
+      "sala-escura": {
+        "role": "neutral",
+        "displayName": "Sala escura",
+        "canonical": "#0e0c0a",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262524",
+          "#434240",
+          "#63615e",
+          "#84827f",
+          "#a7a4a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "sala-superficie": {
+        "role": "neutral",
+        "displayName": "Superfície da sala",
+        "canonical": "#1a1714",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#44413f",
+          "#64605d",
+          "#85827e",
+          "#a7a4a1",
+          "#cbc9c6",
+          "#f0eeed"
+        ]
+      },
+      "luz-projetor": {
+        "role": "primary",
+        "displayName": "Luz do projetor",
+        "canonical": "#f6eedc",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251e",
+          "#464237",
+          "#676153",
+          "#888273",
+          "#aaa599",
+          "#cdc9c0",
+          "#f1eee8"
+        ]
+      },
+      "luz-destaque": {
+        "role": "primary",
+        "displayName": "Luz de destaque",
+        "canonical": "#fbf6ea",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#656158",
+          "#868278",
+          "#a8a59d",
+          "#cbc9c3",
+          "#f0eeea"
+        ]
+      },
+      "luz-plena": {
+        "role": "primary",
+        "displayName": "Luz plena (hover do botão)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "texto-secundario": {
+        "role": "neutral",
+        "displayName": "Texto secundário",
+        "canonical": "#b3aa98",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251d",
+          "#474136",
+          "#686052",
+          "#898172",
+          "#aba498",
+          "#cdc9bf",
+          "#f1eee8"
+        ]
+      },
+      "texto-terciario": {
+        "role": "neutral",
+        "displayName": "Texto terciário",
+        "canonical": "#8f8676",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251e",
+          "#474137",
+          "#686053",
+          "#898173",
+          "#aba498",
+          "#cdc8c0",
+          "#f1eee8"
+        ]
+      },
+      "linha-sala": {
+        "role": "neutral",
+        "displayName": "Linha da sala",
+        "canonical": "rgba(246, 238, 220, 0.14)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251e",
+          "#464237",
+          "#676153",
+          "#888273",
+          "#aaa599",
+          "#cdc9c0",
+          "#f1eee8"
+        ]
+      },
+      "pelicula-sepia-1940": {
+        "role": "secondary",
+        "displayName": "Película sépia, anos 40",
+        "canonical": "#6e4a1c",
+        "tonalRamp": [
+          "#120902",
+          "#32210d",
+          "#553c1f",
+          "#7b5a32",
+          "#9e7b53",
+          "#bc9f7f",
+          "#dbc5ad",
+          "#faecdc"
+        ]
+      },
+      "pelicula-ambar-1950": {
+        "role": "secondary",
+        "displayName": "Película âmbar, anos 50",
+        "canonical": "#7c4b14",
+        "tonalRamp": [
+          "#140801",
+          "#361f08",
+          "#5b3918",
+          "#835629",
+          "#a6774a",
+          "#c39c79",
+          "#e1c3a9",
+          "#feebd9"
+        ]
+      },
+      "pelicula-verde-1960": {
+        "role": "secondary",
+        "displayName": "Película verde, anos 60",
+        "canonical": "#2f5e45",
+        "tonalRamp": [
+          "#040e08",
+          "#152a1f",
+          "#2b4a39",
+          "#426c55",
+          "#638e75",
+          "#8caf9a",
+          "#b7d1c1",
+          "#e3f3e9"
+        ]
+      },
+      "pelicula-rosa-1970": {
+        "role": "secondary",
+        "displayName": "Película rosa, anos 70",
+        "canonical": "#8c3a4e",
+        "tonalRamp": [
+          "#180408",
+          "#3c1720",
+          "#652e3a",
+          "#914657",
+          "#b66777",
+          "#d2909c",
+          "#ecbac2",
+          "#ffe5ea"
+        ]
+      },
+      "pelicula-azul-1980": {
+        "role": "secondary",
+        "displayName": "Película azul, anos 80",
+        "canonical": "#26478a",
+        "tonalRamp": [
+          "#040a1c",
+          "#142443",
+          "#29416f",
+          "#405f9e",
+          "#5f81c3",
+          "#89a5db",
+          "#b4caf2",
+          "#e1efff"
+        ]
+      },
+      "pelicula-vermelho-1990": {
+        "role": "secondary",
+        "displayName": "Película vermelha, anos 90",
+        "canonical": "#9a3324",
+        "tonalRamp": [
+          "#1b0302",
+          "#42140d",
+          "#6d291e",
+          "#9c4031",
+          "#c26252",
+          "#dd8d7e",
+          "#f5b8ac",
+          "#ffe4dc"
+        ]
+      },
+      "pelicula-petroleo-2000": {
+        "role": "secondary",
+        "displayName": "Película petróleo, anos 2000",
+        "canonical": "#136456",
+        "tonalRamp": [
+          "#010f0b",
+          "#0a2b25",
+          "#1b4c42",
+          "#2d6e61",
+          "#509082",
+          "#80b1a5",
+          "#aed2c9",
+          "#ddf5ee"
+        ]
+      },
+      "pelicula-oliva-2010": {
+        "role": "secondary",
+        "displayName": "Película oliva, anos 2010",
+        "canonical": "#55601f",
+        "tonalRamp": [
+          "#0a0d01",
+          "#23280b",
+          "#3f471d",
+          "#5d672f",
+          "#7e8950",
+          "#a1ab7e",
+          "#c6ceac",
+          "#ecf2dc"
+        ]
+      },
+      "pelicula-anil-2020": {
+        "role": "secondary",
+        "displayName": "Película anil, anos 2020",
+        "canonical": "#2b3f6e",
+        "tonalRamp": [
+          "#060b17",
+          "#1a243b",
+          "#324162",
+          "#4c608d",
+          "#6c82b1",
+          "#93a5cc",
+          "#bbc9e7",
+          "#e5efff"
+        ]
+      },
+      "leitura-fundo": {
+        "role": "neutral",
+        "displayName": "Papel do modo leitura",
+        "canonical": "#f7f4ee",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeec"
+        ]
+      },
+      "leitura-tinta": {
+        "role": "neutral",
+        "displayName": "Tinta do modo leitura",
+        "canonical": "#1f1b17",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272522",
+          "#45413e",
+          "#65605c",
+          "#86817d",
+          "#a8a4a0",
+          "#cbc8c6",
+          "#f0eeec"
+        ]
+      },
+      "leitura-secundario": {
+        "role": "neutral",
+        "displayName": "Secundário do modo leitura",
+        "canonical": "#4d463d",
+        "tonalRamp": [
+          "#0d0b09",
+          "#282420",
+          "#46413b",
+          "#676058",
+          "#888178",
+          "#aaa49d",
+          "#cdc8c3",
+          "#f1eeea"
+        ]
+      },
+      "leitura-acento": {
+        "role": "neutral",
+        "displayName": "Acento do modo leitura",
+        "canonical": "#6b4d1a",
+        "tonalRamp": [
+          "#110a01",
+          "#30220c",
+          "#523e1e",
+          "#785c30",
+          "#9a7d51",
+          "#b9a17e",
+          "#d8c6ac",
+          "#f9eddc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Nome da igreja na abertura; uma vez por página."
+      },
+      "ano-cartela": {
+        "displayName": "Ano da cartela",
+        "purpose": "O ano grande de cada cartela, com algarismos tabulares (.algarismos)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos das páginas Fotos, Vídeos e Documentos."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título do acontecimento na cartela da página de evento."
+      },
+      "title-cartela": {
+        "displayName": "Title da cartela",
+        "purpose": "Acontecimento principal do ano na cartela da linha do tempo."
+      },
+      "secao": {
+        "displayName": "Seção",
+        "purpose": "Fotografias, Vídeos, Documentos, Gravações dentro do evento."
+      },
+      "data-italico": {
+        "displayName": "Data em itálico",
+        "purpose": "Datas, \"há N anos\", resumos curtos e legendas sobre a foto; sempre em itálico e abaixo do título."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido; 20px no modo leitura; .prosa limitada a 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botões, navegação e ações."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Créditos, contagens de mídia e marcas de década no rolo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nenhuma",
+        "value": "none",
+        "purpose": "O site público é plano: película, filete e gradiente fazem a separação."
+      }
+    ],
+    "motion": [
+      {
+        "name": "revelacao",
+        "value": "clip-path circle(0% at 50% 55%) -> circle(150% at 50% 55%), 1400ms cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Entrada da primeira visita (Revelacao.tsx, GSAP): o monograma IASD recortado em papel envelhecido mostra a foto de abertura sendo revelada dentro das letras; o monograma avança a partir do centro da palavra enquanto o papel esmaece e mostra a página; depois o título é descoberto de cima para baixo. Qualquer gesto acelera até o fim."
+      },
+      {
+        "name": "titulo-entrar",
+        "value": "opacity 0 -> 1, translateY(14px) -> 0, 800ms cubic-bezier(0.16, 1, 0.3, 1), atraso 350ms",
+        "purpose": "O título da abertura entra nas visitas seguintes, quando não há revelação (.titulo-entra)."
+      },
+      {
+        "name": "dissolucao-abertura",
+        "value": "opacity 1800ms ease-in-out, a cada 7000ms",
+        "purpose": "Fotos da abertura se fundem uma na outra; pausável."
+      },
+      {
+        "name": "correr-tempo",
+        "value": "scaleX 0 -> 1, linear, duração = intervalo da foto",
+        "purpose": "Linha fina que mostra o tempo de cada foto da abertura."
+      },
+      {
+        "name": "zoom-lento",
+        "value": "scale 1.08 -> 1, 18s ease-out",
+        "purpose": "Câmera lenta sobre a foto ativa da abertura."
+      },
+      {
+        "name": "dissolucao-cena",
+        "value": "autoAlpha cruzado em 0.45 do passo, power1.inOut, scrub",
+        "purpose": "Cena de um ano se dissolve na seguinte no palco da linha do tempo."
+      },
+      {
+        "name": "camera-lenta",
+        "value": "scale 1.02 -> 1.12 ao longo do ano, ease none, scrub",
+        "purpose": "A câmera avança devagar sobre a foto do ano."
+      },
+      {
+        "name": "corte-seco-cartela",
+        "value": "gsap.set no meio do passo (sem duração)",
+        "purpose": "A cartela troca de ano sem transição."
+      },
+      {
+        "name": "troca-de-tinta",
+        "value": "backgroundColor via gsap.set no mesmo corte, só quando a década muda",
+        "purpose": "A película do painel muda na virada da década."
+      },
+      {
+        "name": "rolo-avanco",
+        "value": "--passado até a posição real do ano, 0.6 do passo, power1.inOut",
+        "purpose": "A luz do rolo marca quanto do filme já passou."
+      },
+      {
+        "name": "passo-da-manivela",
+        "value": "0.7 altura de tela por ano (PASSO)",
+        "purpose": "Quanto de rolagem cada ano ocupa no palco preso."
+      },
+      {
+        "name": "camera-hover",
+        "value": "scale 1.03, 700ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A foto avança dentro da moldura ao passar o mouse ou focar (.cena-link)."
+      },
+      {
+        "name": "link-luz",
+        "value": "background-size 0% -> 100% 1px, 350ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sublinhado que se desenha da esquerda para a direita."
+      },
+      {
+        "name": "cartela-tinta",
+        "value": "background-color 600ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transição de cor da cartela fora do palco animado."
+      },
+      {
+        "name": "botao",
+        "value": "cores 200ms ease; :active translateY(1px) scale(0.985) em 120ms",
+        "purpose": "Resposta dos botões do site público."
+      },
+      {
+        "name": "reduzir-movimento",
+        "value": "animation/transition-duration 0.001ms; palco substituído por LinhaSimples; fotos não trocam sozinhas",
+        "purpose": "Fallback para prefers-reduced-motion e para o modo leitura."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "scope": {
+      "documented": "Site público (.tema-noite): src/app/(site)/**, src/app/not-found.tsx",
+      "excluded": "Painel /admin: tema claro anterior, superfície separada, não documentada aqui."
+    }
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal sobre a sala escura: \"Começar em 1952\", \"Enviar fotos ou documentos\".",
+      "html": "<div class=\"ds-sala\"><button class=\"ds-btn\">Começar em 1952</button></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-sala{background:var(--sala);padding:24px;} .ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 19px;border:0;border-radius:0;background:var(--luz);color:var(--sala);cursor:pointer;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:0.95rem;letter-spacing:0.01em;line-height:1.2;transition:background-color 200ms ease,transform 120ms ease;} .ds-btn:hover{background:#ffffff;} .ds-btn:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-btn:active{transform:translateY(1px) scale(0.985);}"
+    },
+    {
+      "name": "Botão contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação secundária no cabeçalho: \"Envie sua memória\".",
+      "html": "<div class=\"ds-sala\"><button class=\"ds-btn-contorno\">Envie sua memória</button></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-sala{background:var(--sala);padding:24px;} .ds-btn-contorno{display:inline-flex;align-items:center;min-height:44px;padding:8px 19px;border-radius:0;border:1px solid color-mix(in srgb,var(--luz) 32%,transparent);background:transparent;color:var(--luz);cursor:pointer;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:0.95rem;letter-spacing:0.01em;line-height:1.2;transition:background-color 200ms ease,border-color 200ms ease,transform 120ms ease;} .ds-btn-contorno:hover{border-color:var(--luz);background:color-mix(in srgb,var(--luz) 6%,transparent);} .ds-btn-contorno:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-btn-contorno:active{transform:translateY(1px) scale(0.985);}"
+    },
+    {
+      "name": "Cartela do ano",
+      "kind": "card",
+      "refersTo": "cartela",
+      "description": "Assinatura: intertítulo do cinema mudo na película da década, com filete duplo, ano grande e o acontecimento.",
+      "html": "<div class=\"ds-cartela\"><div class=\"ds-filete\"><div class=\"ds-topo\"><span class=\"ds-ano\">1958</span><span class=\"ds-ha\">há 68 anos</span></div><div class=\"ds-fio\"></div><a href=\"#\" class=\"ds-titulo\">Chegada do primeiro pastor</a><p class=\"ds-data\">17 de agosto de 1958</p><a href=\"#\" class=\"ds-acao\">Tudo de 1958 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a></div></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-cartela{background:var(--pelicula);color:var(--luz);padding:16px;max-width:520px;} .ds-filete{border:1.5px solid color-mix(in srgb,var(--luz) 85%,transparent);outline:1px solid color-mix(in srgb,var(--luz) 45%,transparent);outline-offset:7px;padding:32px 36px;} .ds-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;} .ds-ano{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;font-size:6rem;line-height:0.82;letter-spacing:-0.03em;font-variant-numeric:lining-nums tabular-nums;} .ds-ha{font-family:'Bodoni Moda',Didot,Georgia,serif;font-style:italic;font-size:1.2rem;color:color-mix(in srgb,var(--luz) 84%,var(--pelicula));} .ds-fio{height:1px;margin:24px 0;background:color-mix(in srgb,var(--luz) 40%,transparent);} .ds-titulo{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;font-size:2.2rem;line-height:1.06;letter-spacing:-0.015em;color:var(--luz);text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size 350ms cubic-bezier(0.16,1,0.3,1);} .ds-titulo:hover,.ds-titulo:focus-visible{background-size:100% 1px;outline:none;} .ds-data{font-family:'Bodoni Moda',Didot,Georgia,serif;font-style:italic;font-size:1.1rem;margin:8px 0 28px;color:color-mix(in srgb,var(--luz) 84%,var(--pelicula));} .ds-acao{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,var(--luz) 55%,transparent);color:var(--luz);text-decoration:none;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:0.95rem;letter-spacing:0.01em;line-height:1.2;transition:background-color 200ms ease,color 200ms ease;} .ds-acao:hover{background:var(--luz);color:var(--pelicula);} .ds-acao:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-acao:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Rolo",
+      "kind": "nav",
+      "refersTo": "rolo",
+      "description": "Barra do rolo de filme: trilho de 2px, luz até o ano atual e um traço por ano na posição real.",
+      "html": "<nav class=\"ds-sala\" aria-label=\"Ir para o ano\"><div class=\"ds-linha\"><span class=\"ds-pontas\">1952</span><div class=\"ds-rolo\" style=\"--passado:0.35\"><button class=\"ds-quadro ds-feito\" style=\"left:0%\" aria-label=\"1952\"></button><button class=\"ds-quadro ds-feito\" style=\"left:9%\" aria-label=\"1958\"></button><button class=\"ds-quadro ds-ativo\" style=\"left:35%\" aria-label=\"1976\" aria-current=\"true\"></button><button class=\"ds-quadro\" style=\"left:54%\" aria-label=\"1989\"></button><button class=\"ds-quadro\" style=\"left:100%\" aria-label=\"2020\"></button></div><span class=\"ds-pontas\">2020</span></div></nav>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-sala{background:var(--sala);padding:28px 24px;} .ds-linha{display:flex;align-items:center;gap:20px;} .ds-pontas{font-family:'Bodoni Moda',Didot,Georgia,serif;font-size:1.05rem;color:var(--luz);font-variant-numeric:lining-nums tabular-nums;} .ds-rolo{position:relative;flex:1;height:2px;background:rgba(246,238,220,0.18);} .ds-rolo::after{content:\"\";position:absolute;inset:0;background:var(--luz);transform-origin:left center;transform:scaleX(var(--passado));} .ds-quadro{position:absolute;top:50%;width:20px;height:44px;transform:translate(-50%,-50%);background:none;border:0;cursor:pointer;color:rgba(246,238,220,0.35);z-index:1;} .ds-quadro::before{content:\"\";position:absolute;left:50%;top:50%;width:3px;height:10px;transform:translate(-50%,-50%);background:currentColor;transition:height 300ms ease;} .ds-quadro:hover{color:var(--luz);} .ds-quadro:hover::before{height:16px;} .ds-feito{color:var(--luz);} .ds-ativo{color:var(--luz);} .ds-ativo::before{height:20px;} .ds-quadro:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-quadro:active::before{height:18px;}"
+    },
+    {
+      "name": "Cabeçalho",
+      "kind": "nav",
+      "refersTo": "cabecalho",
+      "description": "Faixa opaca de 72px na sala escura, com sublinhado de 2px que se desenha sob o item.",
+      "html": "<header class=\"ds-cab\"><a href=\"#\" class=\"ds-marca\"><span class=\"ds-nome\">IASD Erechim</span><span class=\"ds-sub\">Acervo histórico</span></a><nav><a href=\"#\" class=\"ds-item\" aria-current=\"page\">Linha do tempo</a><a href=\"#\" class=\"ds-item\">Fotos</a><a href=\"#\" class=\"ds-item\">Vídeos</a></nav></header>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-cab{display:flex;align-items:center;gap:32px;height:72px;padding:0 48px;background:var(--sala);border-bottom:1px solid var(--linha);} .ds-marca{margin-right:auto;display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--luz);} .ds-nome{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:600;font-size:1.5rem;letter-spacing:-0.01em;} .ds-sub{font-family:\"Hanken Grotesk\",system-ui,sans-serif;font-size:0.8rem;color:#b3aa98;} .ds-item{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:rgba(246,238,220,0.65);font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:0.95rem;letter-spacing:0.01em;line-height:1.2;transition:color 200ms;} .ds-item::after{content:\"\";position:absolute;left:12px;right:12px;bottom:-14px;height:2px;background:var(--luz);transform:scaleX(0);transform-origin:left;transition:transform 300ms;} .ds-item:hover,.ds-item[aria-current]{color:var(--luz);} .ds-item:hover::after,.ds-item[aria-current]::after{transform:scaleX(1);} .ds-item:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-item:active{color:#ffffff;}"
+    },
+    {
+      "name": "Link de luz",
+      "kind": "custom",
+      "refersTo": "link-luz",
+      "description": "Link de texto cujo sublinhado de 1px se desenha da esquerda para a direita.",
+      "html": "<div class=\"ds-sala\"><a href=\"#\" class=\"ds-link\">Ver todas as fotos</a></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-sala{background:var(--sala);padding:24px;} .ds-link{color:var(--luz);text-decoration:none;padding-bottom:2px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500;font-size:0.95rem;letter-spacing:0.01em;line-height:1.2;background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size 350ms cubic-bezier(0.16,1,0.3,1);} .ds-link:hover,.ds-link:focus-visible{background-size:100% 1px;} .ds-link:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-link:active{color:#ffffff;}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo de formulário reto do \"Envie sua memória\".",
+      "html": "<div class=\"ds-sala\"><label class=\"ds-rotulo\" for=\"ds-nome\">Seu nome</label><input id=\"ds-nome\" class=\"ds-campo\" placeholder=\"Como quer ser lembrado\"><p class=\"ds-ajuda\">Só a secretaria vê.</p></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-sala{background:var(--sala);padding:24px;max-width:420px;color:var(--luz);} .ds-rotulo{display:block;margin-bottom:6px;font-family:\"Hanken Grotesk\",system-ui,sans-serif;font-weight:500;font-size:0.95rem;} .ds-campo{box-sizing:border-box;width:100%;min-height:44px;padding:9px 13px;background:var(--superficie);border:1px solid color-mix(in srgb,var(--luz) 28%,transparent);border-radius:0;color:var(--luz);font-family:\"Hanken Grotesk\",system-ui,sans-serif;font-size:1rem;} .ds-campo::placeholder{color:rgba(179,170,152,0.8);} .ds-campo:hover{border-color:color-mix(in srgb,var(--luz) 45%,transparent);} .ds-campo:focus-visible{outline:2px solid var(--luz);outline-offset:1px;border-color:var(--luz);} .ds-campo:active{border-color:var(--luz);} .ds-ajuda{margin:6px 0 0;font-family:\"Hanken Grotesk\",system-ui,sans-serif;font-size:0.88rem;color:#b3aa98;}"
+    },
+    {
+      "name": "Etiqueta de categoria",
+      "kind": "chip",
+      "refersTo": "etiqueta",
+      "description": "Etiqueta reta de categoria dentro da cartela do evento.",
+      "html": "<div class=\"ds-cartela\"><span class=\"ds-chip\">Pastores</span></div>",
+      "css": ":host{--sala:#0e0c0a;--superficie:#1a1714;--luz:#f6eedc;--pelicula:#7c4b14;--linha:rgba(246,238,220,0.14);} .ds-cartela{background:var(--pelicula);padding:24px;} .ds-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid color-mix(in srgb,var(--luz) 40%,transparent);color:color-mix(in srgb,var(--luz) 84%,var(--pelicula));font-family:\"Hanken Grotesk\",system-ui,sans-serif;font-size:0.8rem;} .ds-chip:hover{border-color:var(--luz);} .ds-chip:focus-visible{outline:2px solid var(--luz);outline-offset:3px;} .ds-chip:active{color:var(--luz);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cartelas de cinema",
+    "overview": "O site é o filme da igreja, projetado numa sala escura. As fotos reais de cada ano são as cenas, em tela cheia ou ocupando a metade esquerda da tela, com o tom da época aplicado por filtro. Ao lado delas ficam as cartelas: os intertítulos do cinema mudo, chapados na cor da película da década, com o ano em Bodoni grande e o que aconteceu naquele ano. Rolar a página é girar a manivela. As cenas se dissolvem uma na outra, a cartela troca num corte seco e a película muda de cor quando a década vira.\n\nA cor existe só nas cartelas. Todo o resto é sala escura (quase preto) e luz de projetor (creme). Não há dourado, não há sombra difusa e não há risco falso de película. A recusa central é o \"museu escuro com serifa e dourado\" que qualquer acervo usa. Aqui, quem dá o caráter é a película tingida e o filete duplo da cartela.\n\nO movimento existe porque é cinema e acervo: na primeira visita, o monograma IASD aparece recortado numa folha de papel envelhecido, a foto de abertura é revelada dentro das letras (sombras primeiro, depois meios-tons, em sépia) e o monograma avança a partir do centro da palavra enquanto o papel em volta esmaece e mostra a página; dissolução entre cenas, câmera avançando devagar sobre a foto, corte seco nas cartelas, troca de tinta na virada da década. Quem pede menos movimento, ou liga o modo leitura, vê o mesmo filme desenrolado numa lista estática.",
+    "keyCharacteristics": [
+      "Sala escura (#0e0c0a) com luz creme (#f6eedc) como único destaque fora das cartelas.",
+      "Uma cor chapada de película por década, sempre com texto creme.",
+      "Cartela com filete duplo creme: borda de 1,5px e um segundo fio recuado 7px.",
+      "Bodoni Moda para anos, títulos e datas em itálico; Hanken Grotesk para texto corrido e interface.",
+      "Formas retas: botões, campos e cartelas sem arredondamento.",
+      "Movimento com gramática de cinema e um modo estático completo."
+    ],
+    "rules": [
+      {
+        "name": "The Cor Só na Cartela Rule",
+        "body": "A película colorida aparece apenas no fundo das cartelas e nas miniaturas dentro delas. Fora da cartela, só sala escura e luz creme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Uma Década, Uma Película Rule",
+        "body": "A cor de uma cartela vem sempre de `peliculaDaDecada(ano)`. Nunca escolha uma cor de cartela à mão, e nunca use duas películas para a mesma década.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sem Dourado Rule",
+        "body": "O acento do site é a luz creme. Nenhum dourado, latão ou bege metálico.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bodoni Fala, Hanken Explica Rule",
+        "body": "Ano, título e data são Bodoni. Tudo que a pessoa lê por mais de uma frase, ou aperta, é Hanken.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sem Sombra Rule",
+        "body": "Nenhum `box-shadow` difuso em cartelas, botões, cards ou fotos. A separação é feita por película, filete e gradiente.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tirar a cor de qualquer cartela de `peliculaDaDecada(ano)` e o tom de qualquer foto de `tomDaEpoca(ano)`.",
+      "**Do** emoldurar o conteúdo da cartela com `.cartela-filete` (1,5px em luz a 85% mais o fio de 1px recuado 7px).",
+      "**Do** usar `.algarismos` em todo ano exibido grande, para que o corte seco não faça os números pularem.",
+      "**Do** manter botões e campos retos (0px) e com pelo menos 44px de altura.",
+      "**Do** pôr a data em Bodoni itálico logo abaixo do título.",
+      "**Do** dar a toda animação nova um equivalente estático em `prefers-reduced-motion` e no modo leitura.",
+      "**Do** usar a luz creme (#f6eedc) como o único destaque fora das cartelas."
+    ],
+    "donts": [
+      "**Don't** usar sombras difusas, brilhos ou dourado. O mundo é plano: película, filete e gradiente.",
+      "**Don't** imitar película gasta: nada de riscos, grão animado, furos de perfuração ou tremido.",
+      "**Don't** pôr rótulos em caixa alta e espaçados acima de títulos. A data vai embaixo, em itálico.",
+      "**Don't** fazer fade ou deslizar a cartela na troca de ano. A cartela corta seco; quem se dissolve é a cena.",
+      "**Don't** usar Bodoni em texto corrido ou em botões, nem Hanken em anos e títulos.",
+      "**Don't** aplicar este tema no painel `/admin`. O painel é outra superfície, com tema claro próprio."
+    ]
+  }
+}

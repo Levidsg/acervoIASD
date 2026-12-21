@@ -24,7 +24,7 @@ export function ModoLeitura({ compacto = false }: { compacto?: boolean }) {
         aria-pressed={ativo}
         aria-label="Modo leitura"
         title="Modo leitura: fundo claro e letra maior"
-        className={`grid h-11 w-11 place-items-center rounded-full transition-colors duration-200 ${
+        className={`grid h-11 w-11 place-items-center transition-colors duration-200 ${
           ativo ? "bg-lacre text-[var(--sobre-acento)]" : "text-tinta-ferro/75 hover:bg-tinta-ferro/10 hover:text-tinta-ferro"
         }`}
       >

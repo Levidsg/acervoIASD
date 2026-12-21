@@ -8,7 +8,7 @@ export default function Sobre() {
   return (
     <div className="px-6 pt-14 pb-10 sm:px-12 sm:pt-20 lg:px-[clamp(3rem,7vw,8rem)]">
       <div className="max-w-[44rem]">
-        <h1 className="font-titulo text-[clamp(2.4rem,4.2vw,3.6rem)] leading-[1.05] font-light">Sobre este arquivo</h1>
+        <h1 className="font-titulo text-[clamp(3rem,6vw,5rem)] leading-[0.95] font-medium tracking-[-0.025em]">Sobre este arquivo</h1>
         <div className="prosa mt-8 text-[1.15rem] text-tinta-ferro/90">
           <p>
             A {igreja.nome} nasceu em {igreja.anoFundacao}, em {igreja.cidade}. Desde então, muita gente guardou fotos,
