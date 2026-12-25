@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, ExternalLink, FolderOpen, Inbox, LayoutDashboard, Tags, Users, UserRound } from "lucide-react";
+import { CalendarDays, Contact, ExternalLink, FolderOpen, Inbox, LayoutDashboard, Tags, Users, UserRound } from "lucide-react";
 
-export function NavAdmin({ ehAdmin, pendentes }: { ehAdmin: boolean; pendentes: number }) {
+export function NavAdmin({ ehAdmin, pendentes, marcacoes = 0 }: { ehAdmin: boolean; pendentes: number; marcacoes?: number }) {
   const caminho = usePathname();
   const itens = [
     { href: "/admin", rotulo: "Visão geral", Icone: LayoutDashboard },
@@ -11,6 +11,7 @@ export function NavAdmin({ ehAdmin, pendentes }: { ehAdmin: boolean; pendentes: 
     { href: "/admin/midias", rotulo: "Fotos e arquivos", Icone: FolderOpen },
     { href: "/admin/categorias", rotulo: "Categorias", Icone: Tags },
     { href: "/admin/contribuicoes", rotulo: "Contribuições", Icone: Inbox, contador: pendentes },
+    { href: "/admin/pessoas", rotulo: "Pessoas", Icone: Contact, contador: marcacoes },
     ...(ehAdmin ? [{ href: "/admin/usuarios", rotulo: "Usuários", Icone: Users }] : []),
     { href: "/admin/conta", rotulo: "Minha conta", Icone: UserRound },
   ];

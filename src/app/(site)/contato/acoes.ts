@@ -9,6 +9,8 @@ export interface DadosContribuicao {
   relato: string;
   arquivos: string[];
   site?: string; // armadilha para robôs
+  /** "depoimento" quando o primeiro arquivo é um áudio gravado no navegador. */
+  tipo?: "envio" | "depoimento";
 }
 
 export async function enviarContribuicao(d: DadosContribuicao): Promise<{ ok: boolean; erro?: string }> {
@@ -27,6 +29,8 @@ export async function enviarContribuicao(d: DadosContribuicao): Promise<{ ok: bo
     telefone_remetente: d.telefone?.trim().slice(0, 40) || null,
     relato: relato || null,
     arquivos,
+    // Só manda a coluna quando precisa: assim o envio comum funciona mesmo antes da migração 0004.
+    ...(d.tipo === "depoimento" && arquivos.length ? { tipo: "depoimento" } : {}),
   });
   if (error) {
     console.error("Contribuição:", error.message);

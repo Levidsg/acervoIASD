@@ -34,6 +34,10 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
   const caminhos = lista.flatMap((c) => c.arquivos);
   const { data: assinados } = caminhos.length ? await supabase.storage.from(BUCKET_CONTRIBUICOES).createSignedUrls(caminhos, 3600) : { data: [] };
   const urlDe = (c: string) => assinados?.find((a) => a.path === c)?.signedUrl;
+  // Respostas a "Você sabe…?" apontam para uma foto: busca o título para mostrar o link.
+  const idsFotos = [...new Set(lista.map((c) => c.midia_id).filter((x): x is string => !!x))];
+  const { data: fotos } = idsFotos.length ? await supabase.from("midias").select("id,titulo").in("id", idsFotos) : { data: [] };
+  const tituloDe = (id: string) => (fotos as { id: string; titulo: string | null }[] | null)?.find((f) => f.id === id)?.titulo || "a foto";
 
   return (
     <div className="max-w-4xl">
@@ -58,7 +62,14 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
           {lista.map((c) => (
             <li key={c.id} className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-titulo text-2xl">{c.nome_remetente || "Sem nome"}</h2>
+                <h2 className="font-titulo text-2xl">
+                  {c.nome_remetente || "Sem nome"}
+                  {c.tipo && c.tipo !== "envio" && (
+                    <span className="ml-3 rounded bg-sepia-cafe/15 px-2 py-0.5 align-middle font-ui text-[0.85rem]">
+                      {c.tipo === "resposta" ? "Resposta sobre uma foto" : "Depoimento gravado"}
+                    </span>
+                  )}
+                </h2>
                 <time className="text-tinta-desbotada" dateTime={c.criado_em}>{formatarDataHora(c.criado_em)}</time>
               </div>
               <p className="text-tinta-desbotada">
@@ -66,6 +77,12 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
                   <span key={i}>{i > 0 && " · "}{x}</span>
                 ))}
               </p>
+              {c.midia_id && (
+                <p className="mt-2">
+                  Sobre <Link href={`/admin/midias/${c.midia_id}`} className="underline">{tituloDe(c.midia_id)}</Link>
+                  {c.tipo === "resposta" && " — se a informação servir, copie para a legenda na ficha da foto."}
+                </p>
+              )}
               {c.relato && <p className="mt-3 whitespace-pre-line">{c.relato}</p>}
               {c.arquivos.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -82,7 +99,9 @@ export default async function Contribuicoes({ searchParams }: { searchParams: Pr
                 <div className="mt-4 flex flex-wrap gap-3">
                   <FormularioAcao acao={aprovarContribuicao}>
                         <input type="hidden" name="id" value={c.id} />
-                        <BotaoEnviar className="botao botao-lacre" pendente="Copiando arquivos…">Aprovar e enviar para a biblioteca</BotaoEnviar>
+                        <BotaoEnviar className="botao botao-lacre" pendente="Copiando arquivos…">
+                          {c.arquivos.length ? "Aprovar e enviar para a biblioteca" : "Marcar como aproveitada"}
+                        </BotaoEnviar>
                   </FormularioAcao>
                   <FormularioAcao acao={recusarContribuicao} confirmar="Recusar esta contribuição?">
                     <input type="hidden" name="id" value={c.id} />

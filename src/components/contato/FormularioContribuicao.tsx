@@ -5,6 +5,7 @@ import { clienteNavegador } from "@/lib/supabase/navegador";
 import { BUCKET_CONTRIBUICOES } from "@/lib/config";
 import { formatarTamanho } from "@/lib/midias";
 import { enviarContribuicao } from "@/app/(site)/contato/acoes";
+import { GravadorDepoimento } from "./GravadorDepoimento";
 
 const LIMITE = 50 * 1024 * 1024;
 const MAX_ARQUIVOS = 10;
@@ -22,6 +23,7 @@ function nomeSeguro(nome: string) {
 
 export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) {
   const [arquivos, setArquivos] = useState<File[]>([]);
+  const [gravacao, setGravacao] = useState<File | null>(null);
   const [estado, setEstado] = useState<"livre" | "enviando" | "ok">("livre");
   const [mensagem, setMensagem] = useState("");
   const [erro, setErro] = useState("");
@@ -48,9 +50,10 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
     try {
       const caminhos: string[] = [];
       const supabase = clienteNavegador();
-      for (let i = 0; i < arquivos.length; i++) {
-        const f = arquivos[i];
-        setMensagem(`Enviando arquivo ${i + 1} de ${arquivos.length}: ${f.name}…`);
+      const todos = gravacao ? [gravacao, ...arquivos] : arquivos;
+      for (let i = 0; i < todos.length; i++) {
+        const f = todos[i];
+        setMensagem(`Enviando arquivo ${i + 1} de ${todos.length}: ${f.name}…`);
         const caminho = `${crypto.randomUUID()}/${nomeSeguro(f.name)}`;
         const { error } = await supabase.storage.from(BUCKET_CONTRIBUICOES).upload(caminho, f, { contentType: f.type || undefined });
         if (error) throw new Error(`Não foi possível enviar ${f.name}. Verifique sua internet e tente de novo.`);
@@ -64,6 +67,7 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
         relato: String(fd.get("relato") ?? ""),
         site: String(fd.get("site") ?? ""),
         arquivos: caminhos,
+        tipo: gravacao ? "depoimento" : "envio",
       });
       if (!r.ok) throw new Error(r.erro);
       setEstado("ok");
@@ -111,6 +115,11 @@ export function FormularioContribuicao({ habilitado }: { habilitado: boolean }) 
       <div>
         <label htmlFor="relato" className="rotulo">O que você quer nos contar?</label>
         <textarea id="relato" name="relato" rows={6} className="campo" placeholder="Ex.: Esta foto é do casamento dos meus avós na igreja, em 1964. Na foto estão…" />
+      </div>
+      <div>
+        <p className="rotulo">Prefere contar falando?</p>
+        <p className="ajuda mb-2">Grave um depoimento aqui mesmo. Ele pode ir para a página do acontecimento, com o seu nome, depois que a secretaria ouvir.</p>
+        <GravadorDepoimento aoMudar={setGravacao} desabilitado={estado === "enviando"} />
       </div>
       <div className="hidden" aria-hidden="true">
         <label htmlFor="site">Não preencha</label>
