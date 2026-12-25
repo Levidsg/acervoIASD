@@ -7,6 +7,9 @@ import { PlayerVideo } from "./PlayerVideo";
 import { PlayerAudio } from "./PlayerAudio";
 import { Documentos } from "./Documentos";
 import { Compartilhar } from "./Compartilhar";
+import { AntesDepois } from "@/components/memorias/AntesDepois";
+import { Depoimento } from "@/components/memorias/Depoimento";
+import { listarPessoas, pessoasNasFotos } from "@/lib/memorias";
 import { anoDe, formatarData, peliculaDaDecada, tomDaEpoca } from "@/lib/datas";
 import { urlMiniatura } from "@/lib/midias";
 import type { EventoCompleto } from "@/lib/tipos";
@@ -17,7 +20,7 @@ interface Vizinho {
   data_inicio: string;
 }
 
-export function EventoView({
+export async function EventoView({
   evento,
   anterior,
   proximo,
@@ -34,7 +37,11 @@ export function EventoView({
   const fotos = evento.midias.filter((m) => m.tipo === "imagem");
   const videos = evento.midias.filter((m) => m.tipo === "video" || m.tipo === "video_externo");
   const documentos = evento.midias.filter((m) => m.tipo === "documento");
-  const audios = evento.midias.filter((m) => m.tipo === "audio");
+  const depoimentos = evento.midias.filter((m) => m.tipo === "audio" && m.depoimento);
+  const audios = evento.midias.filter((m) => m.tipo === "audio" && !m.depoimento);
+  const comparacoes = fotos.filter((m) => m.foto_atual);
+  const [naFoto, pessoas] = await Promise.all([pessoasNasFotos(), depoimentos.length ? listarPessoas() : Promise.resolve([])]);
+  const pessoaDe = (id: string | null | undefined) => (id ? (pessoas.find((p) => p.id === id) ?? null) : null);
   const ano = anoDe(evento.data_inicio);
   const capa = evento.capa && evento.capa.tipo === "imagem" ? evento.capa : null;
   const capaUrl = capa ? urlMiniatura(capa, true) : null;
@@ -145,7 +152,30 @@ export function EventoView({
       {fotos.length > 0 && (
         <section aria-labelledby={`titulo-fotos${sufixo}`} className="mt-16 border-t border-[var(--linha)] pt-8">
           <Secao id={`titulo-fotos${sufixo}`} className="mb-7 font-titulo text-[1.9rem] leading-none font-medium">Fotografias</Secao>
-          <Galeria fotos={fotos} />
+          <Galeria fotos={fotos} pessoas={naFoto} aceitaEnvio={!previa} />
+        </section>
+      )}
+
+      {comparacoes.length > 0 && (
+        <section aria-labelledby={`titulo-antes${sufixo}`} className="mt-16 border-t border-[var(--linha)] pt-8">
+          <Secao id={`titulo-antes${sufixo}`} className="mb-2 font-titulo text-[1.9rem] leading-none font-medium">Antes e depois</Secao>
+          <p className="mb-7 max-w-[46ch] text-tinta-desbotada">Arraste a linha para comparar a foto antiga com o mesmo lugar hoje.</p>
+          <div className="grid max-w-5xl gap-12">
+            {comparacoes.map((m) => (
+              <AntesDepois key={m.id} antiga={m} atual={m.foto_atual!} anoAntiga={m.data_original ? anoDe(m.data_original) : ano} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {depoimentos.length > 0 && (
+        <section aria-labelledby={`titulo-depoimentos${sufixo}`} className="mt-16 border-t border-[var(--linha)] pt-8">
+          <Secao id={`titulo-depoimentos${sufixo}`} className="mb-7 font-titulo text-[1.9rem] leading-none font-medium">Depoimentos</Secao>
+          <div className="grid gap-x-14 gap-y-12 lg:grid-cols-2">
+            {depoimentos.map((d) => (
+              <Depoimento key={d.id} audio={d} pessoa={pessoaDe(d.narrador_pessoa_id)} />
+            ))}
+          </div>
         </section>
       )}
 

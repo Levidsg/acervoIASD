@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { exigirMembro } from "@/lib/admin";
 import { SELECT_MIDIA } from "@/lib/dados";
 import { FichaMidia } from "@/components/admin/FichaMidia";
+import { FichaMemorias } from "@/components/admin/FichaMemorias";
 import { BotaoLixeira, AcoesLixeira } from "@/components/admin/AcoesMidia";
 import { embedExterno, formatarDuracao, formatarTamanho, urlMidia, urlMiniatura, ROTULO_TIPO } from "@/lib/midias";
 import { formatarDataHora } from "@/lib/datas";
-import type { Midia } from "@/lib/tipos";
+import type { ExtrasMidia, Midia, Pessoa } from "@/lib/tipos";
 
 export const metadata = { title: "Ficha do arquivo" };
 
@@ -23,6 +24,21 @@ export default async function PaginaMidia({ params }: { params: Promise<{ id: st
   const url = urlMidia(m);
   const mini = urlMiniatura(m, true);
   const embed = m.tipo === "video_externo" ? embedExterno(m.url_externa) : null;
+
+  // Campos de memória: consulta à parte, para a ficha continuar abrindo num banco sem a migração 0004.
+  const comMemorias = m.tipo === "imagem" || m.tipo === "audio";
+  const [{ data: extras, error: semMigracao }, { data: pessoas }, { data: fotos }, { data: marcas }] = comMemorias
+    ? await Promise.all([
+        supabase.from("midias").select("pergunta,depoimento,narrador,narrador_pessoa_id,transcricao,foto_atual_id").eq("id", id).maybeSingle(),
+        supabase.from("pessoas").select("id,nome,slug,descricao").order("nome"),
+        m.tipo === "imagem"
+          ? supabase.from("midias").select("id,titulo").eq("tipo", "imagem").is("excluido_em", null).neq("id", id).order("criado_em", { ascending: false }).limit(400)
+          : Promise.resolve({ data: [] }),
+        m.tipo === "imagem"
+          ? supabase.from("marcacoes").select("id,nome_informado,pessoas(nome)").eq("midia_id", id).eq("status", "aprovada")
+          : Promise.resolve({ data: [] }),
+      ])
+    : [{ data: null, error: null }, { data: null }, { data: null }, { data: null }];
 
   return (
     <div>
@@ -64,6 +80,19 @@ export default async function PaginaMidia({ params }: { params: Promise<{ id: st
         </div>
         <div className="rounded border border-sepia-cafe/30 bg-papel-claro p-5">
           <FichaMidia midia={m} eventos={eventos ?? []} vinculados={m.evento_midias.map((e) => e.evento_id)} />
+          {comMemorias && !semMigracao && (
+            <FichaMemorias
+              midiaId={m.id}
+              tipo={m.tipo as "imagem" | "audio"}
+              extras={(extras as Partial<ExtrasMidia>) ?? {}}
+              pessoas={(pessoas as Pessoa[]) ?? []}
+              fotos={(fotos as { id: string; titulo: string }[]) ?? []}
+              marcacoes={((marcas as { id: string; nome_informado: string; pessoas: { nome: string } | { nome: string }[] | null }[]) ?? []).map((x) => ({
+                id: x.id,
+                nome: (Array.isArray(x.pessoas) ? x.pessoas[0]?.nome : x.pessoas?.nome) ?? x.nome_informado,
+              }))}
+            />
+          )}
           {!m.excluido_em && (
             <div className="mt-8 border-t border-sepia-cafe/25 pt-5">
               <BotaoLixeira id={m.id} titulo={m.titulo} />

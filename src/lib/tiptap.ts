@@ -4,9 +4,11 @@ import type { TiptapNode } from "./tipos";
 export function textoDoTiptap(no: TiptapNode | null | undefined): string {
   if (!no) return "";
   if (no.type === "text") return no.text ?? "";
+  if (no.type === "hardBreak") return "\n";
   const filhos = (no.content ?? []).map(textoDoTiptap);
-  const bloco = ["paragraph", "heading", "blockquote", "listItem", "bulletList", "orderedList"].includes(no.type);
-  return filhos.join(bloco ? "\n" : "").trim();
+  // Parágrafo e título juntam os pedaços de texto como estão (negrito, link…); os demais nós empilham blocos, um por linha.
+  const emLinha = no.type === "paragraph" || no.type === "heading";
+  return emLinha ? filhos.join("").trim() : filhos.filter(Boolean).join("\n").trim();
 }
 
 export function documentoVazio(): TiptapNode {

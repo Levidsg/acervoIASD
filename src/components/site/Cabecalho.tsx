@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ModoLeitura } from "./ModoLeitura";
 import { travarRolagem } from "@/lib/rolagem";
 
@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/fotos", rotulo: "Fotos" },
   { href: "/videos", rotulo: "Vídeos" },
   { href: "/documentos", rotulo: "Documentos" },
+  { href: "/pessoas", rotulo: "Pessoas" },
 ];
 
 /** Páginas que começam com uma imagem em tela cheia: o cabeçalho fica por cima dela, sem espaçador. */
@@ -20,7 +21,8 @@ const sobreImagem = (caminho: string) => caminho === "/" || caminho.startsWith("
 export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
-  const ativo = (href: string) => (href === "/" ? caminho === "/" || caminho.startsWith("/ano/") || caminho.startsWith("/evento/") : caminho.startsWith(href));
+  const ativo = (href: string) =>
+    href === "/" ? caminho === "/" || caminho.startsWith("/ano/") || caminho.startsWith("/evento/") : href === "/pessoas" ? caminho.startsWith("/pessoa") : caminho.startsWith(href);
 
   useEffect(() => setAberto(false), [caminho]);
 
@@ -70,6 +72,15 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
             </ul>
           </nav>
           <div className="hidden items-center gap-2 md:flex">
+            <Link
+              href="/busca"
+              aria-label="Buscar no acervo"
+              title="Buscar no acervo"
+              aria-current={caminho.startsWith("/busca") ? "page" : undefined}
+              className="inline-flex size-11 items-center justify-center text-tinta-ferro/70 transition-colors duration-200 hover:text-tinta-ferro aria-[current=page]:text-tinta-ferro"
+            >
+              <Search aria-hidden="true" size={20} />
+            </Link>
             <Link href="/contato" className="botao botao-contorno !min-h-[40px] !px-4 !text-[0.9rem]">
               Envie sua memória
             </Link>
@@ -94,7 +105,7 @@ export function Cabecalho({ nomeCurto }: { nomeCurto: string }) {
             className="fixed inset-0 h-[100dvh] overflow-y-auto overscroll-contain bg-[#0e0c0a] px-6 [html[data-modo-leitura]_&]:bg-[#f7f4ee] pt-[72px] pb-[max(2.5rem,env(safe-area-inset-bottom))] md:hidden"
           >
             <ul className="flex flex-col border-t border-[var(--linha)] pt-4">
-              {[...LINKS, { href: "/contato", rotulo: "Envie sua memória" }].map((l) => (
+              {[...LINKS, { href: "/busca", rotulo: "Buscar no acervo" }, { href: "/contato", rotulo: "Envie sua memória" }].map((l) => (
                 <li key={l.href} className="border-b border-[var(--linha)]">
                   <Link
                     href={l.href}

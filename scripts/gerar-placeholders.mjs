@@ -58,6 +58,38 @@ for (const [nome, [cena, legenda]] of Object.entries(cenas)) {
   writeFileSync(join(pasta, nome), svg(cena, legenda));
 }
 
+// "O templo hoje": o mesmo enquadramento de templo.svg (para o antes e depois),
+// em cores de foto atual em vez de sépia, com o que mudou em volta.
+{
+  const H = { ceu1: "#c9d6dc", ceu2: "#e4e2da", parede: "#f1efe9", telhado: "#8f5a46", linha: "#3c4146", grama: "#7d8f5c", calcada: "#b9b4aa", folha: "#4f6b3c" };
+  const arvoreHoje = (x, y, s) =>
+    `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-140" width="28" height="140" fill="#5b4a3b"/><circle cx="0" cy="-210" r="105" fill="${H.folha}"/><circle cx="-70" cy="-160" r="72" fill="${H.folha}" opacity=".92"/><circle cx="70" cy="-160" r="72" fill="${H.folha}" opacity=".92"/></g>`;
+  const cena = `<rect width="1200" height="900" fill="url(#ceuHoje)"/>
+  <rect y="700" width="1200" height="200" fill="${H.grama}"/><rect y="760" width="1200" height="140" fill="${H.calcada}"/>
+  <g transform="translate(600 700)">
+    <rect x="-220" y="-300" width="440" height="300" fill="${H.parede}" stroke="${H.linha}" stroke-width="6"/>
+    <path d="M-250 -300 L0 -440 L250 -300z" fill="${H.telhado}" stroke="${H.linha}" stroke-width="6"/>
+    <rect x="-50" y="-620" width="100" height="200" fill="${H.parede}" stroke="${H.linha}" stroke-width="6"/>
+    <path d="M-60 -620 L0 -700 L60 -620z" fill="${H.telhado}" stroke="${H.linha}" stroke-width="6"/>
+    <rect x="-6" y="-760" width="12" height="70" fill="${H.linha}"/><rect x="-26" y="-742" width="52" height="12" fill="${H.linha}"/>
+    <path d="M-45 0 v-130 a45 45 0 0 1 90 0 v130z" fill="#6b4a33"/>
+    <path d="M-170 -110 v-90 a30 30 0 0 1 60 0 v90z M110 -110 v-90 a30 30 0 0 1 60 0 v90z" fill="#7f9bb0"/>
+    <rect x="-80" y="0" width="160" height="14" fill="${H.linha}"/><rect x="-100" y="14" width="200" height="14" fill="${H.linha}" opacity=".8"/>
+    <path d="M100 28 L250 0 L250 14 L100 42z" fill="#9aa0a3"/><rect x="246" y="-40" width="6" height="54" fill="${H.linha}"/>
+  </g>
+  ${arvoreHoje(140, 720, 1.25)}${arvoreHoje(1060, 720, 1.35)}
+  <g fill="${H.linha}">${Array.from({ length: 22 }, (_, i) => `<rect x="${20 + i * 54}" y="728" width="6" height="40"/>`).join("")}<rect x="20" y="732" width="1160" height="5"/></g>
+  <rect x="820" y="610" width="170" height="90" fill="${H.parede}" stroke="${H.linha}" stroke-width="5"/><rect x="900" y="700" width="8" height="40" fill="${H.linha}"/>
+  <line x1="845" y1="645" x2="965" y2="645" stroke="${H.linha}" stroke-width="6"/><line x1="845" y1="670" x2="940" y2="670" stroke="${H.linha}" stroke-width="5" opacity=".7"/>
+  <g transform="translate(330 828)"><rect x="-110" y="-46" width="220" height="46" rx="16" fill="#8a3a33"/><path d="M-70 -46 L-40 -84 H50 L80 -46z" fill="#8a3a33"/><path d="M-56 -50 L-34 -78 H0 V-50z M8 -50 V-78 H44 L66 -50z" fill="#b8c7d0"/><circle cx="-62" cy="0" r="20" fill="#2c2f33"/><circle cx="62" cy="0" r="20" fill="#2c2f33"/></g>`;
+  writeFileSync(join(pasta, "templo-hoje.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs><linearGradient id="ceuHoje" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${H.ceu1}"/><stop offset="1" stop-color="${H.ceu2}"/></linearGradient></defs>
+  ${cena}
+  <text x="600" y="878" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#2c2f33" opacity=".8">O templo hoje · foto de exemplo</text>
+</svg>`);
+}
+
+
 async function pdf(nome, titulo, paginas) {
   const d = await PDFDocument.create();
   const serif = await d.embedFont(StandardFonts.TimesRoman);

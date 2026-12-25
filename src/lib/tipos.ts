@@ -45,6 +45,61 @@ export interface Midia {
   excluido_em: string | null;
   enviado_por?: string | null;
   criado_em: string;
+  /* Memórias (migração 0004): chegam numa consulta à parte e podem faltar. */
+  /** Pergunta da secretaria sobre a foto ("Quem é a moça de vestido claro?"). */
+  pergunta?: string | null;
+  /** Áudio em que alguém conta uma lembrança. */
+  depoimento?: boolean;
+  narrador?: string | null;
+  narrador_pessoa_id?: string | null;
+  transcricao?: string | null;
+  /** Foto de hoje do mesmo lugar, para o "antes e depois". */
+  foto_atual_id?: string | null;
+  foto_atual?: Midia | null;
+}
+
+/** Campos das memórias que a consulta à parte traz para cada mídia. */
+export type ExtrasMidia = Pick<Midia, "pergunta" | "depoimento" | "narrador" | "narrador_pessoa_id" | "transcricao" | "foto_atual_id">;
+
+export interface Pessoa {
+  id: string;
+  nome: string;
+  slug: string;
+  descricao: string | null;
+  exemplo?: boolean;
+}
+
+/** Quem aparece numa foto (só as marcações aprovadas chegam ao site). */
+export interface MarcacaoPublica {
+  id: string;
+  midia_id: string;
+  pessoa_id: string;
+  x: number | null;
+  y: number | null;
+}
+
+/** Marcação já com o nome e o endereço da pessoa, pronta para a foto. */
+export interface PessoaNaFoto {
+  id: string;
+  nome: string;
+  slug: string;
+  x: number | null;
+  y: number | null;
+}
+
+/** Marcação completa, como a secretaria vê no painel. */
+export interface Marcacao {
+  id: string;
+  midia_id: string;
+  pessoa_id: string | null;
+  nome_informado: string;
+  relacao: "sou-eu" | "conheco";
+  x: number | null;
+  y: number | null;
+  nome_remetente: string | null;
+  contato_remetente: string | null;
+  status: "pendente" | "aprovada" | "recusada";
+  criado_em: string;
 }
 
 export interface Evento {
@@ -112,4 +167,7 @@ export interface Contribuicao {
   arquivos: string[];
   status: "pendente" | "aprovada" | "recusada";
   criado_em: string;
+  /** envio (arquivos e relato), resposta (sobre uma foto) ou depoimento (gravado). Migração 0004. */
+  tipo?: "envio" | "resposta" | "depoimento";
+  midia_id?: string | null;
 }

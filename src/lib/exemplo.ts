@@ -4,7 +4,7 @@
  * (`npm run gerar:seed`). Todos ficam marcados com exemplo = true.
  * Sem imports com alias: este arquivo também é lido por scripts Node.
  */
-import type { Categoria, Evento, Midia, TiptapNode } from "./tipos";
+import type { Categoria, Evento, MarcacaoPublica, Midia, Pessoa, TiptapNode } from "./tipos";
 
 const p = (...partes: (string | TiptapNode)[]): TiptapNode => ({
   type: "paragraph",
@@ -73,7 +73,8 @@ const foto = (id: string, arquivo: string, titulo: string, alt: string, extra: P
 export const midiasExemplo: Midia[] = [
   foto("a0000000-0000-4000-8000-000000000001", "casa-rocha.svg", "Casa da família Rocha",
     "Casa simples de madeira com varanda e duas janelas, onde aconteceram as primeiras reuniões",
-    { data_original: "1952-03-01", creditos: "Acervo da família Rocha", descricao: "Foto de exemplo — substitua por uma foto real." }),
+    { data_original: "1952-03-01", creditos: "Acervo da família Rocha", descricao: "Foto de exemplo — substitua por uma foto real.",
+      pergunta: "Alguém sabe em que rua ficava a casa da família Rocha?" }),
   midia({
     id: "a0000000-0000-4000-8000-000000000002", tipo: "documento", titulo: "Ata da reunião de fundação",
     tipo_documento: "ata", caminho_storage: "/exemplo/ata-fundacao.pdf", mime_type: "application/pdf",
@@ -96,7 +97,7 @@ export const midiasExemplo: Midia[] = [
     { data_original: "1961-01-01", creditos: "Foto de Ernesto Lima" }),
   foto("a0000000-0000-4000-8000-000000000007", "templo.svg", "O templo concluído",
     "Fachada do templo branco com torre, janelas em arco e uma escadaria de três degraus",
-    { data_original: "1963-01-01", creditos: "Acervo da secretaria" }),
+    { data_original: "1963-01-01", creditos: "Acervo da secretaria", foto_atual_id: "a0000000-0000-4000-8000-000000000018" }),
   foto("a0000000-0000-4000-8000-000000000008", "batismo.svg", "Batismo no Rio Claro",
     "Pessoas de roupas brancas dentro de um rio, com a margem cheia de gente assistindo",
     { data_original: "1968-11-24", creditos: "Acervo da irmã Benedita Rocha" }),
@@ -136,6 +137,20 @@ export const midiasExemplo: Midia[] = [
   foto("a0000000-0000-4000-8000-000000000016", "transmissao.svg", "Câmera no tripé durante o culto",
     "Câmera sobre um tripé no corredor da igreja, apontada para o púlpito vazio",
     { data_original: "2020-04-05", creditos: "Equipe de mídia" }),
+  midia({
+    id: "a0000000-0000-4000-8000-000000000017", tipo: "audio", titulo: "Benedita Rocha lembra o dia do batismo",
+    caminho_storage: "/exemplo/hino.mp3", mime_type: "audio/mpeg", duracao_segundos: 12, tamanho_bytes: 98000,
+    descricao: "Depoimento de exemplo — o áudio é só um trecho de música; substitua pela gravação real.",
+    data_original: "2019-06-10", depoimento: true, narrador: "Benedita Rocha",
+    narrador_pessoa_id: "f0000000-0000-4000-8000-000000000001",
+    transcricao:
+      "Eu tinha dezesseis anos. A gente saiu da casa da minha mãe ainda escuro, com a roupa branca dobrada numa sacola. " +
+      "Na beira do rio tinha mais gente do que eu já tinha visto junta na vida. A água estava gelada, e o coral começou a cantar " +
+      "quando o pastor me segurou pelo braço. (Transcrição de exemplo.)",
+  }),
+  foto("a0000000-0000-4000-8000-000000000018", "templo-hoje.svg", "O templo hoje",
+    "A mesma fachada do templo, hoje com pintura clara, rampa de acesso, gradil na calçada e um carro estacionado em frente",
+    { data_original: "2026-01-10", creditos: "Foto de exemplo" }),
 ];
 
 type EventoSemSistema = Omit<Evento, "criado_em" | "atualizado_em" | "status" | "exemplo" | "conteudo_texto"> & {
@@ -219,7 +234,7 @@ const ev: EventoSemSistema[] = [
     resumo: "Trinta e quatro pessoas foram batizadas numa manhã de domingo, nas águas do Rio Claro, diante de quase toda a cidade.",
     capa_midia_id: "a0000000-0000-4000-8000-000000000008",
     categorias: ["batismos", "musica"],
-    midias: ["a0000000-0000-4000-8000-000000000008", "a0000000-0000-4000-8000-000000000009", "a0000000-0000-4000-8000-000000000010"],
+    midias: ["a0000000-0000-4000-8000-000000000008", "a0000000-0000-4000-8000-000000000017", "a0000000-0000-4000-8000-000000000009", "a0000000-0000-4000-8000-000000000010"],
     conteudo: doc(
       p("Foi o maior batismo da história da igreja até então. O coral, regido por ", neg("dona Olga Saraiva"), ", cantou da margem enquanto os batizandos entravam na água."),
       p("Uma gravação em fita de rolo daquela manhã foi encontrada em 2019 e digitalizada."),
@@ -281,3 +296,20 @@ export const eventosExemplo: (Evento & { categorias: string[]; midias: string[] 
   criado_em: CRIADO,
   atualizado_em: CRIADO,
 }));
+
+/* ------------------------------------------------------------------
+   Memórias: pessoas e quem aparece em cada foto (exemplos)
+------------------------------------------------------------------- */
+
+export const pessoasExemplo: Pessoa[] = [
+  { id: "f0000000-0000-4000-8000-000000000001", nome: "Benedita Rocha", slug: "benedita-rocha", descricao: "Batizada no Rio Claro em 1968. Guardou boa parte das fotos da família Rocha. (Pessoa de exemplo.)", exemplo: true },
+  { id: "f0000000-0000-4000-8000-000000000002", nome: "Joaquim Andrade", slug: "joaquim-andrade", descricao: "Primeiro pastor da igreja, de 1958 a 1966. (Pessoa de exemplo.)", exemplo: true },
+  { id: "f0000000-0000-4000-8000-000000000003", nome: "Helena Andrade", slug: "helena-andrade", descricao: "Esposa do pastor Joaquim; dava aulas na escola sabatina das crianças. (Pessoa de exemplo.)", exemplo: true },
+];
+
+export const marcacoesExemplo: MarcacaoPublica[] = [
+  { id: "b0000000-0000-4000-8000-000000000001", midia_id: "a0000000-0000-4000-8000-000000000005", pessoa_id: "f0000000-0000-4000-8000-000000000002", x: 38.3, y: 36 },
+  { id: "b0000000-0000-4000-8000-000000000002", midia_id: "a0000000-0000-4000-8000-000000000005", pessoa_id: "f0000000-0000-4000-8000-000000000003", x: 57.5, y: 41 },
+  { id: "b0000000-0000-4000-8000-000000000003", midia_id: "a0000000-0000-4000-8000-000000000006", pessoa_id: "f0000000-0000-4000-8000-000000000002", x: 14.2, y: 64.5 },
+  { id: "b0000000-0000-4000-8000-000000000004", midia_id: "a0000000-0000-4000-8000-000000000008", pessoa_id: "f0000000-0000-4000-8000-000000000001", x: 43.3, y: 52 },
+];

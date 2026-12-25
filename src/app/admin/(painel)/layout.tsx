@@ -8,7 +8,11 @@ import { sair } from "../acoes/conta";
 
 export default async function LayoutPainel({ children }: { children: React.ReactNode }) {
   const { supabase, perfil, ehAdmin } = await exigirMembro();
-  const { count } = await supabase.from("contribuicoes").select("id", { count: "exact", head: true }).eq("status", "pendente");
+  const [{ count }, { count: marcacoes }] = await Promise.all([
+    supabase.from("contribuicoes").select("id", { count: "exact", head: true }).eq("status", "pendente"),
+    // Antes da migração 0004 a tabela não existe: o erro vem no resultado e o contador fica zerado.
+    supabase.from("marcacoes").select("id", { count: "exact", head: true }).eq("status", "pendente"),
+  ]);
   return (
     <>
       <a href="#conteudo-admin" className="pular-conteudo">Pular para o conteúdo</a>
@@ -33,7 +37,7 @@ export default async function LayoutPainel({ children }: { children: React.React
       </header>
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-[230px_1fr]">
         <aside className="min-w-0 lg:sticky lg:top-4 lg:self-start">
-          <NavAdmin ehAdmin={ehAdmin} pendentes={count ?? 0} />
+          <NavAdmin ehAdmin={ehAdmin} pendentes={count ?? 0} marcacoes={marcacoes ?? 0} />
         </aside>
         <main id="conteudo-admin" tabIndex={-1} className="min-w-0">
           {children}

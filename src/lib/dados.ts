@@ -6,12 +6,14 @@ import { clientePublico } from "./supabase/servidor";
 import { categoriasExemplo, eventosExemplo, midiasExemplo } from "./exemplo";
 import { anoDe, formatarData } from "./datas";
 import { urlMidia, urlMiniatura } from "./midias";
+import { textoDoTiptap } from "./tiptap";
+import { extrasDasMidias, fotosAtuais } from "./memorias";
 import type { AnoResumo, Categoria, ContagemMidias, EventoCompleto, ImagemFundo, Midia, TiptapNode } from "./tipos";
 
 export const SELECT_MIDIA =
   "id,tipo,titulo,descricao,texto_alternativo,data_original,creditos,tipo_documento,bucket,caminho_storage,url_externa,miniatura_caminho,miniatura_grande_caminho,legenda_caminho,mime_type,tamanho_bytes,largura,altura,paginas,duracao_segundos,exemplo,excluido_em,criado_em";
 
-export const SELECT_EVENTO = `id,titulo,slug,data_inicio,precisao_data,resumo,capa_midia_id,status,exemplo,criado_em,atualizado_em,evento_categorias(categorias(id,nome,slug,cor,ordem)),evento_midias(ordem,midias(${SELECT_MIDIA}))`;
+export const SELECT_EVENTO = `id,titulo,slug,data_inicio,precisao_data,resumo,conteudo_texto,capa_midia_id,status,exemplo,criado_em,atualizado_em,evento_categorias(categorias(id,nome,slug,cor,ordem)),evento_midias(ordem,midias(${SELECT_MIDIA}))`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Converte a linha do Supabase (com relações aninhadas) no formato do app. */
@@ -57,13 +59,13 @@ function eventosDeExemplo(): EventoCompleto[] {
       const { categorias: _c, midias: _m, ...resto } = e;
       void _c;
       void _m;
-      return { ...resto, categorias, midias, capa: escolherCapa(e.capa_midia_id, midias) };
+      return { ...resto, conteudo_texto: textoDoTiptap(e.conteudo), categorias, midias, capa: escolherCapa(e.capa_midia_id, midias) };
     })
     .sort((a, b) => a.data_inicio.localeCompare(b.data_inicio));
 }
 
-/** Todos os eventos publicados (sem o texto completo), em ordem cronológica. */
-export const todosPublicados = unstable_cache(
+/** Eventos publicados como vêm do banco (sem os campos das memórias). */
+const carregarPublicados = unstable_cache(
   async (): Promise<EventoCompleto[]> => {
     if (!supabaseConfigurado) return eventosDeExemplo();
     const { data, error } = await clientePublico()
@@ -80,6 +82,27 @@ export const todosPublicados = unstable_cache(
   ["eventos-publicados"],
   { tags: ["eventos"], revalidate: 300 },
 );
+
+/**
+ * Todos os eventos publicados (sem o documento completo), em ordem cronológica, com
+ * os campos das memórias (pergunta, depoimento, foto de hoje) já junto de cada mídia.
+ */
+export const todosPublicados = cache(async (): Promise<EventoCompleto[]> => {
+  const [eventos, extras] = await Promise.all([carregarPublicados(), extrasDasMidias()]);
+  const comExtras = (m: Midia): Midia => (extras[m.id] ? { ...m, ...extras[m.id] } : m);
+  const idsAtuais = [
+    ...new Set(eventos.flatMap((e) => e.midias.map((m) => comExtras(m).foto_atual_id)).filter((x): x is string => !!x)),
+  ].sort();
+  const atuais = new Map((await fotosAtuais(idsAtuais)).map((m) => [m.id, m]));
+  const completar = (m: Midia): Midia => {
+    const c = comExtras(m);
+    return c.foto_atual_id ? { ...c, foto_atual: atuais.get(c.foto_atual_id) ?? null } : c;
+  };
+  return eventos.map((e) => {
+    const midias = e.midias.map(completar);
+    return { ...e, midias, capa: e.capa ? (midias.find((m) => m.id === e.capa!.id) ?? e.capa) : null };
+  });
+});
 
 export const listarCategorias = unstable_cache(
   async (): Promise<Categoria[]> => {

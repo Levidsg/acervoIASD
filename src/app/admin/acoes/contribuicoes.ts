@@ -15,6 +15,9 @@ const TIPOS: Record<string, { tipo: string; bucket: string; pasta: string; mime:
   mp3: { tipo: "audio", bucket: BUCKET_PUBLICO, pasta: "audios", mime: "audio/mpeg" },
   m4a: { tipo: "audio", bucket: BUCKET_PUBLICO, pasta: "audios", mime: "audio/mp4" },
   wav: { tipo: "audio", bucket: BUCKET_PUBLICO, pasta: "audios", mime: "audio/wav" },
+  // Depoimentos gravados no navegador (Chrome/Firefox gravam webm/ogg só de áudio).
+  weba: { tipo: "audio", bucket: BUCKET_PUBLICO, pasta: "audios", mime: "audio/webm" },
+  ogg: { tipo: "audio", bucket: BUCKET_PUBLICO, pasta: "audios", mime: "audio/ogg" },
   pdf: { tipo: "documento", bucket: BUCKET_DOCUMENTOS, pasta: "documentos", mime: "application/pdf" },
   docx: { tipo: "documento", bucket: BUCKET_DOCUMENTOS, pasta: "documentos", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" },
   xlsx: { tipo: "documento", bucket: BUCKET_DOCUMENTOS, pasta: "documentos", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
@@ -45,9 +48,11 @@ export async function aprovarContribuicao(_: Resultado | null, f: FormData): Pro
     }
     const { data: info } = await supabase.storage.from(BUCKET_CONTRIBUICOES).list(caminho.split("/")[0]);
     const tamanho = info?.find((i) => i.name === nome)?.metadata?.size ?? null;
+    const depoimento = c.tipo === "depoimento" && t.tipo === "audio" && nome.startsWith("depoimento-gravado");
     const { error: e2 } = await supabase.from("midias").insert({
       tipo: t.tipo,
-      titulo: nome.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
+      titulo: depoimento && c.nome_remetente ? `Depoimento de ${c.nome_remetente}` : nome.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
+      ...(depoimento ? { depoimento: true, narrador: c.nome_remetente ?? null } : {}),
       descricao: c.relato ? c.relato.slice(0, 1000) : null,
       creditos: c.nome_remetente ? `Enviado por ${c.nome_remetente}` : null,
       bucket: t.bucket,
