@@ -6,6 +6,10 @@ export async function atualizarSessao(req: NextRequest) {
   let resposta = NextResponse.next({ request: req });
   if (!supabaseConfigurado) return resposta;
 
+  const { pathname } = req.nextUrl;
+  // a tela de entrar e o retorno do link por e-mail cuidam da própria sessão
+  if (pathname.startsWith("/admin/entrar") || pathname.startsWith("/admin/auth")) return resposta;
+
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
       getAll: () => req.cookies.getAll(),
@@ -17,13 +21,11 @@ export async function atualizarSessao(req: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims confere a assinatura do token aqui mesmo (chaves assimétricas do projeto), sem
+  // perguntar ao servidor de autenticação a cada página; renova a sessão se ela venceu
+  const { data } = await supabase.auth.getClaims();
 
-  const { pathname } = req.nextUrl;
-  const publicaAdmin = pathname.startsWith("/admin/entrar") || pathname.startsWith("/admin/auth");
-  if (pathname.startsWith("/admin") && !publicaAdmin && !user) {
+  if (!data?.claims?.sub) {
     const url = req.nextUrl.clone();
     url.pathname = "/admin/entrar";
     url.search = `?voltar=${encodeURIComponent(pathname)}`;

@@ -29,5 +29,7 @@ export function travarRolagem(travar: boolean) {
     if (travar) atual.stop();
     else atual.start();
   }
+  // html e body: o Safari do iPhone só para a rolagem por toque com os dois travados
   document.documentElement.style.overflow = travar ? "hidden" : "";
+  document.body.style.overflow = travar ? "hidden" : "";
 }
